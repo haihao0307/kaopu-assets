@@ -1,10 +1,14 @@
 // Local preview of the public packages. No dependencies or account needed.
 import {createServer} from 'node:http';
-import {createReadStream,statSync,readFileSync,realpathSync} from 'node:fs';
+import {createReadStream,statSync,readFileSync,realpathSync,existsSync} from 'node:fs';
 import {dirname,resolve,extname,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=dirname(fileURLToPath(import.meta.url));
-const catalog=JSON.parse(readFileSync(resolve(root,'catalog.json')));
+const catalog=JSON.parse(readFileSync(resolve(root,'catalog.json'))).filter(({path})=>{
+  const [,type,group,page]=path.split('/');
+  return type==='games' && /^[a-z0-9-]+$/.test(group) && /^[\w-]*$/.test(page)
+    && existsSync(resolve(root,'projects',group,(page||'index')+'.html'));
+});
 const valid=new Set(catalog.map(i=>i.path.split('/')[2]));
 const mime={'.html':'text/html; charset=utf-8','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.svg':'image/svg+xml','.json':'application/json','.woff':'font/woff','.txt':'text/plain','.md':'text/plain'};
 const nav='window.kaopuMountHome=a=>{a.href="/";a.textContent="‹ Workshop"};document.querySelectorAll("[data-kaopu-home]").forEach(window.kaopuMountHome);';
