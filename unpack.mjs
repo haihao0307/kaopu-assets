@@ -15,7 +15,10 @@ export function unpack(group, visit) {
   const loaders = readdirSync(dir).filter(f=>/^(kaopu-load|workbench)-[a-f0-9]{16}\.js$/.test(f));
   const blocks = new Set();
   const output = new Map();
-  assert(loaders.length, group);
+  if(!loaders.length) {
+    assert(!readdirSync(dir).includes('kp-data'),'Missing data loader');
+    console.log('No packed blocks. Use the files directly in projects/'+group+'/');
+  }
   for (const file of loaders) {
     const script = readFileSync(join(dir,file),'utf8');
     assert(file.endsWith(sha(script).slice(0,16)+'.js'),file);

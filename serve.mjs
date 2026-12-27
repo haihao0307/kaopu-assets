@@ -10,7 +10,11 @@ const catalog=JSON.parse(readFileSync(resolve(root,'catalog.json'))).filter(({pa
     && existsSync(resolve(root,'projects',group,(page||'index')+'.html'));
 });
 const valid=new Set(catalog.map(i=>i.path.split('/')[2]));
-const mime={'.html':'text/html; charset=utf-8','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.svg':'image/svg+xml','.json':'application/json','.woff':'font/woff','.txt':'text/plain','.md':'text/plain'};
+const mime={'.html':'text/html; charset=utf-8','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.svg':'image/svg+xml','.json':'application/json','.woff':'font/woff','.txt':'text/plain','.md':'text/plain',
+  '.htm':'text/html; charset=utf-8','.wasm':'application/wasm','.woff2':'font/woff2','.ttf':'font/ttf','.otf':'font/otf',
+  '.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.avif':'image/avif','.gif':'image/gif','.ico':'image/x-icon',
+  '.glb':'model/gltf-binary','.gltf':'model/gltf+json','.mp4':'video/mp4','.webm':'video/webm','.ogg':'audio/ogg',
+  '.mp3':'audio/mpeg','.wav':'audio/wav','.m4a':'audio/mp4','.aac':'audio/aac','.flac':'audio/flac'};
 const nav='window.kaopuMountHome=a=>{a.href="/";a.textContent="‹ Workshop"};document.querySelectorAll("[data-kaopu-home]").forEach(window.kaopuMountHome);';
 const port=Number(process.env.PORT || 8179);
 const server=createServer((request,response)=>{

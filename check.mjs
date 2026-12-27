@@ -30,9 +30,10 @@ for (const group of groups) {
     const stat=lstatSync(join(dir,name));
     assert(!stat.isSymbolicLink() && !/(^|[\\/])\./.test(name),name);
     if(stat.isDirectory()) continue;
-    assert(/\.(?:html|m?js|css|json|bin|webp|svg|woff|txt|md)$/.test(name),name);
+    assert(/\.(?:html?|[cm]?js|css|json|geojson|webmanifest|bin|webp|png|jpe?g|gif|avif|ico|svg|woff2?|[ot]tf|txt|md|glb|gltf|ktx2?|drc|obj|mtl|wasm|wgsl|glsl|vert|frag|mp3|ogg|opus|wav|m4a|aac|flac|mp4|webm|f32|u8|data|mesh|csv)$/i.test(name),name);
     assert(stat.size<=25*1024*1024,name);
-    if (/^(kp-data|data)[\\/].*\.bin$/.test(name)) blocks++;
+    if (stat.size<=1024) assert(!/^version https?:\/\/(?:git-lfs|hawser)\.github\.com\/spec\//.test(readFileSync(join(dir,name),'utf8')),name);
+    if (/^(kp-data|data)[\\/][a-f0-9]{64}\.bin$/.test(name)) blocks++;
   }
   if(blocks) {
     const result=unpack(group);
