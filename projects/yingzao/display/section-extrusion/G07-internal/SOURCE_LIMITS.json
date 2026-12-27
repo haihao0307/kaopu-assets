@@ -1,0 +1,2467 @@
+{
+  "sourceRoundoffGroups": 69,
+  "unresolvedGeometryGroups": 0,
+  "strictRemaining": 69,
+  "records": [
+    {
+      "group": 1782,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 1782,
+          "sourceFacetOrdinal": 1713,
+          "sourceMinAltitude": 0.000001803275594437542,
+          "directionalRoundingBound": 0.00003362551041345906,
+          "ratio": 0.05362819990728696
+        },
+        {
+          "sourceGroup": 1782,
+          "sourceFacetOrdinal": 1770,
+          "sourceMinAltitude": 0.000015285487273207766,
+          "directionalRoundingBound": 0.00003362550752026707,
+          "ratio": 0.4545801208798041
+        }
+      ]
+    },
+    {
+      "group": 1783,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 1783,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000004675609709442622,
+          "directionalRoundingBound": 0.00003362551337099589,
+          "ratio": 0.1390494669287526
+        },
+        {
+          "sourceGroup": 1783,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000004675609709739385,
+          "directionalRoundingBound": 0.00003362551337031095,
+          "ratio": 0.13904946694041057
+        },
+        {
+          "sourceGroup": 1783,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.000014713224525920445,
+          "directionalRoundingBound": 0.00003362549924802054,
+          "ratio": 0.437561518935264
+        },
+        {
+          "sourceGroup": 1783,
+          "sourceFacetOrdinal": 1770,
+          "sourceMinAltitude": 0.000015285487273207766,
+          "directionalRoundingBound": 0.00003362550752026707,
+          "ratio": 0.4545801208798041
+        }
+      ]
+    },
+    {
+      "group": 1784,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 1784,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000010473119572235581,
+          "directionalRoundingBound": 0.00003362550521489543,
+          "ratio": 0.31146356033324957
+        },
+        {
+          "sourceGroup": 1784,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.00001047311957223144,
+          "directionalRoundingBound": 0.00003362550521361469,
+          "ratio": 0.3114635603449896
+        },
+        {
+          "sourceGroup": 1784,
+          "sourceFacetOrdinal": 1713,
+          "sourceMinAltitude": 0.000001803275594437542,
+          "directionalRoundingBound": 0.00003362551041345906,
+          "ratio": 0.05362819990728696
+        },
+        {
+          "sourceGroup": 1784,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000007144934541868417,
+          "directionalRoundingBound": 0.0000336255057910726,
+          "ratio": 0.21248556337746924
+        },
+        {
+          "sourceGroup": 1784,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.000003476734047064437,
+          "directionalRoundingBound": 0.000033625515056807484,
+          "ratio": 0.10339571129812544
+        }
+      ]
+    },
+    {
+      "group": 1785,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 1785,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000010473119572235581,
+          "directionalRoundingBound": 0.00003362550521489543,
+          "ratio": 0.31146356033324957
+        },
+        {
+          "sourceGroup": 1785,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.00001047311957223144,
+          "directionalRoundingBound": 0.00003362550521361469,
+          "ratio": 0.3114635603449896
+        },
+        {
+          "sourceGroup": 1785,
+          "sourceFacetOrdinal": 1713,
+          "sourceMinAltitude": 0.000001803275594437542,
+          "directionalRoundingBound": 0.00003362551041345906,
+          "ratio": 0.05362819990728696
+        },
+        {
+          "sourceGroup": 1785,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000007144934541868417,
+          "directionalRoundingBound": 0.0000336255057910726,
+          "ratio": 0.21248556337746924
+        },
+        {
+          "sourceGroup": 1785,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.000003476734047064437,
+          "directionalRoundingBound": 0.000033625515056807484,
+          "ratio": 0.10339571129812544
+        }
+      ]
+    },
+    {
+      "group": 1786,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 1786,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.00000908630295232986,
+          "directionalRoundingBound": 0.00003362551337018705,
+          "ratio": 0.2702204975221562
+        },
+        {
+          "sourceGroup": 1786,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000009086302952033096,
+          "directionalRoundingBound": 0.000033625513370539503,
+          "ratio": 0.27022049751049826
+        },
+        {
+          "sourceGroup": 1786,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000007144934541868417,
+          "directionalRoundingBound": 0.0000336255057910726,
+          "ratio": 0.21248556337746924
+        },
+        {
+          "sourceGroup": 1786,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.000007887431547775358,
+          "directionalRoundingBound": 0.00003362551505700386,
+          "ratio": 0.23456686193220064
+        }
+      ]
+    },
+    {
+      "group": 1787,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 1787,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000014123332664864597,
+          "directionalRoundingBound": 0.000033625506283471084,
+          "ratio": 0.42001843915156295
+        },
+        {
+          "sourceGroup": 1787,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000014123332665121333,
+          "directionalRoundingBound": 0.000033625506283819424,
+          "ratio": 0.42001843915484693
+        },
+        {
+          "sourceGroup": 1787,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000007144934541868417,
+          "directionalRoundingBound": 0.0000336255057910726,
+          "ratio": 0.21248556337746924
+        },
+        {
+          "sourceGroup": 1787,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.000007887431547775358,
+          "directionalRoundingBound": 0.00003362551505700386,
+          "ratio": 0.23456686193220064
+        }
+      ]
+    },
+    {
+      "group": 1788,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 1788,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.00000908630295232986,
+          "directionalRoundingBound": 0.00003362551337018705,
+          "ratio": 0.2702204975221562
+        },
+        {
+          "sourceGroup": 1788,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000009086302952033096,
+          "directionalRoundingBound": 0.000033625513370539503,
+          "ratio": 0.27022049751049826
+        },
+        {
+          "sourceGroup": 1788,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.00001912388211590169,
+          "directionalRoundingBound": 0.00003362549924807867,
+          "ratio": 0.5687315443203244
+        },
+        {
+          "sourceGroup": 1788,
+          "sourceFacetOrdinal": 1770,
+          "sourceMinAltitude": 0.000013735790282284593,
+          "directionalRoundingBound": 0.00003362550668112684,
+          "ratio": 0.40849318383636873
+        }
+      ]
+    },
+    {
+      "group": 1789,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 1789,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.00000908630295232986,
+          "directionalRoundingBound": 0.00003362551337018705,
+          "ratio": 0.2702204975221562
+        },
+        {
+          "sourceGroup": 1789,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000009086302952033096,
+          "directionalRoundingBound": 0.000033625513370539503,
+          "ratio": 0.27022049751049826
+        },
+        {
+          "sourceGroup": 1789,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000007144934541868417,
+          "directionalRoundingBound": 0.0000336255057910726,
+          "ratio": 0.21248556337746924
+        },
+        {
+          "sourceGroup": 1789,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.000007887431547775358,
+          "directionalRoundingBound": 0.00003362551505700386,
+          "ratio": 0.23456686193220064
+        }
+      ]
+    },
+    {
+      "group": 2022,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 2022,
+          "sourceFacetOrdinal": 1713,
+          "sourceMinAltitude": 0.000006213961373871325,
+          "directionalRoundingBound": 0.00004685756775141638,
+          "ratio": 0.1326138267960674
+        },
+        {
+          "sourceGroup": 2022,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000003063640624699599,
+          "directionalRoundingBound": 0.000046857550765156276,
+          "ratio": 0.06538200513411707
+        },
+        {
+          "sourceGroup": 2022,
+          "sourceFacetOrdinal": 1770,
+          "sourceMinAltitude": 0.000010874808801245748,
+          "directionalRoundingBound": 0.00004685754293479252,
+          "ratio": 0.2320823525975157
+        }
+      ]
+    },
+    {
+      "group": 2023,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 2023,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000009086302952033096,
+          "directionalRoundingBound": 0.000033625513370539503,
+          "ratio": 0.27022049751049826
+        },
+        {
+          "sourceGroup": 2023,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.00000908630295232986,
+          "directionalRoundingBound": 0.00003362551337018705,
+          "ratio": 0.2702204975221562
+        },
+        {
+          "sourceGroup": 2023,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000007144934541868417,
+          "directionalRoundingBound": 0.0000336255057910726,
+          "ratio": 0.21248556337746924
+        },
+        {
+          "sourceGroup": 2023,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.00000788743154764699,
+          "directionalRoundingBound": 0.000033625515056691996,
+          "ratio": 0.2345668619305586
+        }
+      ]
+    },
+    {
+      "group": 2319,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 2319,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000005436074772069297,
+          "directionalRoundingBound": 0.00004685758392179216,
+          "ratio": 0.1160126988438499
+        },
+        {
+          "sourceGroup": 2319,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000005436074771728364,
+          "directionalRoundingBound": 0.00004685758391849823,
+          "ratio": 0.11601269884472926
+        },
+        {
+          "sourceGroup": 2319,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.000013016812093471873,
+          "directionalRoundingBound": 0.00004685749248038205,
+          "ratio": 0.27779574630293447
+        },
+        {
+          "sourceGroup": 2319,
+          "sourceFacetOrdinal": 1770,
+          "sourceMinAltitude": 0.000010874808801245748,
+          "directionalRoundingBound": 0.00004685754293479252,
+          "ratio": 0.2320823525975157
+        }
+      ]
+    },
+    {
+      "group": 2320,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 2320,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000014123332665121333,
+          "directionalRoundingBound": 0.000033625506283819424,
+          "ratio": 0.42001843915484693
+        },
+        {
+          "sourceGroup": 2320,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000014123332664864597,
+          "directionalRoundingBound": 0.000033625506283471084,
+          "ratio": 0.42001843915156295
+        },
+        {
+          "sourceGroup": 2320,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000007144934541868417,
+          "directionalRoundingBound": 0.0000336255057910726,
+          "ratio": 0.21248556337746924
+        },
+        {
+          "sourceGroup": 2320,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.00000788743154764699,
+          "directionalRoundingBound": 0.000033625515056691996,
+          "ratio": 0.2345668619305586
+        }
+      ]
+    },
+    {
+      "group": 3060,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 3060,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000009086302952033096,
+          "directionalRoundingBound": 0.000033625513370539503,
+          "ratio": 0.27022049751049826
+        },
+        {
+          "sourceGroup": 3060,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.00000908630295232986,
+          "directionalRoundingBound": 0.00003362551337018705,
+          "ratio": 0.2702204975221562
+        },
+        {
+          "sourceGroup": 3060,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000007144934541868417,
+          "directionalRoundingBound": 0.0000336255057910726,
+          "ratio": 0.21248556337746924
+        },
+        {
+          "sourceGroup": 3060,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.00000788743154764699,
+          "directionalRoundingBound": 0.000033625515056691996,
+          "ratio": 0.2345668619305586
+        }
+      ]
+    },
+    {
+      "group": 3061,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 3061,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000005436074772069297,
+          "directionalRoundingBound": 0.00004685758392179216,
+          "ratio": 0.1160126988438499
+        },
+        {
+          "sourceGroup": 3061,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000005436074771728364,
+          "directionalRoundingBound": 0.00004685758391849823,
+          "ratio": 0.11601269884472926
+        },
+        {
+          "sourceGroup": 3061,
+          "sourceFacetOrdinal": 1713,
+          "sourceMinAltitude": 0.000006213961373871325,
+          "directionalRoundingBound": 0.00004685756775141638,
+          "ratio": 0.1326138267960674
+        },
+        {
+          "sourceGroup": 3061,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000003063640624699599,
+          "directionalRoundingBound": 0.000046857550765156276,
+          "ratio": 0.06538200513411707
+        },
+        {
+          "sourceGroup": 3061,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.0000017803076633677807,
+          "directionalRoundingBound": 0.00004685762802145938,
+          "ratio": 0.03799397747048684
+        }
+      ]
+    },
+    {
+      "group": 3368,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 3368,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000014123332665121333,
+          "directionalRoundingBound": 0.000033625506283819424,
+          "ratio": 0.42001843915484693
+        },
+        {
+          "sourceGroup": 3368,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000014123332664864597,
+          "directionalRoundingBound": 0.000033625506283471084,
+          "ratio": 0.42001843915156295
+        },
+        {
+          "sourceGroup": 3368,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000007144934541868417,
+          "directionalRoundingBound": 0.0000336255057910726,
+          "ratio": 0.21248556337746924
+        },
+        {
+          "sourceGroup": 3368,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.00000788743154764699,
+          "directionalRoundingBound": 0.000033625515056691996,
+          "ratio": 0.2345668619305586
+        }
+      ]
+    },
+    {
+      "group": 3369,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 3369,
+          "sourceFacetOrdinal": 1713,
+          "sourceMinAltitude": 0.000006213961373871325,
+          "directionalRoundingBound": 0.00004685756775141638,
+          "ratio": 0.1326138267960674
+        },
+        {
+          "sourceGroup": 3369,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000003063640624699599,
+          "directionalRoundingBound": 0.000046857550765156276,
+          "ratio": 0.06538200513411707
+        },
+        {
+          "sourceGroup": 3369,
+          "sourceFacetOrdinal": 1770,
+          "sourceMinAltitude": 0.000010874808801245748,
+          "directionalRoundingBound": 0.00004685754293479252,
+          "ratio": 0.2320823525975157
+        }
+      ]
+    },
+    {
+      "group": 4070,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 4070,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000014123332665121333,
+          "directionalRoundingBound": 0.000033625506283819424,
+          "ratio": 0.42001843915484693
+        },
+        {
+          "sourceGroup": 4070,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000014123332664864597,
+          "directionalRoundingBound": 0.000033625506283471084,
+          "ratio": 0.42001843915156295
+        },
+        {
+          "sourceGroup": 4070,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000007144934541868417,
+          "directionalRoundingBound": 0.0000336255057910726,
+          "ratio": 0.21248556337746924
+        },
+        {
+          "sourceGroup": 4070,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.00000788743154764699,
+          "directionalRoundingBound": 0.000033625515056691996,
+          "ratio": 0.2345668619305586
+        }
+      ]
+    },
+    {
+      "group": 4071,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 4071,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.00001047311957223144,
+          "directionalRoundingBound": 0.000046857523164443606,
+          "ratio": 0.2235098841113874
+        },
+        {
+          "sourceGroup": 4071,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000010473119572235581,
+          "directionalRoundingBound": 0.00004685752317542433,
+          "ratio": 0.2235098840590978
+        },
+        {
+          "sourceGroup": 4071,
+          "sourceFacetOrdinal": 1713,
+          "sourceMinAltitude": 0.000006213961373871325,
+          "directionalRoundingBound": 0.00004685756775141638,
+          "ratio": 0.1326138267960674
+        },
+        {
+          "sourceGroup": 4071,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000003063640624699599,
+          "directionalRoundingBound": 0.000046857550765156276,
+          "ratio": 0.06538200513411707
+        },
+        {
+          "sourceGroup": 4071,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.0000017803076633677807,
+          "directionalRoundingBound": 0.00004685762802145938,
+          "ratio": 0.03799397747048684
+        }
+      ]
+    },
+    {
+      "group": 4363,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 4363,
+          "sourceFacetOrdinal": 1770,
+          "sourceMinAltitude": 0.000013735790282196254,
+          "directionalRoundingBound": 0.00003362550668035644,
+          "ratio": 0.4084931838431007
+        }
+      ]
+    },
+    {
+      "group": 4364,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 4364,
+          "sourceFacetOrdinal": 1713,
+          "sourceMinAltitude": 0.000006213961373871325,
+          "directionalRoundingBound": 0.00004685756775141638,
+          "ratio": 0.1326138267960674
+        },
+        {
+          "sourceGroup": 4364,
+          "sourceFacetOrdinal": 1770,
+          "sourceMinAltitude": 0.000010874808801245748,
+          "directionalRoundingBound": 0.00004685754293479252,
+          "ratio": 0.2320823525975157
+        }
+      ]
+    },
+    {
+      "group": 5106,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 5106,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000009086302952033096,
+          "directionalRoundingBound": 0.000033625513370539503,
+          "ratio": 0.27022049751049826
+        },
+        {
+          "sourceGroup": 5106,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.00000908630295232986,
+          "directionalRoundingBound": 0.00003362551337018705,
+          "ratio": 0.2702204975221562
+        },
+        {
+          "sourceGroup": 5106,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000007144934541868417,
+          "directionalRoundingBound": 0.0000336255057910726,
+          "ratio": 0.21248556337746924
+        },
+        {
+          "sourceGroup": 5106,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.00000788743154764699,
+          "directionalRoundingBound": 0.000033625515056691996,
+          "ratio": 0.2345668619305586
+        }
+      ]
+    },
+    {
+      "group": 5107,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 5107,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000005436074772069297,
+          "directionalRoundingBound": 0.00004685758392179216,
+          "ratio": 0.1160126988438499
+        },
+        {
+          "sourceGroup": 5107,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000005436074771728364,
+          "directionalRoundingBound": 0.00004685758391849823,
+          "ratio": 0.11601269884472926
+        },
+        {
+          "sourceGroup": 5107,
+          "sourceFacetOrdinal": 1713,
+          "sourceMinAltitude": 0.000006213961373871325,
+          "directionalRoundingBound": 0.00004685756775141638,
+          "ratio": 0.1326138267960674
+        },
+        {
+          "sourceGroup": 5107,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000003063640624699599,
+          "directionalRoundingBound": 0.000046857550765156276,
+          "ratio": 0.06538200513411707
+        },
+        {
+          "sourceGroup": 5107,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.0000017803076633677807,
+          "directionalRoundingBound": 0.00004685762802145938,
+          "ratio": 0.03799397747048684
+        }
+      ]
+    },
+    {
+      "group": 5443,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 5443,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000005436074771728364,
+          "directionalRoundingBound": 0.00004685758391849823,
+          "ratio": 0.11601269884472926
+        },
+        {
+          "sourceGroup": 5443,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000005436074772069297,
+          "directionalRoundingBound": 0.00004685758392179216,
+          "ratio": 0.1160126988438499
+        },
+        {
+          "sourceGroup": 5443,
+          "sourceFacetOrdinal": 1713,
+          "sourceMinAltitude": 0.000006213961373977607,
+          "directionalRoundingBound": 0.000046857567751160174,
+          "ratio": 0.1326138267990607
+        },
+        {
+          "sourceGroup": 5443,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000003063640624699599,
+          "directionalRoundingBound": 0.000046857550765156276,
+          "ratio": 0.06538200513411707
+        },
+        {
+          "sourceGroup": 5443,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.0000017803076633677807,
+          "directionalRoundingBound": 0.00004685762802145938,
+          "ratio": 0.03799397747048684
+        }
+      ]
+    },
+    {
+      "group": 5444,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 5444,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.00000908630295232986,
+          "directionalRoundingBound": 0.00003362551337018705,
+          "ratio": 0.2702204975221562
+        },
+        {
+          "sourceGroup": 5444,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000009086302952033096,
+          "directionalRoundingBound": 0.000033625513370539503,
+          "ratio": 0.27022049751049826
+        },
+        {
+          "sourceGroup": 5444,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000007144934541868417,
+          "directionalRoundingBound": 0.0000336255057910726,
+          "ratio": 0.21248556337746924
+        },
+        {
+          "sourceGroup": 5444,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.000007887431547775358,
+          "directionalRoundingBound": 0.00003362551505700386,
+          "ratio": 0.23456686193220064
+        }
+      ]
+    },
+    {
+      "group": 6129,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 6129,
+          "sourceFacetOrdinal": 1770,
+          "sourceMinAltitude": 0.000013735790282284593,
+          "directionalRoundingBound": 0.00003362550668112684,
+          "ratio": 0.40849318383636873
+        }
+      ]
+    },
+    {
+      "group": 6130,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 6130,
+          "sourceFacetOrdinal": 1713,
+          "sourceMinAltitude": 0.000006213961373977607,
+          "directionalRoundingBound": 0.000046857567751160174,
+          "ratio": 0.1326138267990607
+        },
+        {
+          "sourceGroup": 6130,
+          "sourceFacetOrdinal": 1770,
+          "sourceMinAltitude": 0.000010874808801670879,
+          "directionalRoundingBound": 0.00004685754293420694,
+          "ratio": 0.23208235260948887
+        }
+      ]
+    },
+    {
+      "group": 6422,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 6422,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000014123332664864597,
+          "directionalRoundingBound": 0.000033625506283471084,
+          "ratio": 0.42001843915156295
+        },
+        {
+          "sourceGroup": 6422,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000014123332665121333,
+          "directionalRoundingBound": 0.000033625506283819424,
+          "ratio": 0.42001843915484693
+        },
+        {
+          "sourceGroup": 6422,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000007144934541868417,
+          "directionalRoundingBound": 0.0000336255057910726,
+          "ratio": 0.21248556337746924
+        },
+        {
+          "sourceGroup": 6422,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.000007887431547775358,
+          "directionalRoundingBound": 0.00003362551505700386,
+          "ratio": 0.23456686193220064
+        }
+      ]
+    },
+    {
+      "group": 6423,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 6423,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000010473119572235581,
+          "directionalRoundingBound": 0.00004685752317542433,
+          "ratio": 0.2235098840590978
+        },
+        {
+          "sourceGroup": 6423,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.00001047311957223144,
+          "directionalRoundingBound": 0.000046857523164443606,
+          "ratio": 0.2235098841113874
+        },
+        {
+          "sourceGroup": 6423,
+          "sourceFacetOrdinal": 1713,
+          "sourceMinAltitude": 0.000006213961373977607,
+          "directionalRoundingBound": 0.000046857567751160174,
+          "ratio": 0.1326138267990607
+        },
+        {
+          "sourceGroup": 6423,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000003063640624699599,
+          "directionalRoundingBound": 0.000046857550765156276,
+          "ratio": 0.06538200513411707
+        },
+        {
+          "sourceGroup": 6423,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.0000017803076633677807,
+          "directionalRoundingBound": 0.00004685762802145938,
+          "ratio": 0.03799397747048684
+        }
+      ]
+    },
+    {
+      "group": 7130,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 7130,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000014123332664864597,
+          "directionalRoundingBound": 0.000033625506283471084,
+          "ratio": 0.42001843915156295
+        },
+        {
+          "sourceGroup": 7130,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000014123332665121333,
+          "directionalRoundingBound": 0.000033625506283819424,
+          "ratio": 0.42001843915484693
+        },
+        {
+          "sourceGroup": 7130,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000007144934541868417,
+          "directionalRoundingBound": 0.0000336255057910726,
+          "ratio": 0.21248556337746924
+        },
+        {
+          "sourceGroup": 7130,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.000007887431547775358,
+          "directionalRoundingBound": 0.00003362551505700386,
+          "ratio": 0.23456686193220064
+        }
+      ]
+    },
+    {
+      "group": 7131,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 7131,
+          "sourceFacetOrdinal": 1713,
+          "sourceMinAltitude": 0.000006213961373977607,
+          "directionalRoundingBound": 0.000046857567751160174,
+          "ratio": 0.1326138267990607
+        },
+        {
+          "sourceGroup": 7131,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000003063640624699599,
+          "directionalRoundingBound": 0.000046857550765156276,
+          "ratio": 0.06538200513411707
+        },
+        {
+          "sourceGroup": 7131,
+          "sourceFacetOrdinal": 1770,
+          "sourceMinAltitude": 0.000010874808801670879,
+          "directionalRoundingBound": 0.00004685754293420694,
+          "ratio": 0.23208235260948887
+        }
+      ]
+    },
+    {
+      "group": 7438,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 7438,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.00000908630295232986,
+          "directionalRoundingBound": 0.00003362551337018705,
+          "ratio": 0.2702204975221562
+        },
+        {
+          "sourceGroup": 7438,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000009086302952033096,
+          "directionalRoundingBound": 0.000033625513370539503,
+          "ratio": 0.27022049751049826
+        },
+        {
+          "sourceGroup": 7438,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000007144934541868417,
+          "directionalRoundingBound": 0.0000336255057910726,
+          "ratio": 0.21248556337746924
+        },
+        {
+          "sourceGroup": 7438,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.000007887431547775358,
+          "directionalRoundingBound": 0.00003362551505700386,
+          "ratio": 0.23456686193220064
+        }
+      ]
+    },
+    {
+      "group": 7439,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 7439,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000005436074771728364,
+          "directionalRoundingBound": 0.00004685758391849823,
+          "ratio": 0.11601269884472926
+        },
+        {
+          "sourceGroup": 7439,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000005436074772069297,
+          "directionalRoundingBound": 0.00004685758392179216,
+          "ratio": 0.1160126988438499
+        },
+        {
+          "sourceGroup": 7439,
+          "sourceFacetOrdinal": 1713,
+          "sourceMinAltitude": 0.000006213961373977607,
+          "directionalRoundingBound": 0.000046857567751160174,
+          "ratio": 0.1326138267990607
+        },
+        {
+          "sourceGroup": 7439,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000003063640624699599,
+          "directionalRoundingBound": 0.000046857550765156276,
+          "ratio": 0.06538200513411707
+        },
+        {
+          "sourceGroup": 7439,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.0000017803076633677807,
+          "directionalRoundingBound": 0.00004685762802145938,
+          "ratio": 0.03799397747048684
+        }
+      ]
+    },
+    {
+      "group": 8170,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 8170,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000014123332664864597,
+          "directionalRoundingBound": 0.000033625506283471084,
+          "ratio": 0.42001843915156295
+        },
+        {
+          "sourceGroup": 8170,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000014123332665121333,
+          "directionalRoundingBound": 0.000033625506283819424,
+          "ratio": 0.42001843915484693
+        },
+        {
+          "sourceGroup": 8170,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000007144934541868417,
+          "directionalRoundingBound": 0.0000336255057910726,
+          "ratio": 0.21248556337746924
+        },
+        {
+          "sourceGroup": 8170,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.000007887431547775358,
+          "directionalRoundingBound": 0.00003362551505700386,
+          "ratio": 0.23456686193220064
+        }
+      ]
+    },
+    {
+      "group": 8171,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 8171,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000005436074771728364,
+          "directionalRoundingBound": 0.00004685758391849823,
+          "ratio": 0.11601269884472926
+        },
+        {
+          "sourceGroup": 8171,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000005436074772069297,
+          "directionalRoundingBound": 0.00004685758392179216,
+          "ratio": 0.1160126988438499
+        },
+        {
+          "sourceGroup": 8171,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.000013016812093259307,
+          "directionalRoundingBound": 0.00004685749248062667,
+          "ratio": 0.2777957462969478
+        },
+        {
+          "sourceGroup": 8171,
+          "sourceFacetOrdinal": 1770,
+          "sourceMinAltitude": 0.000010874808801670879,
+          "directionalRoundingBound": 0.00004685754293420694,
+          "ratio": 0.23208235260948887
+        }
+      ]
+    },
+    {
+      "group": 8467,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 8467,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.00000908630295232986,
+          "directionalRoundingBound": 0.00003362551337018705,
+          "ratio": 0.2702204975221562
+        },
+        {
+          "sourceGroup": 8467,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000009086302952033096,
+          "directionalRoundingBound": 0.000033625513370539503,
+          "ratio": 0.27022049751049826
+        },
+        {
+          "sourceGroup": 8467,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000007144934541868417,
+          "directionalRoundingBound": 0.0000336255057910726,
+          "ratio": 0.21248556337746924
+        },
+        {
+          "sourceGroup": 8467,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.000007887431547775358,
+          "directionalRoundingBound": 0.00003362551505700386,
+          "ratio": 0.23456686193220064
+        }
+      ]
+    },
+    {
+      "group": 8468,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 8468,
+          "sourceFacetOrdinal": 1713,
+          "sourceMinAltitude": 0.000006213961373977607,
+          "directionalRoundingBound": 0.000046857567751160174,
+          "ratio": 0.1326138267990607
+        },
+        {
+          "sourceGroup": 8468,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000003063640624699599,
+          "directionalRoundingBound": 0.000046857550765156276,
+          "ratio": 0.06538200513411707
+        },
+        {
+          "sourceGroup": 8468,
+          "sourceFacetOrdinal": 1770,
+          "sourceMinAltitude": 0.000010874808801670879,
+          "directionalRoundingBound": 0.00004685754293420694,
+          "ratio": 0.23208235260948887
+        }
+      ]
+    },
+    {
+      "group": 8701,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 8701,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000008477925706578737,
+          "directionalRoundingBound": 0.0000645002661859603,
+          "ratio": 0.13144016618685084
+        },
+        {
+          "sourceGroup": 8701,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000008477925706662936,
+          "directionalRoundingBound": 0.00006450026617972474,
+          "ratio": 0.1314401662008632
+        },
+        {
+          "sourceGroup": 8701,
+          "sourceFacetOrdinal": 1713,
+          "sourceMinAltitude": 0.000006213961373977607,
+          "directionalRoundingBound": 0.00006450031086740156,
+          "ratio": 0.09634002209310501
+        },
+        {
+          "sourceGroup": 8701,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000003063640624699599,
+          "directionalRoundingBound": 0.00006450027387493529,
+          "ratio": 0.047498102576121394
+        },
+        {
+          "sourceGroup": 8701,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.0000017803076633677807,
+          "directionalRoundingBound": 0.00006450044212532585,
+          "ratio": 0.027601480000844055
+        }
+      ]
+    },
+    {
+      "group": 8702,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 8702,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000013514959293005715,
+          "directionalRoundingBound": 0.00006450013385993511,
+          "ratio": 0.20953381774918556
+        },
+        {
+          "sourceGroup": 8702,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000013514959293218281,
+          "directionalRoundingBound": 0.00006450013385942202,
+          "ratio": 0.20953381775414795
+        },
+        {
+          "sourceGroup": 8702,
+          "sourceFacetOrdinal": 1713,
+          "sourceMinAltitude": 0.000006213961373977607,
+          "directionalRoundingBound": 0.00006450031086740156,
+          "ratio": 0.09634002209310501
+        },
+        {
+          "sourceGroup": 8702,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000003063640624699599,
+          "directionalRoundingBound": 0.00006450027387493529,
+          "ratio": 0.047498102576121394
+        },
+        {
+          "sourceGroup": 8702,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.0000017803076633677807,
+          "directionalRoundingBound": 0.00006450044212532585,
+          "ratio": 0.027601480000844055
+        }
+      ]
+    },
+    {
+      "group": 8703,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 8703,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000008477925706578737,
+          "directionalRoundingBound": 0.0000645002661859603,
+          "ratio": 0.13144016618685084
+        },
+        {
+          "sourceGroup": 8703,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000008477925706662936,
+          "directionalRoundingBound": 0.00006450026617972474,
+          "ratio": 0.1314401662008632
+        },
+        {
+          "sourceGroup": 8703,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.000013016812093259307,
+          "directionalRoundingBound": 0.0000645001469417296,
+          "ratio": 0.2018105804474971
+        },
+        {
+          "sourceGroup": 8703,
+          "sourceFacetOrdinal": 1770,
+          "sourceMinAltitude": 0.000004676038233063964,
+          "directionalRoundingBound": 0.00006450019416947243,
+          "ratio": 0.07249649854972229
+        }
+      ]
+    },
+    {
+      "group": 8704,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 8704,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000008477925706578737,
+          "directionalRoundingBound": 0.0000645002661859603,
+          "ratio": 0.13144016618685084
+        },
+        {
+          "sourceGroup": 8704,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000008477925706662936,
+          "directionalRoundingBound": 0.00006450026617972474,
+          "ratio": 0.1314401662008632
+        },
+        {
+          "sourceGroup": 8704,
+          "sourceFacetOrdinal": 1713,
+          "sourceMinAltitude": 0.000006213961373977607,
+          "directionalRoundingBound": 0.00006450031086740156,
+          "ratio": 0.09634002209310501
+        },
+        {
+          "sourceGroup": 8704,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000003063640624699599,
+          "directionalRoundingBound": 0.00006450027387493529,
+          "ratio": 0.047498102576121394
+        },
+        {
+          "sourceGroup": 8704,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.0000017803076633677807,
+          "directionalRoundingBound": 0.00006450044212532585,
+          "ratio": 0.027601480000844055
+        }
+      ]
+    },
+    {
+      "group": 8705,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 8705,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000013514959293218281,
+          "directionalRoundingBound": 0.00006450013385942202,
+          "ratio": 0.20953381775414795
+        },
+        {
+          "sourceGroup": 8705,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000013514959293005715,
+          "directionalRoundingBound": 0.00006450013385993511,
+          "ratio": 0.20953381774918556
+        },
+        {
+          "sourceGroup": 8705,
+          "sourceFacetOrdinal": 1713,
+          "sourceMinAltitude": 0.000006213961373871325,
+          "directionalRoundingBound": 0.00006450031086795953,
+          "ratio": 0.09634002209062381
+        },
+        {
+          "sourceGroup": 8705,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000003063640624699599,
+          "directionalRoundingBound": 0.00006450027387493529,
+          "ratio": 0.047498102576121394
+        },
+        {
+          "sourceGroup": 8705,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.0000017803076633677807,
+          "directionalRoundingBound": 0.00006450044212532585,
+          "ratio": 0.027601480000844055
+        }
+      ]
+    },
+    {
+      "group": 8706,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 8706,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000013514959293218281,
+          "directionalRoundingBound": 0.00006450013385942202,
+          "ratio": 0.20953381775414795
+        },
+        {
+          "sourceGroup": 8706,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.000013514959293005715,
+          "directionalRoundingBound": 0.00006450013385993511,
+          "ratio": 0.20953381774918556
+        },
+        {
+          "sourceGroup": 8706,
+          "sourceFacetOrdinal": 1713,
+          "sourceMinAltitude": 0.000006213961373871325,
+          "directionalRoundingBound": 0.00006450031086795953,
+          "ratio": 0.09634002209062381
+        },
+        {
+          "sourceGroup": 8706,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.000003063640624699599,
+          "directionalRoundingBound": 0.00006450027387493529,
+          "ratio": 0.047498102576121394
+        },
+        {
+          "sourceGroup": 8706,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.0000017803076633677807,
+          "directionalRoundingBound": 0.00006450044212532585,
+          "ratio": 0.027601480000844055
+        }
+      ]
+    },
+    {
+      "group": 8707,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 8707,
+          "sourceFacetOrdinal": 1714,
+          "sourceMinAltitude": 0.0000058722608982720694,
+          "directionalRoundingBound": 0.00006450023992004287,
+          "ratio": 0.09104246597456946
+        },
+        {
+          "sourceGroup": 8707,
+          "sourceFacetOrdinal": 1770,
+          "sourceMinAltitude": 0.00003996139826051498,
+          "directionalRoundingBound": 0.00006450019418601698,
+          "ratio": 0.6195546969249005
+        }
+      ]
+    },
+    {
+      "group": 8708,
+      "family": 202,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceGroup": 8708,
+          "sourceFacetOrdinal": 1501,
+          "sourceMinAltitude": 0.000002394208934700394,
+          "directionalRoundingBound": 0.00006450042600314985,
+          "ratio": 0.037119273205784314
+        },
+        {
+          "sourceGroup": 8708,
+          "sourceFacetOrdinal": 1580,
+          "sourceMinAltitude": 0.0000023942089343994865,
+          "directionalRoundingBound": 0.00006450042592351791,
+          "ratio": 0.0371192732469464
+        },
+        {
+          "sourceGroup": 8708,
+          "sourceFacetOrdinal": 1769,
+          "sourceMinAltitude": 0.000026587981776217223,
+          "directionalRoundingBound": 0.00006449979042696617,
+          "ratio": 0.41221811110104445
+        },
+        {
+          "sourceGroup": 8708,
+          "sourceFacetOrdinal": 1770,
+          "sourceMinAltitude": 0.00003996139826051498,
+          "directionalRoundingBound": 0.00006450019418601698,
+          "ratio": 0.6195546969249005
+        }
+      ]
+    },
+    {
+      "group": 1227,
+      "family": 157,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceFacetOrdinal": 1272,
+          "minimumAltitude": 0.000002295972456895186,
+          "roundingBand": 0.00003362550892800212,
+          "ratio": 0.06828067529955457,
+          "fullFaceProjectedArea": 0.0000517901498824358,
+          "missingProjectedArea": 0.0000517901498824358,
+          "outsideToleranceProjectedArea": 0.0000517901498824358,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 1337,
+          "minimumAltitude": 0.000010090959542265509,
+          "roundingBand": 0.00003362549924821713,
+          "ratio": 0.300098430294698,
+          "fullFaceProjectedArea": 0.00005394965410232544,
+          "missingProjectedArea": 0.00005394965410232544,
+          "outsideToleranceProjectedArea": 0.00005394965410232544,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 1500,
+          "minimumAltitude": 0.000003157713937723067,
+          "roundingBand": 0.000033625509057087855,
+          "ratio": 0.09390828648458657,
+          "fullFaceProjectedArea": 0.000060839345678687096,
+          "missingProjectedArea": 0.000060839345678687096,
+          "outsideToleranceProjectedArea": 0.000060839345678687096,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 1505,
+          "minimumAltitude": 0.000013735790282284593,
+          "roundingBand": 0.00003362550668112684,
+          "ratio": 0.40849318383636873,
+          "fullFaceProjectedArea": 0.00020901067182421684,
+          "missingProjectedArea": 0.00020901067182421684,
+          "outsideToleranceProjectedArea": 0.00020901067182421684,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 1568,
+          "minimumAltitude": 0.000010090959542349707,
+          "roundingBand": 0.00003362549924793656,
+          "ratio": 0.300098430299706,
+          "fullFaceProjectedArea": 0.00005394965410232544,
+          "missingProjectedArea": 0.00005394965410232544,
+          "outsideToleranceProjectedArea": 0.00005394965410232544,
+          "physicalRelation": null
+        }
+      ]
+    },
+    {
+      "group": 1229,
+      "family": 157,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceFacetOrdinal": 1272,
+          "minimumAltitude": 0.000002295972456895186,
+          "roundingBand": 0.00003362550892800212,
+          "ratio": 0.06828067529955457,
+          "fullFaceProjectedArea": 0.0000517901498824358,
+          "missingProjectedArea": 0.0000517901498824358,
+          "outsideToleranceProjectedArea": 0.0000517901498824358,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 1337,
+          "minimumAltitude": 0.000010090959542265509,
+          "roundingBand": 0.00003362549924821713,
+          "ratio": 0.300098430294698,
+          "fullFaceProjectedArea": 0.00005394965410232544,
+          "missingProjectedArea": 0.00005394965410232544,
+          "outsideToleranceProjectedArea": 0.00005394965410232544,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 1500,
+          "minimumAltitude": 0.000003157713937723067,
+          "roundingBand": 0.000033625509057087855,
+          "ratio": 0.09390828648458657,
+          "fullFaceProjectedArea": 0.000060839345678687096,
+          "missingProjectedArea": 0.000060839345678687096,
+          "outsideToleranceProjectedArea": 0.000060839345678687096,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 1505,
+          "minimumAltitude": 0.000013735790282284593,
+          "roundingBand": 0.00003362550668112684,
+          "ratio": 0.40849318383636873,
+          "fullFaceProjectedArea": 0.00020901067182421684,
+          "missingProjectedArea": 0.00020901067182421684,
+          "outsideToleranceProjectedArea": 0.00020901067182421684,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 1568,
+          "minimumAltitude": 0.000010090959542349707,
+          "roundingBand": 0.00003362549924793656,
+          "ratio": 0.300098430299706,
+          "fullFaceProjectedArea": 0.00005394965410232544,
+          "missingProjectedArea": 0.00005394965410232544,
+          "outsideToleranceProjectedArea": 0.00005394965410232544,
+          "physicalRelation": null
+        }
+      ]
+    },
+    {
+      "group": 9266,
+      "family": 157,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceFacetOrdinal": 1271,
+          "minimumAltitude": 0.000006213961373977607,
+          "roundingBand": 0.00006450031086740156,
+          "ratio": 0.09634002209310501,
+          "fullFaceProjectedArea": 0.000027785077691078186,
+          "missingProjectedArea": 0.000027785077691078186,
+          "outsideToleranceProjectedArea": 0.000027785077691078186,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 1337,
+          "minimumAltitude": 0.000016198025926058368,
+          "roundingBand": 0.0000645001469424538,
+          "ratio": 0.2511316127777203,
+          "fullFaceProjectedArea": 0.00008659996092319489,
+          "missingProjectedArea": 0.00008659996092319489,
+          "outsideToleranceProjectedArea": 0.00008659996092319489,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 1505,
+          "minimumAltitude": 0.000004676038233063964,
+          "roundingBand": 0.00006450019416947243,
+          "ratio": 0.07249649854972229,
+          "fullFaceProjectedArea": 0.00007115304470062256,
+          "missingProjectedArea": 0.00007115304470062256,
+          "outsideToleranceProjectedArea": 0.00007115304470062256,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 1568,
+          "minimumAltitude": 0.000016198025926270936,
+          "roundingBand": 0.00006450014694202571,
+          "ratio": 0.2511316127826827,
+          "fullFaceProjectedArea": 0.00008659996092319489,
+          "missingProjectedArea": 0.00008659996092319489,
+          "outsideToleranceProjectedArea": 0.00008659996092319489,
+          "physicalRelation": null
+        }
+      ]
+    },
+    {
+      "group": 9268,
+      "family": 157,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceFacetOrdinal": 1271,
+          "minimumAltitude": 0.000006213961373977607,
+          "roundingBand": 0.00006450031086740156,
+          "ratio": 0.09634002209310501,
+          "fullFaceProjectedArea": 0.000027785077691078186,
+          "missingProjectedArea": 0.000027785077691078186,
+          "outsideToleranceProjectedArea": 0.000027785077691078186,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 1337,
+          "minimumAltitude": 0.000016198025926058368,
+          "roundingBand": 0.0000645001469424538,
+          "ratio": 0.2511316127777203,
+          "fullFaceProjectedArea": 0.00008659996092319489,
+          "missingProjectedArea": 0.00008659996092319489,
+          "outsideToleranceProjectedArea": 0.00008659996092319489,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 1505,
+          "minimumAltitude": 0.000004676038233063964,
+          "roundingBand": 0.00006450019416947243,
+          "ratio": 0.07249649854972229,
+          "fullFaceProjectedArea": 0.00007115304470062256,
+          "missingProjectedArea": 0.00007115304470062256,
+          "outsideToleranceProjectedArea": 0.00007115304470062256,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 1568,
+          "minimumAltitude": 0.000016198025926270936,
+          "roundingBand": 0.00006450014694202571,
+          "ratio": 0.2511316127826827,
+          "fullFaceProjectedArea": 0.00008659996092319489,
+          "missingProjectedArea": 0.00008659996092319489,
+          "outsideToleranceProjectedArea": 0.00008659996092319489,
+          "physicalRelation": null
+        }
+      ]
+    },
+    {
+      "group": 1228,
+      "family": 158,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceFacetOrdinal": 2416,
+          "minimumAltitude": 0.000003157713937723067,
+          "roundingBand": 0.000033625509057087855,
+          "ratio": 0.09390828648458657,
+          "fullFaceProjectedArea": 0.000060839345678687096,
+          "missingProjectedArea": 0.000060839345678687096,
+          "outsideToleranceProjectedArea": 0.000060839345678687096,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 2420,
+          "minimumAltitude": 0.00001912388211590169,
+          "roundingBand": 0.00003362549924807867,
+          "ratio": 0.5687315443203244,
+          "fullFaceProjectedArea": 0.00010224268771708012,
+          "missingProjectedArea": 0.00010224268771708012,
+          "outsideToleranceProjectedArea": 0.00010224268771708012,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 2421,
+          "minimumAltitude": 0.000013735790282284593,
+          "roundingBand": 0.00003362550668112684,
+          "ratio": 0.40849318383636873,
+          "fullFaceProjectedArea": 0.00020901067182421684,
+          "missingProjectedArea": 0.00020901067182421684,
+          "outsideToleranceProjectedArea": 0.00020901067182421684,
+          "physicalRelation": null
+        }
+      ]
+    },
+    {
+      "group": 2625,
+      "family": 158,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceFacetOrdinal": 2187,
+          "minimumAltitude": 0.000006213961373871325,
+          "roundingBand": 0.00004685756775141638,
+          "ratio": 0.1326138267960674,
+          "fullFaceProjectedArea": 0.000027785077691078186,
+          "missingProjectedArea": 0.000027785077691078186,
+          "outsideToleranceProjectedArea": 0.000027785077691078186,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 2188,
+          "minimumAltitude": 0.0000014216563828492245,
+          "roundingBand": 0.00004685755982242991,
+          "ratio": 0.030339957698110903,
+          "fullFaceProjectedArea": 0.00003206823021173477,
+          "missingProjectedArea": 0.00003206823021173477,
+          "outsideToleranceProjectedArea": 0.00003206823021173477,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 2253,
+          "minimumAltitude": 0.000016198025926270936,
+          "roundingBand": 0.000046857492480762634,
+          "ratio": 0.3456869983582891,
+          "fullFaceProjectedArea": 0.00008659996092319489,
+          "missingProjectedArea": 0.00008659996092319489,
+          "outsideToleranceProjectedArea": 0.00008659996092319489,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 2421,
+          "minimumAltitude": 0.000010874808801245748,
+          "roundingBand": 0.00004685754293479252,
+          "ratio": 0.2320823525975157,
+          "fullFaceProjectedArea": 0.0001654764637351036,
+          "missingProjectedArea": 0.0001654764637351036,
+          "outsideToleranceProjectedArea": 0.0001654764637351036,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 2484,
+          "minimumAltitude": 0.000016198025926058368,
+          "roundingBand": 0.000046857492480959214,
+          "ratio": 0.3456869983523024,
+          "fullFaceProjectedArea": 0.00008659996092319489,
+          "missingProjectedArea": 0.00008659996092319489,
+          "outsideToleranceProjectedArea": 0.00008659996092319489,
+          "physicalRelation": null
+        }
+      ]
+    },
+    {
+      "group": 3651,
+      "family": 158,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceFacetOrdinal": 2420,
+          "minimumAltitude": 0.000013016812093471873,
+          "roundingBand": 0.00004685749248038205,
+          "ratio": 0.27779574630293447,
+          "fullFaceProjectedArea": 0.00006959214806556702,
+          "missingProjectedArea": 0.00006959214806556702,
+          "outsideToleranceProjectedArea": 0.00006959214806556702,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 2421,
+          "minimumAltitude": 0.000010874808801245748,
+          "roundingBand": 0.00004685754293479252,
+          "ratio": 0.2320823525975157,
+          "fullFaceProjectedArea": 0.0001654764637351036,
+          "missingProjectedArea": 0.0001654764637351036,
+          "outsideToleranceProjectedArea": 0.0001654764637351036,
+          "physicalRelation": null
+        }
+      ]
+    },
+    {
+      "group": 4635,
+      "family": 158,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceFacetOrdinal": 2187,
+          "minimumAltitude": 0.000006213961373871325,
+          "roundingBand": 0.00004685756775141638,
+          "ratio": 0.1326138267960674,
+          "fullFaceProjectedArea": 0.000027785077691078186,
+          "missingProjectedArea": 0.000027785077691078186,
+          "outsideToleranceProjectedArea": 0.000027785077691078186,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 2188,
+          "minimumAltitude": 0.000007212823561518051,
+          "roundingBand": 0.00004685752774398286,
+          "ratio": 0.15393094575810767,
+          "fullFaceProjectedArea": 0.00016269925981760025,
+          "missingProjectedArea": 0.00016269925981760025,
+          "outsideToleranceProjectedArea": 0.00016269925981760025,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 2417,
+          "minimumAltitude": 0.000026614944192093657,
+          "roundingBand": 0.000046857547179878355,
+          "ratio": 0.5679969566038807,
+          "fullFaceProjectedArea": 0.0009177736937999725,
+          "missingProjectedArea": 0.0009177736937999725,
+          "outsideToleranceProjectedArea": 0.0009177736937999725,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 2420,
+          "minimumAltitude": 0.0000017803076633677807,
+          "roundingBand": 0.00004685762802145938,
+          "ratio": 0.03799397747048684,
+          "fullFaceProjectedArea": 0.00000951811671257019,
+          "missingProjectedArea": 0.00000951811671257019,
+          "outsideToleranceProjectedArea": 0.00000951811671257019,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 2483,
+          "minimumAltitude": 0.000008075359819696299,
+          "roundingBand": 0.00004685759056379436,
+          "ratio": 0.17233834950822075,
+          "fullFaceProjectedArea": 0.00012287870049476624,
+          "missingProjectedArea": 0.00012287870049476624,
+          "outsideToleranceProjectedArea": 0.00012287870049476624,
+          "physicalRelation": null
+        }
+      ]
+    },
+    {
+      "group": 5864,
+      "family": 158,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceFacetOrdinal": 2187,
+          "minimumAltitude": 0.000006213961373977607,
+          "roundingBand": 0.000046857567751160174,
+          "ratio": 0.1326138267990607,
+          "fullFaceProjectedArea": 0.000027785077691078186,
+          "missingProjectedArea": 0.000027785077691078186,
+          "outsideToleranceProjectedArea": 0.000027785077691078186,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 2188,
+          "minimumAltitude": 0.000007212823560242656,
+          "roundingBand": 0.000046857527746631513,
+          "ratio": 0.15393094572218805,
+          "fullFaceProjectedArea": 0.00016269925981760025,
+          "missingProjectedArea": 0.00016269925981760025,
+          "outsideToleranceProjectedArea": 0.00016269925981760025,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 2417,
+          "minimumAltitude": 0.000026614944192767242,
+          "roundingBand": 0.00004685754717258197,
+          "ratio": 0.567996956706701,
+          "fullFaceProjectedArea": 0.0009177736937999725,
+          "missingProjectedArea": 0.0009177736937999725,
+          "outsideToleranceProjectedArea": 0.0009177736937999725,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 2420,
+          "minimumAltitude": 0.0000017803076633677807,
+          "roundingBand": 0.00004685762802145938,
+          "ratio": 0.03799397747048684,
+          "fullFaceProjectedArea": 0.00000951811671257019,
+          "missingProjectedArea": 0.00000951811671257019,
+          "outsideToleranceProjectedArea": 0.00000951811671257019,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 2483,
+          "minimumAltitude": 0.000008075359819094487,
+          "roundingBand": 0.00004685759054211255,
+          "ratio": 0.17233834957512126,
+          "fullFaceProjectedArea": 0.00012287870049476624,
+          "missingProjectedArea": 0.00012287870049476624,
+          "outsideToleranceProjectedArea": 0.00012287870049476624,
+          "physicalRelation": null
+        }
+      ]
+    },
+    {
+      "group": 6854,
+      "family": 158,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceFacetOrdinal": 2420,
+          "minimumAltitude": 0.000013016812093259307,
+          "roundingBand": 0.00004685749248062667,
+          "ratio": 0.2777957462969478,
+          "fullFaceProjectedArea": 0.00006959214806556702,
+          "missingProjectedArea": 0.00006959214806556702,
+          "outsideToleranceProjectedArea": 0.00006959214806556702,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 2421,
+          "minimumAltitude": 0.000010874808801670879,
+          "roundingBand": 0.00004685754293420694,
+          "ratio": 0.23208235260948887,
+          "fullFaceProjectedArea": 0.0001654764637351036,
+          "missingProjectedArea": 0.0001654764637351036,
+          "outsideToleranceProjectedArea": 0.0001654764637351036,
+          "physicalRelation": null
+        }
+      ]
+    },
+    {
+      "group": 7871,
+      "family": 158,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceFacetOrdinal": 2187,
+          "minimumAltitude": 0.000006213961373977607,
+          "roundingBand": 0.000046857567751160174,
+          "ratio": 0.1326138267990607,
+          "fullFaceProjectedArea": 0.000027785077691078186,
+          "missingProjectedArea": 0.000027785077691078186,
+          "outsideToleranceProjectedArea": 0.000027785077691078186,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 2188,
+          "minimumAltitude": 0.0000014216563830259035,
+          "roundingBand": 0.00004685755995006738,
+          "ratio": 0.030339957619237044,
+          "fullFaceProjectedArea": 0.00003206823021173477,
+          "missingProjectedArea": 0.00003206823021173477,
+          "outsideToleranceProjectedArea": 0.00003206823021173477,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 2253,
+          "minimumAltitude": 0.000016198025926058368,
+          "roundingBand": 0.000046857492480959214,
+          "ratio": 0.3456869983523024,
+          "fullFaceProjectedArea": 0.00008659996092319489,
+          "missingProjectedArea": 0.00008659996092319489,
+          "outsideToleranceProjectedArea": 0.00008659996092319489,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 2421,
+          "minimumAltitude": 0.000010874808801670879,
+          "roundingBand": 0.00004685754293420694,
+          "ratio": 0.23208235260948887,
+          "fullFaceProjectedArea": 0.0001654764637351036,
+          "missingProjectedArea": 0.0001654764637351036,
+          "outsideToleranceProjectedArea": 0.0001654764637351036,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 2484,
+          "minimumAltitude": 0.000016198025926270936,
+          "roundingBand": 0.000046857492480762634,
+          "ratio": 0.3456869983582891,
+          "fullFaceProjectedArea": 0.00008659996092319489,
+          "missingProjectedArea": 0.00008659996092319489,
+          "outsideToleranceProjectedArea": 0.00008659996092319489,
+          "physicalRelation": null
+        }
+      ]
+    },
+    {
+      "group": 9267,
+      "family": 158,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceFacetOrdinal": 2420,
+          "minimumAltitude": 0.000013016812093259307,
+          "roundingBand": 0.0000645001469417296,
+          "ratio": 0.2018105804474971,
+          "fullFaceProjectedArea": 0.00006959214806556702,
+          "missingProjectedArea": 0.00006959214806556702,
+          "outsideToleranceProjectedArea": 0.00006959214806556702,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 2421,
+          "minimumAltitude": 0.000004676038233063964,
+          "roundingBand": 0.00006450019416947243,
+          "ratio": 0.07249649854972229,
+          "fullFaceProjectedArea": 0.00007115304470062256,
+          "missingProjectedArea": 0.00007115304470062256,
+          "outsideToleranceProjectedArea": 0.00007115304470062256,
+          "physicalRelation": null
+        }
+      ]
+    },
+    {
+      "group": 9656,
+      "family": 100,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceFacetOrdinal": 12,
+          "minimumAltitude": 0.00004315837287515549,
+          "directionalFloat32RoundingBound": 0.00012947511862546645,
+          "ratio": 0.33333333333333337,
+          "physicalRelation": null
+        }
+      ]
+    },
+    {
+      "group": 9684,
+      "family": 100,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceFacetOrdinal": 13,
+          "minimumAltitude": 0.000018835927371974608,
+          "directionalFloat32RoundingBound": 0.000089195424129592,
+          "ratio": 0.2111759381805046,
+          "physicalRelation": null
+        },
+        {
+          "sourceFacetOrdinal": 38,
+          "minimumAltitude": 0.000019892691913714002,
+          "directionalFloat32RoundingBound": 0.00009171145137788154,
+          "ratio": 0.2169052131968725,
+          "physicalRelation": null
+        }
+      ]
+    },
+    {
+      "group": 898,
+      "family": 109,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceFacetOrdinal": 169,
+          "minimumAltitude": 0.000013101614964173784,
+          "directionalRoundingBound": 0.000048938397016567345,
+          "ratio": 0.2677164713780558
+        },
+        {
+          "sourceFacetOrdinal": 257,
+          "minimumAltitude": 0.000002697413705307083,
+          "directionalRoundingBound": 0.000048552953872670716,
+          "ratio": 0.05555611945631576
+        },
+        {
+          "sourceFacetOrdinal": 323,
+          "minimumAltitude": 0.000002697413705307083,
+          "directionalRoundingBound": 0.000048552953872670716,
+          "ratio": 0.05555611945631576
+        }
+      ],
+      "sourcePlaneEvents": []
+    },
+    {
+      "group": 9597,
+      "family": 109,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceFacetOrdinal": 169,
+          "minimumAltitude": 0.00008631674575031098,
+          "directionalRoundingBound": 0.00012947511862546645,
+          "ratio": 0.6666666666666667
+        },
+        {
+          "sourceFacetOrdinal": 323,
+          "minimumAltitude": 0.00004315837287515549,
+          "directionalRoundingBound": 0.00012947511862546645,
+          "ratio": 0.33333333333333337
+        }
+      ],
+      "sourcePlaneEvents": [
+        {
+          "sourceFacetOrdinal": 260,
+          "projectedAreaPerPerimeter": 2.9227290076667457e-16,
+          "areaOutsideTolerance": 0,
+          "possibleSourcePlaneOffset": [
+            -0.00004400791898488983,
+            0.00004230882676508081
+          ]
+        },
+        {
+          "sourceFacetOrdinal": 312,
+          "projectedAreaPerPerimeter": 1.0036122520636204e-16,
+          "areaOutsideTolerance": 0,
+          "possibleSourcePlaneOffset": [
+            -0.00002919833641794623,
+            0.00005711840933074625
+          ]
+        }
+      ]
+    },
+    {
+      "group": 9598,
+      "family": 109,
+      "status": "sourceQuantization",
+      "events": [],
+      "sourcePlaneEvents": [
+        {
+          "sourceFacetOrdinal": 260,
+          "projectedAreaPerPerimeter": 1.0461398457170262e-7,
+          "areaOutsideTolerance": 0,
+          "possibleSourcePlaneOffset": [
+            0.000009940047128871,
+            0.000028821835261600005
+          ]
+        },
+        {
+          "sourceFacetOrdinal": 312,
+          "projectedAreaPerPerimeter": 1.006800264492947e-16,
+          "areaOutsideTolerance": 0,
+          "possibleSourcePlaneOffset": [
+            -0.000018408743179060173,
+            0.00002474962969447681
+          ]
+        }
+      ]
+    },
+    {
+      "group": 9639,
+      "family": 104,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceFacetOrdinal": 25,
+          "minimumAltitude": 0.000023390163677814596,
+          "directionalRoundingBound": 0.00012947558869540272,
+          "ratio": 0.18065307841805633
+        },
+        {
+          "sourceFacetOrdinal": 44,
+          "minimumAltitude": 0.00003327385202891602,
+          "directionalRoundingBound": 0.00012947488358569937,
+          "ratio": 0.25699078545138887
+        }
+      ],
+      "sourcePlaneEvents": []
+    },
+    {
+      "group": 9654,
+      "family": 104,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceFacetOrdinal": 25,
+          "minimumAltitude": 0.00005225968692458386,
+          "directionalRoundingBound": 0.00009171137709957592,
+          "ratio": 0.5698277419588056
+        }
+      ],
+      "sourcePlaneEvents": []
+    },
+    {
+      "group": 2579,
+      "family": 249,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceFacetOrdinal": 566,
+          "minimumAltitude": 0.0000022959724564700543,
+          "directionalRoundingBound": 0.00003362550892832562,
+          "ratio": 0.06828067528625453
+        },
+        {
+          "sourceFacetOrdinal": 631,
+          "minimumAltitude": 0.000010090959542349707,
+          "directionalRoundingBound": 0.00003362549924793656,
+          "ratio": 0.300098430299706
+        },
+        {
+          "sourceFacetOrdinal": 794,
+          "minimumAltitude": 0.000003157713938284849,
+          "directionalRoundingBound": 0.000033625509066127195,
+          "ratio": 0.0939082864760488
+        },
+        {
+          "sourceFacetOrdinal": 799,
+          "minimumAltitude": 0.000013735790282196254,
+          "directionalRoundingBound": 0.00003362550668035644,
+          "ratio": 0.4084931838431007
+        },
+        {
+          "sourceFacetOrdinal": 862,
+          "minimumAltitude": 0.000010090959542265509,
+          "directionalRoundingBound": 0.00003362549924821713,
+          "ratio": 0.300098430294698
+        },
+        {
+          "sourceFacetOrdinal": 1705,
+          "minimumAltitude": 0.000011985285981178511,
+          "directionalRoundingBound": 0.00003362550447272328,
+          "ratio": 0.3564343842306031
+        },
+        {
+          "sourceFacetOrdinal": 1711,
+          "minimumAltitude": 0.000011985285981178511,
+          "directionalRoundingBound": 0.00003362550447272328,
+          "ratio": 0.3564343842306031
+        }
+      ],
+      "sourcePlaneEvents": []
+    },
+    {
+      "group": 3609,
+      "family": 249,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceFacetOrdinal": 794,
+          "minimumAltitude": 0.000003157713938284849,
+          "directionalRoundingBound": 0.000033625509066127195,
+          "ratio": 0.0939082864760488
+        },
+        {
+          "sourceFacetOrdinal": 798,
+          "minimumAltitude": 0.00001912388211590169,
+          "directionalRoundingBound": 0.00003362549924807867,
+          "ratio": 0.5687315443203244
+        },
+        {
+          "sourceFacetOrdinal": 799,
+          "minimumAltitude": 0.000013735790282196254,
+          "directionalRoundingBound": 0.00003362550668035644,
+          "ratio": 0.4084931838431007
+        }
+      ],
+      "sourcePlaneEvents": []
+    },
+    {
+      "group": 4594,
+      "family": 249,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceFacetOrdinal": 566,
+          "minimumAltitude": 0.000008087137929538576,
+          "directionalRoundingBound": 0.0000336255051799145,
+          "ratio": 0.24050606485368914
+        },
+        {
+          "sourceFacetOrdinal": 794,
+          "minimumAltitude": 0.000004948999277921661,
+          "directionalRoundingBound": 0.000033625504679571304,
+          "ratio": 0.14717992562735735
+        },
+        {
+          "sourceFacetOrdinal": 795,
+          "minimumAltitude": 0.000022204264473916057,
+          "directionalRoundingBound": 0.0000336255080142402,
+          "ratio": 0.6603398962630597
+        },
+        {
+          "sourceFacetOrdinal": 798,
+          "minimumAltitude": 0.00000788743154764699,
+          "directionalRoundingBound": 0.000033625515056691996,
+          "ratio": 0.2345668619305586
+        },
+        {
+          "sourceFacetOrdinal": 861,
+          "minimumAltitude": 0.000005214370072163584,
+          "directionalRoundingBound": 0.00003362551223693697,
+          "ratio": 0.15507184055431877
+        },
+        {
+          "sourceFacetOrdinal": 1704,
+          "minimumAltitude": 0.0000066707702152707225,
+          "directionalRoundingBound": 0.00003362550106493251,
+          "ratio": 0.19838426206316254
+        }
+      ],
+      "sourcePlaneEvents": []
+    },
+    {
+      "group": 5894,
+      "family": 249,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceFacetOrdinal": 566,
+          "minimumAltitude": 0.000008087137929538576,
+          "directionalRoundingBound": 0.0000336255051799145,
+          "ratio": 0.24050606485368914
+        },
+        {
+          "sourceFacetOrdinal": 794,
+          "minimumAltitude": 0.000004948999277921661,
+          "directionalRoundingBound": 0.000033625504679571304,
+          "ratio": 0.14717992562735735
+        },
+        {
+          "sourceFacetOrdinal": 795,
+          "minimumAltitude": 0.000022204264473916057,
+          "directionalRoundingBound": 0.0000336255080142402,
+          "ratio": 0.6603398962630597
+        },
+        {
+          "sourceFacetOrdinal": 798,
+          "minimumAltitude": 0.00000788743154764699,
+          "directionalRoundingBound": 0.000033625515056691996,
+          "ratio": 0.2345668619305586
+        },
+        {
+          "sourceFacetOrdinal": 861,
+          "minimumAltitude": 0.000005214370072163584,
+          "directionalRoundingBound": 0.00003362551223693697,
+          "ratio": 0.15507184055431877
+        },
+        {
+          "sourceFacetOrdinal": 1704,
+          "minimumAltitude": 0.0000066707702152707225,
+          "directionalRoundingBound": 0.00003362550106493251,
+          "ratio": 0.19838426206316254
+        }
+      ],
+      "sourcePlaneEvents": []
+    },
+    {
+      "group": 6885,
+      "family": 249,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceFacetOrdinal": 794,
+          "minimumAltitude": 0.000003157713938284849,
+          "directionalRoundingBound": 0.000033625509066127195,
+          "ratio": 0.0939082864760488
+        },
+        {
+          "sourceFacetOrdinal": 798,
+          "minimumAltitude": 0.00001912388211590169,
+          "directionalRoundingBound": 0.00003362549924807867,
+          "ratio": 0.5687315443203244
+        },
+        {
+          "sourceFacetOrdinal": 799,
+          "minimumAltitude": 0.000013735790282196254,
+          "directionalRoundingBound": 0.00003362550668035644,
+          "ratio": 0.4084931838431007
+        }
+      ],
+      "sourcePlaneEvents": []
+    },
+    {
+      "group": 7906,
+      "family": 249,
+      "status": "sourceQuantization",
+      "events": [
+        {
+          "sourceFacetOrdinal": 566,
+          "minimumAltitude": 0.0000022959724564700543,
+          "directionalRoundingBound": 0.00003362550892832562,
+          "ratio": 0.06828067528625453
+        },
+        {
+          "sourceFacetOrdinal": 631,
+          "minimumAltitude": 0.000010090959542349707,
+          "directionalRoundingBound": 0.00003362549924793656,
+          "ratio": 0.300098430299706
+        },
+        {
+          "sourceFacetOrdinal": 794,
+          "minimumAltitude": 0.000003157713938284849,
+          "directionalRoundingBound": 0.000033625509066127195,
+          "ratio": 0.0939082864760488
+        },
+        {
+          "sourceFacetOrdinal": 799,
+          "minimumAltitude": 0.000013735790282196254,
+          "directionalRoundingBound": 0.00003362550668035644,
+          "ratio": 0.4084931838431007
+        },
+        {
+          "sourceFacetOrdinal": 862,
+          "minimumAltitude": 0.000010090959542265509,
+          "directionalRoundingBound": 0.00003362549924821713,
+          "ratio": 0.300098430294698
+        },
+        {
+          "sourceFacetOrdinal": 1705,
+          "minimumAltitude": 0.000011985285981178511,
+          "directionalRoundingBound": 0.00003362550447272328,
+          "ratio": 0.3564343842306031
+        },
+        {
+          "sourceFacetOrdinal": 1711,
+          "minimumAltitude": 0.000011985285981178511,
+          "directionalRoundingBound": 0.00003362550447272328,
+          "ratio": 0.3564343842306031
+        }
+      ],
+      "sourcePlaneEvents": []
+    }
+  ],
+  "unresolved": []
+}

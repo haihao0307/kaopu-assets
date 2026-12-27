@@ -1,0 +1,534 @@
+{
+  "schema": "kaopu.001-whole74-source-verification/1",
+  "sourcePrototype": 74,
+  "sourceParents": 26,
+  "sourceComplete": true,
+  "sourceTolerance": 0.0014597851550206542,
+  "verifiedGroups": [
+    581,
+    582,
+    583,
+    584,
+    585,
+    1645,
+    1646,
+    2762,
+    2764,
+    3785,
+    3786,
+    4818,
+    4819,
+    5731,
+    5732,
+    6711,
+    6712,
+    7738,
+    7740,
+    8844,
+    8845,
+    9917,
+    9918,
+    9919,
+    9920,
+    9921
+  ],
+  "physicalUnit": null,
+  "physicalConnections": null,
+  "materialVolume": null,
+  "rows": [
+    {
+      "sourceGroup": 581,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 8.264167551646007e-06
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 1.848673261299744e-05
+      }
+    },
+    {
+      "sourceGroup": 582,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 8.241866420464077e-06
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 1.591490316923412e-05
+      }
+    },
+    {
+      "sourceGroup": 583,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 8.242171724839103e-06
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 1.7789022809905337e-05
+      }
+    },
+    {
+      "sourceGroup": 584,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 1.646717363204526e-05
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.339654868508121e-05
+      }
+    },
+    {
+      "sourceGroup": 585,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 1.6206770460825276e-05
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.3396563000509173e-05
+      }
+    },
+    {
+      "sourceGroup": 1645,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 8.264081043469103e-06
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 1.848666939481287e-05
+      }
+    },
+    {
+      "sourceGroup": 1646,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 1.4908482606010744e-05
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 1.5870685823400785e-05
+      }
+    },
+    {
+      "sourceGroup": 2762,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 7.65487969776589e-06
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.1058742005740085e-05
+      }
+    },
+    {
+      "sourceGroup": 2764,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 1.5760832076220098e-05
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 1.5870724206014814e-05
+      }
+    },
+    {
+      "sourceGroup": 3785,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 1.0889497218054544e-05
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 1.778891220139806e-05
+      }
+    },
+    {
+      "sourceGroup": 3786,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 1.4101556590830324e-05
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.023510036431712e-05
+      }
+    },
+    {
+      "sourceGroup": 4818,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.3270017103900347e-05
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.8076656929267064e-05
+      }
+    },
+    {
+      "sourceGroup": 4819,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.327549338219756e-05
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 3.052229939999916e-05
+      }
+    },
+    {
+      "sourceGroup": 5731,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.341149365426995e-05
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.7716444856056414e-05
+      }
+    },
+    {
+      "sourceGroup": 5732,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.3736344920316668e-05
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.5270745493567354e-05
+      }
+    },
+    {
+      "sourceGroup": 6711,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 1.0889533441162565e-05
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.0235068746097582e-05
+      }
+    },
+    {
+      "sourceGroup": 6712,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 1.516994393765644e-05
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 1.7788880582539405e-05
+      }
+    },
+    {
+      "sourceGroup": 7738,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.3154202774730372e-05
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.864856342275391e-05
+      }
+    },
+    {
+      "sourceGroup": 7740,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.555317446781565e-05
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.620254587080244e-05
+      }
+    },
+    {
+      "sourceGroup": 8844,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.579342208263776e-05
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.85839235552315e-05
+      }
+    },
+    {
+      "sourceGroup": 8845,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.6800301504612422e-05
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.8583923555231485e-05
+      }
+    },
+    {
+      "sourceGroup": 9917,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.926923295572827e-05
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.75513309856347e-05
+      }
+    },
+    {
+      "sourceGroup": 9918,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 3.025327897733354e-05
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.755133098663913e-05
+      }
+    },
+    {
+      "sourceGroup": 9919,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 3.0253255479720475e-05
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.7551330985634565e-05
+      }
+    },
+    {
+      "sourceGroup": 9920,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 3.044937483425841e-05
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.991310292990195e-05
+      }
+    },
+    {
+      "sourceGroup": 9921,
+      "upper": {
+        "sourceRecords": 1142,
+        "nondegenerateSourceRecords": 1129,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 3.044938959611508e-05
+      },
+      "lower": {
+        "sourceRecords": 610,
+        "nondegenerateSourceRecords": 601,
+        "reverseRemainingRecords": 0,
+        "reverseRemainingArea": 0,
+        "forwardRejectedDomains": 0,
+        "forwardMaxAreaPerPerimeter": 2.991311946738639e-05
+      }
+    }
+  ]
+}

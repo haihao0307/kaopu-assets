@@ -1,0 +1,37 @@
+{
+  "schema": "kaopu.001-diagonal-22-reverse-proof/1",
+  "lipGroups": [
+    178,
+    10328
+  ],
+  "groups": [
+    {
+      "sourceGroup": 174,
+      "sourcePrototype": 22,
+      "orientedFaces": 248,
+      "unsupportedFaces": 0,
+      "maximumUnsupportedWidth": 0.0001589527532718633
+    },
+    {
+      "sourceGroup": 178,
+      "sourcePrototype": 22,
+      "orientedFaces": 250,
+      "unsupportedFaces": 0,
+      "maximumUnsupportedWidth": 0.0001585985185612433
+    },
+    {
+      "sourceGroup": 10324,
+      "sourcePrototype": 22,
+      "orientedFaces": 250,
+      "unsupportedFaces": 0,
+      "maximumUnsupportedWidth": 0.0001576537992552263
+    },
+    {
+      "sourceGroup": 10328,
+      "sourcePrototype": 22,
+      "orientedFaces": 250,
+      "unsupportedFaces": 0,
+      "maximumUnsupportedWidth": 0.0001598188987198546
+    }
+  ]
+}

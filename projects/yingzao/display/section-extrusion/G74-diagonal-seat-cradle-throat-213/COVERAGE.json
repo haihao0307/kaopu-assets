@@ -1,0 +1,58 @@
+{
+  "schema": "kaopu.001-diagonal-213-throat-support/1",
+  "sourceComplete": false,
+  "domains": [
+    [
+      0,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      11,
+      0
+    ],
+    [
+      13,
+      0
+    ],
+    [
+      15,
+      0
+    ],
+    [
+      16,
+      0
+    ],
+    [
+      19,
+      0
+    ]
+  ],
+  "maximumUnsupportedWidth": 2.5556617556865753e-05,
+  "maximumPriorOverlapWidth": 1.0719191195294818e-05,
+  "sourceGroups": [
+    1891,
+    1892,
+    1965,
+    1966,
+    8524,
+    8525,
+    8598,
+    8599
+  ]
+}

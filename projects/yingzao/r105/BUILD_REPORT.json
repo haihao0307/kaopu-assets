@@ -1,0 +1,717 @@
+{
+  "file": "Hall_Source001_Linear_Taper_R105.KaoPu",
+  "bytes": 378704,
+  "sha256": "d8d3ce3b86787fbfa6c9b5ee14d96d84e1fb57265e16fa87e94dee747b4f6fc7",
+  "modules": 62,
+  "customFunctionClosureBytes": 142025,
+  "currentAssemblyAndDataBytes": 1937035,
+  "readFiles": 44,
+  "counts": {
+    "sourceGroups": 9221,
+    "geometricChildIds": 208,
+    "sourceGroupsWithoutFunctions": 1267,
+    "oldAuthoredStudyInstances": 663
+  },
+  "verification": {
+    "profile": "kaopu.project-student/0.1-draft",
+    "files": 115,
+    "decodedBytes": 2107758,
+    "graphSha256": "e7b261be54814225950965212cae4d8f95fce4c6d3f69c3fcf1c783c36ee819e",
+    "contentSha256": "2c6336978fe9f00ae13e2380b9ba00d018d57577cbdcdbb8d3165c052ff531f5",
+    "allPayloadsReadBack": true
+  },
+  "files": [
+    {
+      "path": "r105/mainhall.mjs",
+      "bytes": 1543,
+      "sha256": "8146bfe7f85ebccef08f13c0df896ae9d1ff011df0576d276cd5278aaf50c0e4",
+      "layer": "function"
+    },
+    {
+      "path": "r104/mainhall.mjs",
+      "bytes": 2014,
+      "sha256": "237041e78703042b29bd322c77869f38b79579c524876c78c3f232948e0abf81",
+      "layer": "function"
+    },
+    {
+      "path": "r103/mainhall.mjs",
+      "bytes": 1621,
+      "sha256": "285421101f9b8f60219d91b18fe78b4ac178effe56a4e7202dcef3ca02e0d44c",
+      "layer": "function"
+    },
+    {
+      "path": "r102/mainhall.mjs",
+      "bytes": 1653,
+      "sha256": "b3abbe3f230e751bdaa1a845c96f960c2e4e8730cae6f04e933080720e268944",
+      "layer": "function"
+    },
+    {
+      "path": "r101/mainhall.mjs",
+      "bytes": 1663,
+      "sha256": "c8cffa727ca2f22e3266029c833379f7a1cffd206cace023b8400c222999c3e0",
+      "layer": "function"
+    },
+    {
+      "path": "r100/mainhall.mjs",
+      "bytes": 1804,
+      "sha256": "8bd3743c6ab96b85e890210929e9b9346ba9da00e3f63b9dabd8a5ad7b417b97",
+      "layer": "function"
+    },
+    {
+      "path": "r99/mainhall.mjs",
+      "bytes": 1534,
+      "sha256": "76919c224f9fda8e7de39484ff4f779b6164b7ee11b770ad6c9b70bbd086acce",
+      "layer": "function"
+    },
+    {
+      "path": "r98/mainhall.mjs",
+      "bytes": 1761,
+      "sha256": "0eaceeb9b13d085283356adab70b646041478ae5c8b8652dc0c56171fa1de44e",
+      "layer": "function"
+    },
+    {
+      "path": "r97/mainhall.mjs",
+      "bytes": 1544,
+      "sha256": "e0f16882860868295783757a5cc2810da8f35071c0a533f79119924545132dc1",
+      "layer": "function"
+    },
+    {
+      "path": "r96/mainhall.mjs",
+      "bytes": 1513,
+      "sha256": "60c62125e5c0de59fa4c493916131cc954f4e75dc0e16d571f06774a49823030",
+      "layer": "function"
+    },
+    {
+      "path": "r95/mainhall.mjs",
+      "bytes": 1518,
+      "sha256": "90384ff2c3b057760c589dd1c5fe594e04787778a68417313119b74c0feec23d",
+      "layer": "function"
+    },
+    {
+      "path": "r94/mainhall.mjs",
+      "bytes": 1386,
+      "sha256": "517944491138baeabf9aa8ee926b70b64fd07b9242c8c81a81e05abef4e68fc1",
+      "layer": "function"
+    },
+    {
+      "path": "r93/mainhall.mjs",
+      "bytes": 1271,
+      "sha256": "a881d0c17c5b0ba270a677e4f964ab07b6f2aa0b05043349f7748e3a2dbaecfc",
+      "layer": "function"
+    },
+    {
+      "path": "r92/mainhall.mjs",
+      "bytes": 1479,
+      "sha256": "60c522d5907043060a747b242954330432b3bad32432378698a31af6561cfd8c",
+      "layer": "function"
+    },
+    {
+      "path": "r91/mainhall.mjs",
+      "bytes": 1314,
+      "sha256": "8a8f16b9efdc540956f98e945654d2375aaac2185ee713943f546b8a76188da1",
+      "layer": "function"
+    },
+    {
+      "path": "r90/mainhall.mjs",
+      "bytes": 1526,
+      "sha256": "b1eecf72b8ba712452d2853d9554f6f871878a660f95f654321a2468318fd43b",
+      "layer": "function"
+    },
+    {
+      "path": "r89/mainhall.mjs",
+      "bytes": 7746,
+      "sha256": "7037763c17e0d602ae5066314cb276e2ea448eb817db562c559181edadf17911",
+      "layer": "function"
+    },
+    {
+      "path": "r45/shared-members.mjs",
+      "bytes": 1740,
+      "sha256": "bd4c6844a53887b5f154c1e6c1f36abd23170cd96a7febd8e4f0d47657a8a0ef",
+      "layer": "function"
+    },
+    {
+      "path": "r19/shape-mothers.mjs",
+      "bytes": 3674,
+      "sha256": "f431ac4e04b1b7edac1d66af2c6b0257b2e5819247b844880218579f398b62b9",
+      "layer": "function"
+    },
+    {
+      "path": "r19/column-definition.mjs",
+      "bytes": 1981,
+      "sha256": "4ee6a8d5b1f1a52520d70dc8d4cf1f62828de9862034f2ba9155a77c5917c0fe",
+      "layer": "function"
+    },
+    {
+      "path": "r19/frame.mjs",
+      "bytes": 372,
+      "sha256": "b9b4a23e9ebd4dc85ac572627d20f1a08f8fd5162a4f43b9bb21f94a4af0d9ad",
+      "layer": "function"
+    },
+    {
+      "path": "r37/column-frame.mjs",
+      "bytes": 931,
+      "sha256": "c676ca4ce4ad403a05c7ae2701c3bca450d5aaa7678c7250e8c517baadd6b73e",
+      "layer": "function"
+    },
+    {
+      "path": "r37/beam-frame.mjs",
+      "bytes": 909,
+      "sha256": "705d513e94580719f8afc6cee23ab931f8404c6c1b4c1d74e15484be06d22f54",
+      "layer": "function"
+    },
+    {
+      "path": "r43/box-study.mjs",
+      "bytes": 1398,
+      "sha256": "6d46611eb12820e420e1da7000efaff20a8a7225c23cbaa57a70914b44a4fcad",
+      "layer": "function"
+    },
+    {
+      "path": "r19/basic-domains.mjs",
+      "bytes": 1322,
+      "sha256": "1ab6982d25e77ca61d776b451e494fa34bdf351ea246d317326faa5372da4e84",
+      "layer": "function"
+    },
+    {
+      "path": "r50/study.mjs",
+      "bytes": 688,
+      "sha256": "f23540bd427510b12f7979aab24786ebf819601ebca877ea31378b6e0056f844",
+      "layer": "function"
+    },
+    {
+      "path": "r48/profile-extrusion.mjs",
+      "bytes": 2037,
+      "sha256": "7a174d4fc11dd6ff19ea105825f6ff2f7eedcae060fefd3ff5937e0c65caa3f2",
+      "layer": "function"
+    },
+    {
+      "path": "r67/mother.mjs",
+      "bytes": 3344,
+      "sha256": "0001180cb720b3b0225552430c852ce894fbef8eb894e362b417c1ff7cb95a41",
+      "layer": "function"
+    },
+    {
+      "path": "r55/mother.mjs",
+      "bytes": 3501,
+      "sha256": "d0b5536405809c05f041b28be21c5a57b626e26bca427b07a28a6ae048ebff30",
+      "layer": "function"
+    },
+    {
+      "path": "r61/profile-bands.mjs",
+      "bytes": 1693,
+      "sha256": "d2df3ef6715a0ba38a80951b01ff6a9c4363f3da95709e9672889b1739455cc7",
+      "layer": "function"
+    },
+    {
+      "path": "r67/upper-domains.mjs",
+      "bytes": 2010,
+      "sha256": "95287df9375796288a537acbceb84733fa225541772a0aa4ef74f83f3487187a",
+      "layer": "function"
+    },
+    {
+      "path": "r61/carriers.mjs",
+      "bytes": 4692,
+      "sha256": "4e961cbba1786eebced109315c6c0a9a5e17382a2fd11add83381ec0e2adc117",
+      "layer": "function"
+    },
+    {
+      "path": "r19/member-mother.mjs",
+      "bytes": 1120,
+      "sha256": "d7b954797408759a099bc18b0fa8a1768edf348247893755b8dea73713371180",
+      "layer": "function"
+    },
+    {
+      "path": "r70/mother.mjs",
+      "bytes": 4074,
+      "sha256": "6b664d298052fdf5802c52fac67bbc2ab6e40087d52f6043cd14bdf3553e43ba",
+      "layer": "function"
+    },
+    {
+      "path": "r71/study.mjs",
+      "bytes": 1270,
+      "sha256": "a03281d1e77565e660b9fe3c9403350471777b91697f7a54bba203f4e99e0d34",
+      "layer": "function"
+    },
+    {
+      "path": "r71/mother.mjs",
+      "bytes": 2279,
+      "sha256": "feb7339d296847a0e561473d088d062c6359fe6a3d653ff75dd0155f9436b5bd",
+      "layer": "function"
+    },
+    {
+      "path": "r82/mother.mjs",
+      "bytes": 1587,
+      "sha256": "24b74f8ea8faa547e1458c76ee82856bdd04f15e5934f7e61dc0cb9057c46c3b",
+      "layer": "function"
+    },
+    {
+      "path": "r84/mother.mjs",
+      "bytes": 2932,
+      "sha256": "f518827d1ae14b5bb774fe8991c453e1940f824e00f6beb9c0eaf1667cfd419f",
+      "layer": "function"
+    },
+    {
+      "path": "r73/math.mjs",
+      "bytes": 330,
+      "sha256": "e6c424a619208769b8e33556af5778dbb2c497e52bc93ad5f8ccf497f0ed5765",
+      "layer": "function"
+    },
+    {
+      "path": "r87/mother.mjs",
+      "bytes": 1964,
+      "sha256": "2b0bf7fcbcb2c87021c555a0a67ab5a744775cd145d97046f1bba43178a3f270",
+      "layer": "function"
+    },
+    {
+      "path": "r88/mother.mjs",
+      "bytes": 3027,
+      "sha256": "f06997d367ae0c25af7cad4ba27a2c3285921bebd193b81b3faa16b7ec3036df",
+      "layer": "function"
+    },
+    {
+      "path": "r86/mother.mjs",
+      "bytes": 3400,
+      "sha256": "bbf4bfa8927bdd6c3565d7f79221e38c5828b025457d8c681d69b72802c59308",
+      "layer": "function"
+    },
+    {
+      "path": "r85/mother.mjs",
+      "bytes": 4757,
+      "sha256": "3320e5b62572c0b2dc191108fcfce2ca756b73ebaa938d526136255cadbbcc3a",
+      "layer": "function"
+    },
+    {
+      "path": "r90/mother.mjs",
+      "bytes": 2823,
+      "sha256": "00409d71ce921babd263fe8fe99d4547383671956f514afae3e1e92346f5915b",
+      "layer": "function"
+    },
+    {
+      "path": "r90/legacy-study.mjs",
+      "bytes": 838,
+      "sha256": "bf7ea5d0d23ed53078f466e95078ac6e7a63a7c94e0e1a245efa6a32ad23f545",
+      "layer": "function"
+    },
+    {
+      "path": "r91/mother.mjs",
+      "bytes": 2507,
+      "sha256": "626c1101af03f85c3f6c3c20d681ae129bf292868c2010a7b6b5643b8f4ed450",
+      "layer": "function"
+    },
+    {
+      "path": "r92/study.mjs",
+      "bytes": 892,
+      "sha256": "f54caaa3b9cfa866a4aba94aa88bdc5a02c814ca16eb65d96a1fef26c45f0009",
+      "layer": "function"
+    },
+    {
+      "path": "r94/mother.mjs",
+      "bytes": 2672,
+      "sha256": "bd008ca70816b1106e85acd2bd686b84d92d259623f5dd30bf0e35009b13242d",
+      "layer": "function"
+    },
+    {
+      "path": "r96/mother.mjs",
+      "bytes": 5045,
+      "sha256": "e601bc1eff4b5818630bb8a5d65f177357d91669ef2f65c5288d664a5cf695f6",
+      "layer": "function"
+    },
+    {
+      "path": "r97/mother.mjs",
+      "bytes": 3443,
+      "sha256": "95e30d5c7938c4d65f21d095a26f416abc9cfcfa42962fb1b697f84c16f117a2",
+      "layer": "function"
+    },
+    {
+      "path": "r99/mother.mjs",
+      "bytes": 4855,
+      "sha256": "fea79b000f0e8e1407b8756531ec9b9170ee702c0e5f1990071ab89d53915bfa",
+      "layer": "function"
+    },
+    {
+      "path": "r100/additional-data.mjs",
+      "bytes": 1675,
+      "sha256": "d86c40c5917f246ea7d6e4fc2e7c9025a0dca317ef415050c10c16814f790009",
+      "layer": "function"
+    },
+    {
+      "path": "r101/mother.mjs",
+      "bytes": 4022,
+      "sha256": "d33c945764cbc60444e073b0dc9763aa6d7c9d510f14c144ef5fa1bd45e9b152",
+      "layer": "function"
+    },
+    {
+      "path": "r101/data.mjs",
+      "bytes": 725,
+      "sha256": "e2c991b9af074aa2b1e6b69f190d7b43f0c8ebc71beea0525119e72fa582f181",
+      "layer": "function"
+    },
+    {
+      "path": "r102/mother.mjs",
+      "bytes": 4097,
+      "sha256": "c0791d8f54ca944018afc43c44d383ccb5e38b899e03780499e76207ba9a2cad",
+      "layer": "function"
+    },
+    {
+      "path": "r102/data.mjs",
+      "bytes": 738,
+      "sha256": "e02e5a096c84f96e37ae6f3ebaaff9efcbde16ba4f58ed825a2c3e8d253a8b79",
+      "layer": "function"
+    },
+    {
+      "path": "r103/mother.mjs",
+      "bytes": 7183,
+      "sha256": "7fdf2e7a4f73c5c9ee45f6af590ea7d71451e2c645b33132a0d7b98e4f94f97c",
+      "layer": "function"
+    },
+    {
+      "path": "r103/arc.mjs",
+      "bytes": 921,
+      "sha256": "3771cffbc921cd510cc0311183f0b6fb2b4f51d0ddab446861a38e78155230b8",
+      "layer": "function"
+    },
+    {
+      "path": "r103/data.mjs",
+      "bytes": 720,
+      "sha256": "fcbdfff9fadd96d8e746786fb3f3293698fb8a46813c2dffee958d3cbdae6754",
+      "layer": "function"
+    },
+    {
+      "path": "r104/mother.mjs",
+      "bytes": 4439,
+      "sha256": "5b0aeb65d54efa8fefd849ebecceeb8a15e5b1bcbcdb7139420b282cfa535af2",
+      "layer": "function"
+    },
+    {
+      "path": "r104/data.mjs",
+      "bytes": 1962,
+      "sha256": "41a36a6635750db184453c3ee6bc78c6ddd9b45c2e5d0c5ad4af4f9d104debdc",
+      "layer": "function"
+    },
+    {
+      "path": "r105/mother.mjs",
+      "bytes": 2546,
+      "sha256": "d4b1960d543ca4c6682da9e58e5d4961311cef59b8b0714d9e1d0fac2bdf4d7d",
+      "layer": "function"
+    },
+    {
+      "path": "r89/assembly.current.json",
+      "bytes": 62272,
+      "sha256": "486aa3cef11b004f601cf0e5e83b44a814b5e6ba74a9b44a8cbf4f3f2ae127d2",
+      "layer": "object-data"
+    },
+    {
+      "path": "r67/blocks.native.json",
+      "bytes": 931484,
+      "sha256": "7b74ec66d6945de1d1ceafb62187e61148c64365524ba196f14bd1d45afc1a80",
+      "layer": "object-data"
+    },
+    {
+      "path": "r43/mainhall-box-arrays.native.json",
+      "bytes": 27319,
+      "sha256": "f67ea7a25ef2f6220c533681b5a1372595e36be88debe0d567288a4d4c12e4a7",
+      "layer": "object-data"
+    },
+    {
+      "path": "r50/instances.native.json",
+      "bytes": 75262,
+      "sha256": "f19e7f7ed6f804406f46d4de7963e953f078329256728ef831d25d1cee99db36",
+      "layer": "object-data"
+    },
+    {
+      "path": "r70/axial-shared.native.json",
+      "bytes": 29355,
+      "sha256": "f9af6077d5816708fc4aed911fb53e0c0677173c30ee9683e00b39df11f31c36",
+      "layer": "object-data"
+    },
+    {
+      "path": "r71/sweeps.native.json",
+      "bytes": 34235,
+      "sha256": "a937713716673174ebe51a09fb5c4cbd60bf471d0e7be6fe23af8522ff683e72",
+      "layer": "object-data"
+    },
+    {
+      "path": "r83/affine.native.json",
+      "bytes": 304983,
+      "sha256": "17f321089dbe26e6603a4c3490ee781a8b887d78df3febbd0159590631fd7c5d",
+      "layer": "object-data"
+    },
+    {
+      "path": "r84/contraction.native.json",
+      "bytes": 130755,
+      "sha256": "e3a4c0c72fffc66093543254377ee4a0b7d35e5a7cbb6d2d4102cd2486ade382",
+      "layer": "object-data"
+    },
+    {
+      "path": "r87/affine-miter.native.json",
+      "bytes": 7750,
+      "sha256": "2ca01ff2ae5a541445df1a64cca999726674cd7842a312c9154e0d33416bbee1",
+      "layer": "object-data"
+    },
+    {
+      "path": "r88/groove-fold.native.json",
+      "bytes": 55856,
+      "sha256": "38b3cfe6a5566b8cb10e10af1cc7c5a25fdcffdffe2b177a639a0f0e9427d597",
+      "layer": "object-data"
+    },
+    {
+      "path": "r45/shared-members.native.json",
+      "bytes": 178989,
+      "sha256": "6ffe3947199bf3c16f795a451acbe6951b89c5f481f3f1a90305ee69a4045fbd",
+      "layer": "object-data"
+    },
+    {
+      "path": "r90/mainhall.definition.json",
+      "bytes": 582,
+      "sha256": "48cc14d790f25cce4b9aa61147c5f842e1b55dd641573814a56bdf8052348850",
+      "layer": "object-data"
+    },
+    {
+      "path": "r90/longitudinal.native.json",
+      "bytes": 4571,
+      "sha256": "40254815558040bc0a2715253ae02b1e773a7ae8eea92e79f9a7ef6c4e20ba01",
+      "layer": "object-data"
+    },
+    {
+      "path": "r91/mainhall.definition.json",
+      "bytes": 354,
+      "sha256": "33e5f9e53f5ff382dc8671f6def03c1f6295203d69c31f8cb2719f39850159c9",
+      "layer": "object-data"
+    },
+    {
+      "path": "r91/end-sloped-axial.native.json",
+      "bytes": 15840,
+      "sha256": "bfda5cfd493bb5469441a79ad3d9e4dc531a2859da10028e030db18cc8143716",
+      "layer": "object-data"
+    },
+    {
+      "path": "r92/mainhall.definition.json",
+      "bytes": 442,
+      "sha256": "815c3dd480f4a772925cce8a0c0f09b71d16d86a4471187d13786ad6f3f5a12b",
+      "layer": "object-data"
+    },
+    {
+      "path": "r92/rotated-block.native.json",
+      "bytes": 7632,
+      "sha256": "2045bed38dc0558fceea2844565ea6288c7d7f9b4bd834a4f1ffcd1b0ae6ebeb",
+      "layer": "object-data"
+    },
+    {
+      "path": "r93/mainhall.definition.json",
+      "bytes": 400,
+      "sha256": "a36afe947b346ecca8ada32d8a96dd57a87f5b6d15a6ea84174daabc7cc5593c",
+      "layer": "object-data"
+    },
+    {
+      "path": "r93/affine-reuse.native.json",
+      "bytes": 1828,
+      "sha256": "7c76e40dad6ade584fea3925d8c2eb16518514d023757576d87dd60028138708",
+      "layer": "object-data"
+    },
+    {
+      "path": "r94/mainhall.definition.json",
+      "bytes": 242,
+      "sha256": "c8a6d7852f0219a0ebaa9eb4dab870299eb3b93f47e6b32525fde29fb188f5bd",
+      "layer": "object-data"
+    },
+    {
+      "path": "r94/raised-floor.native.json",
+      "bytes": 5286,
+      "sha256": "76b22272ef8f4161ed33b393206be1245777a38b69416219419e2eb2f46fa21a",
+      "layer": "object-data"
+    },
+    {
+      "path": "r95/mainhall.definition.json",
+      "bytes": 249,
+      "sha256": "726a5ae73d64d174fc03ac3b93518af805806e7d516b55afd79b5a8026a3ee71",
+      "layer": "object-data"
+    },
+    {
+      "path": "r95/block-parameters.native.json",
+      "bytes": 5105,
+      "sha256": "4854521898319f029b50ac93d37dbee7aa74bd56e985db32a070d109d2dc3f75",
+      "layer": "object-data"
+    },
+    {
+      "path": "r96/mainhall.definition.json",
+      "bytes": 244,
+      "sha256": "b66bd99a02b5934c4b901ed8d468b8b43037cfbdea7ac64b35fe037e8e89b0b1",
+      "layer": "object-data"
+    },
+    {
+      "path": "r96/corner-relief.native.json",
+      "bytes": 2992,
+      "sha256": "004743a11aadbf689fca6c333cbc8b214e2b70d73898cb10ddfee13b967d35e5",
+      "layer": "object-data"
+    },
+    {
+      "path": "r97/mainhall.definition.json",
+      "bytes": 249,
+      "sha256": "da60c065b885f2a98ac1736f6e017e5270090fcf8d61303afeae8e2d768772c4",
+      "layer": "object-data"
+    },
+    {
+      "path": "r97/stepped-cross.native.json",
+      "bytes": 5198,
+      "sha256": "09206434119581491b03e61ca078169fc713a4c8c79e1fe2ea7509f9e1e42c28",
+      "layer": "object-data"
+    },
+    {
+      "path": "r98/mainhall.definition.json",
+      "bytes": 252,
+      "sha256": "84e16e1f69151a066d0c0b5fa10a7149b60136c8ad568c7be40ee61aafefdab0",
+      "layer": "object-data"
+    },
+    {
+      "path": "r98/axial-cap.native.json",
+      "bytes": 5439,
+      "sha256": "217bc751f302a458b5a27c326184c6f41a91aa7002819f9fb90779c0e316694e",
+      "layer": "object-data"
+    },
+    {
+      "path": "r99/mainhall.definition.json",
+      "bytes": 257,
+      "sha256": "ad6cffca1f018539b2fef9e22820a3dde388ab37d85d1547c2e252afa1b4f28a",
+      "layer": "object-data"
+    },
+    {
+      "path": "r99/single-groove.native.json",
+      "bytes": 8759,
+      "sha256": "3ee7d42591c7f7a250a64b12e9631f38efa5041260120b91005145214d9b4230",
+      "layer": "object-data"
+    },
+    {
+      "path": "r100/mainhall.definition.json",
+      "bytes": 269,
+      "sha256": "379ac398b0650661116ae49f4faef760e2e2299f675ba7dbf48ff3051d812b0b",
+      "layer": "object-data"
+    },
+    {
+      "path": "r100/additional-single-groove.native.json",
+      "bytes": 4994,
+      "sha256": "a059cf346b82f3080e527ccdeb83eaca89495dde094af65068fb0c111e5a0413",
+      "layer": "object-data"
+    },
+    {
+      "path": "r101/mainhall.definition.json",
+      "bytes": 229,
+      "sha256": "47e86f56cf53d751d425702b740cf3b8aab3957de471000dff942394eee7900e",
+      "layer": "object-data"
+    },
+    {
+      "path": "r101/crowned-single-groove.native.json",
+      "bytes": 6264,
+      "sha256": "ec5c76b28de8092fa9bfaf604fe00d161fa11f6a2f53f24d275a8de7c6085996",
+      "layer": "object-data"
+    },
+    {
+      "path": "r102/mainhall.definition.json",
+      "bytes": 229,
+      "sha256": "14e8a53f26df4debbca7f4af14d20fb2c0dd253b925122daebb5c73ef91364a1",
+      "layer": "object-data"
+    },
+    {
+      "path": "r102/crowned-bottom-pocket.native.json",
+      "bytes": 4897,
+      "sha256": "13d5adcb67d3b5eec7ddb1d6d5487a2b5cd6ab354284d3bb1ba59060fb0a752d",
+      "layer": "object-data"
+    },
+    {
+      "path": "r103/mainhall.definition.json",
+      "bytes": 225,
+      "sha256": "a0d04bde72c1c5810f7776dc008131f7ba45b35d31eaaae6f8d46f30581b910c",
+      "layer": "object-data"
+    },
+    {
+      "path": "r103/raised-spine-fork.native.json",
+      "bytes": 5080,
+      "sha256": "fbc3bf9a9d4c1c46c8516f32b7fda8a7c8a65663e40d65dcacdf097fe50ba67a",
+      "layer": "object-data"
+    },
+    {
+      "path": "r104/mainhall.definition.json",
+      "bytes": 264,
+      "sha256": "a96b2e423ed23fe9621ad052007623ead6d4c64a8193a7aa6f6751b095e071d9",
+      "layer": "object-data"
+    },
+    {
+      "path": "r104/inclined-pocket.native.json",
+      "bytes": 4651,
+      "sha256": "d3b4c462297f42f0001b83588ad37652914a77bd574b24de194f8ebf806efda4",
+      "layer": "object-data"
+    },
+    {
+      "path": "r104/crown-extension.native.json",
+      "bytes": 2528,
+      "sha256": "5ad07131cb03021f51d7ad8c49b74444cca3f1b6b16c1996d3dda45c5ca963e0",
+      "layer": "object-data"
+    },
+    {
+      "path": "r105/mainhall.definition.json",
+      "bytes": 215,
+      "sha256": "59061955efce82adef4efe92ef7b655802ad92f58424555840977499bfd86516",
+      "layer": "object-data"
+    },
+    {
+      "path": "r105/tapered.native.json",
+      "bytes": 3009,
+      "sha256": "c0413d26d5b392c9602fca36cc19f71e39a5bcbd4be24e187611b6f874ca1756",
+      "layer": "object-data"
+    },
+    {
+      "path": "r105/EQUIVALENCE_VERIFICATION.json",
+      "bytes": 7738,
+      "sha256": "906977bcfd0b190a569a5a69665057e8cc70c901ca85a0a53c0845cb2f8623a4",
+      "layer": "evidence"
+    },
+    {
+      "path": "r105/CANONICAL_SOURCE_VERIFICATION.json",
+      "bytes": 639,
+      "sha256": "53db5ae65eb3717ddd25d29d31967836e52135161c4c2ee1b7d832763e80ef1e",
+      "layer": "evidence"
+    },
+    {
+      "path": "r105/NEGATIVE_VERIFICATION.json",
+      "bytes": 630,
+      "sha256": "652ddcbf6ee33be3c12762de91a35eab2244eec77868694e5ae0ce54251b4480",
+      "layer": "evidence"
+    },
+    {
+      "path": "r105/SHARED_SHAPE_VERIFICATION.json",
+      "bytes": 496,
+      "sha256": "61a93f30cc9c8abfe3418b1fa8b280b940955f8cf3e23c62c3453ee80285b5c2",
+      "layer": "evidence"
+    },
+    {
+      "path": "r105/CONSTRUCTION_VERIFICATION.json",
+      "bytes": 801,
+      "sha256": "dd601da5005275f84992fb368cfaeb11b2d662ab9425567d98684e3f72b5594e",
+      "layer": "evidence"
+    },
+    {
+      "path": "r105/GPU_SHADER_VERIFICATION.json",
+      "bytes": 438,
+      "sha256": "28dc636d96a7190c0b7cfe7a03f4cc458859f2fcee7683713b914bb1b7e948fe",
+      "layer": "evidence"
+    },
+    {
+      "path": "tooling/kaopu_project_codec.py",
+      "bytes": 6536,
+      "sha256": "c1a318b2bd8d00d812d50e23d2c2d6df80a0628c5fe0812cd0dbe18fb7c297b4",
+      "layer": "tooling"
+    },
+    {
+      "path": "tooling/kaopu_teacher_codec.py",
+      "bytes": 10113,
+      "sha256": "ebd91898ee92b3aee9aa9a9d5fba05dd63f3ff78b9179cc386a1f53002f7b50d",
+      "layer": "tooling"
+    },
+    {
+      "path": "tooling/native_container.py",
+      "bytes": 1307,
+      "sha256": "b924b18408277c4026d256915768f15ead919144ef5006f16a2ad0b5bc585f53",
+      "layer": "tooling"
+    }
+  ],
+  "complete": false,
+  "scope": "partial source-001 assembly with shared shape variables; materials and other projects are preserved external packages; source geometry is not physical construction semantics"
+}

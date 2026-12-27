@@ -1,0 +1,109 @@
+{
+  "schema": "kaopu.001-diagonal-213-compound-directed/1",
+  "sourceComplete": false,
+  "directedSourceCoverageComplete": true,
+  "physicalConnections": null,
+  "sourceUnits": null,
+  "tolerance": 0.0014597851550206542,
+  "axisCoordSpreadLimit": 0.00015,
+  "overlays": [
+    {
+      "kind": "seat213Throat",
+      "domains": 10,
+      "previousCoDirectedOverlap": 1.1006681167040591e-05,
+      "previousOpposingOverlap": 1.1006681167040591e-05
+    },
+    {
+      "kind": "diagonalWingLips213",
+      "domains": 40,
+      "previousCoDirectedOverlap": 0.0,
+      "previousOpposingOverlap": 0.0
+    },
+    {
+      "kind": "seat213EdgeCollars",
+      "domains": 60,
+      "previousCoDirectedOverlap": 0.0,
+      "previousOpposingOverlap": 0.0
+    },
+    {
+      "kind": "diagonalWingDeck213",
+      "domains": 3,
+      "previousCoDirectedOverlap": 2.7959372401656777e-06,
+      "previousOpposingOverlap": 0.0
+    }
+  ],
+  "records": [
+    {
+      "sourceGroup": 1891,
+      "sourceRecords": 877,
+      "degenerate": 4,
+      "sameDirected": 857,
+      "alreadyDrawnOpposing": 16,
+      "exactSourceInterface": [],
+      "unresolved": []
+    },
+    {
+      "sourceGroup": 1892,
+      "sourceRecords": 877,
+      "degenerate": 2,
+      "sameDirected": 859,
+      "alreadyDrawnOpposing": 16,
+      "exactSourceInterface": [],
+      "unresolved": []
+    },
+    {
+      "sourceGroup": 1965,
+      "sourceRecords": 877,
+      "degenerate": 7,
+      "sameDirected": 854,
+      "alreadyDrawnOpposing": 16,
+      "exactSourceInterface": [],
+      "unresolved": []
+    },
+    {
+      "sourceGroup": 1966,
+      "sourceRecords": 877,
+      "degenerate": 5,
+      "sameDirected": 856,
+      "alreadyDrawnOpposing": 16,
+      "exactSourceInterface": [],
+      "unresolved": []
+    },
+    {
+      "sourceGroup": 8524,
+      "sourceRecords": 877,
+      "degenerate": 0,
+      "sameDirected": 861,
+      "alreadyDrawnOpposing": 16,
+      "exactSourceInterface": [],
+      "unresolved": []
+    },
+    {
+      "sourceGroup": 8525,
+      "sourceRecords": 877,
+      "degenerate": 1,
+      "sameDirected": 860,
+      "alreadyDrawnOpposing": 16,
+      "exactSourceInterface": [],
+      "unresolved": []
+    },
+    {
+      "sourceGroup": 8598,
+      "sourceRecords": 877,
+      "degenerate": 0,
+      "sameDirected": 861,
+      "alreadyDrawnOpposing": 16,
+      "exactSourceInterface": [],
+      "unresolved": []
+    },
+    {
+      "sourceGroup": 8599,
+      "sourceRecords": 877,
+      "degenerate": 2,
+      "sameDirected": 859,
+      "alreadyDrawnOpposing": 16,
+      "exactSourceInterface": [],
+      "unresolved": []
+    }
+  ]
+}

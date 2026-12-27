@@ -1,0 +1,121 @@
+{
+  "passed": true,
+  "strictCompleteGroups": [
+    901,
+    902,
+    9593,
+    9594,
+    1540,
+    1541,
+    8954,
+    8955
+  ],
+  "families": [
+    {
+      "prototype": 111,
+      "minAreaFraction": 0.9999901334811453
+    },
+    {
+      "prototype": 178,
+      "minAreaFraction": 0.9999884784326738
+    }
+  ],
+  "records": [
+    {
+      "sourceGroup": 901,
+      "sourcePrototype": 111,
+      "nondegenerateFacets": 444,
+      "fullyCoveredFacets": 444,
+      "remainingFacetOrdinals": [],
+      "directedAreaFraction": 0.9999951261250951,
+      "maximumReverseAreaPerPerimeter": 1.7339814580800003e-05,
+      "addedDomains": 5,
+      "exactOppositeSourcePairs": 2,
+      "sourceComplete": true
+    },
+    {
+      "sourceGroup": 902,
+      "sourcePrototype": 111,
+      "nondegenerateFacets": 444,
+      "fullyCoveredFacets": 444,
+      "remainingFacetOrdinals": [],
+      "directedAreaFraction": 0.9999922651999145,
+      "maximumReverseAreaPerPerimeter": 1.916555319107551e-05,
+      "addedDomains": 5,
+      "exactOppositeSourcePairs": 2,
+      "sourceComplete": true
+    },
+    {
+      "sourceGroup": 9593,
+      "sourcePrototype": 111,
+      "nondegenerateFacets": 444,
+      "fullyCoveredFacets": 444,
+      "remainingFacetOrdinals": [],
+      "directedAreaFraction": 0.9999901334811453,
+      "maximumReverseAreaPerPerimeter": 3.745243771987332e-05,
+      "addedDomains": 5,
+      "exactOppositeSourcePairs": 2,
+      "sourceComplete": true
+    },
+    {
+      "sourceGroup": 9594,
+      "sourcePrototype": 111,
+      "nondegenerateFacets": 444,
+      "fullyCoveredFacets": 444,
+      "remainingFacetOrdinals": [],
+      "directedAreaFraction": 0.9999927743140264,
+      "maximumReverseAreaPerPerimeter": 2.4399686538487733e-05,
+      "addedDomains": 5,
+      "exactOppositeSourcePairs": 2,
+      "sourceComplete": true
+    },
+    {
+      "sourceGroup": 1540,
+      "sourcePrototype": 178,
+      "nondegenerateFacets": 362,
+      "fullyCoveredFacets": 362,
+      "remainingFacetOrdinals": [],
+      "directedAreaFraction": 0.9999955679720586,
+      "maximumReverseAreaPerPerimeter": 1.7591937822745922e-05,
+      "addedDomains": 0,
+      "exactOppositeSourcePairs": 2,
+      "sourceComplete": true
+    },
+    {
+      "sourceGroup": 1541,
+      "sourcePrototype": 178,
+      "nondegenerateFacets": 362,
+      "fullyCoveredFacets": 362,
+      "remainingFacetOrdinals": [],
+      "directedAreaFraction": 0.999994646350848,
+      "maximumReverseAreaPerPerimeter": 2.4651811182756832e-05,
+      "addedDomains": 0,
+      "exactOppositeSourcePairs": 2,
+      "sourceComplete": true
+    },
+    {
+      "sourceGroup": 8954,
+      "sourcePrototype": 178,
+      "nondegenerateFacets": 362,
+      "fullyCoveredFacets": 362,
+      "remainingFacetOrdinals": [],
+      "directedAreaFraction": 0.9999884784326738,
+      "maximumReverseAreaPerPerimeter": 2.9980837964670025e-05,
+      "addedDomains": 0,
+      "exactOppositeSourcePairs": 2,
+      "sourceComplete": true
+    },
+    {
+      "sourceGroup": 8955,
+      "sourcePrototype": 178,
+      "nondegenerateFacets": 362,
+      "fullyCoveredFacets": 362,
+      "remainingFacetOrdinals": [],
+      "directedAreaFraction": 0.9999915694769644,
+      "maximumReverseAreaPerPerimeter": 3.550741020986866e-05,
+      "addedDomains": 0,
+      "exactOppositeSourcePairs": 2,
+      "sourceComplete": true
+    }
+  ]
+}

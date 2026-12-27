@@ -1,0 +1,307 @@
+{
+  "schema": "kaopu.001-northerly-return44-source/1",
+  "passed": true,
+  "sourceComplete": true,
+  "toleranceInSourceCoordinates": 0.0014597851550206542,
+  "sourceGroups": [
+    10237,
+    10238,
+    10239,
+    10240,
+    10241
+  ],
+  "reverse": false,
+  "strictlyCompleteSourceGroups": [
+    261,
+    262,
+    263,
+    264,
+    265,
+    1569,
+    1570,
+    2728,
+    2729,
+    3758,
+    3759,
+    4742,
+    4743,
+    5748,
+    5749,
+    6738,
+    6739,
+    7759,
+    7760,
+    8925,
+    8926,
+    10237,
+    10238,
+    10239,
+    10240,
+    10241
+  ],
+  "physicalUnit": null,
+  "physicalConnections": null,
+  "materialVolume": null,
+  "instances": [
+    {
+      "sourceGroup": 261,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 954,
+      "remainderBefore": 0,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.0005258862778680101
+    },
+    {
+      "sourceGroup": 262,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 954,
+      "remainderBefore": 0,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.0005258862778680101
+    },
+    {
+      "sourceGroup": 263,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 954,
+      "remainderBefore": 0,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.0005264891986169841
+    },
+    {
+      "sourceGroup": 264,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 954,
+      "remainderBefore": 0,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.0005258862778680101
+    },
+    {
+      "sourceGroup": 265,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 954,
+      "remainderBefore": 0,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.0005258862778680101
+    },
+    {
+      "sourceGroup": 1569,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 953,
+      "remainderBefore": 0,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.0005258862778680121
+    },
+    {
+      "sourceGroup": 1570,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 954,
+      "remainderBefore": 0,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.0005256667804206994
+    },
+    {
+      "sourceGroup": 2728,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 953,
+      "remainderBefore": 0,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.0005258862778680121
+    },
+    {
+      "sourceGroup": 2729,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 954,
+      "remainderBefore": 0,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.0005256667804206994
+    },
+    {
+      "sourceGroup": 3758,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 954,
+      "remainderBefore": 0,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.0005264891986169868
+    },
+    {
+      "sourceGroup": 3759,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 954,
+      "remainderBefore": 0,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.000526269702456349
+    },
+    {
+      "sourceGroup": 4742,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 953,
+      "remainderBefore": 0,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.0005290199605281781
+    },
+    {
+      "sourceGroup": 4743,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 954,
+      "remainderBefore": 0,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.0005288004697634008
+    },
+    {
+      "sourceGroup": 5748,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 953,
+      "remainderBefore": 0,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.0005290199605281781
+    },
+    {
+      "sourceGroup": 5749,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 954,
+      "remainderBefore": 0,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.0005288004697634008
+    },
+    {
+      "sourceGroup": 6738,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 954,
+      "remainderBefore": 0,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.0005264891986169868
+    },
+    {
+      "sourceGroup": 6739,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 954,
+      "remainderBefore": 0,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.000526269702456349
+    },
+    {
+      "sourceGroup": 7759,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 953,
+      "remainderBefore": 0,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.0005258862778680121
+    },
+    {
+      "sourceGroup": 7760,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 954,
+      "remainderBefore": 0,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.0005256667804206994
+    },
+    {
+      "sourceGroup": 8925,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 953,
+      "remainderBefore": 0,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.0005258862778680121
+    },
+    {
+      "sourceGroup": 8926,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 954,
+      "remainderBefore": 0,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.0005256667804206994
+    },
+    {
+      "sourceGroup": 10237,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 954,
+      "remainderBefore": 0.01377675449475646,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.0005256667804291923
+    },
+    {
+      "sourceGroup": 10238,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 954,
+      "remainderBefore": 0.013776635751128197,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.0005256667804291923
+    },
+    {
+      "sourceGroup": 10239,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 954,
+      "remainderBefore": 0.013776635751128197,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.000526269702456349
+    },
+    {
+      "sourceGroup": 10240,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 954,
+      "remainderBefore": 0.013776635751128197,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.0005256667804291923
+    },
+    {
+      "sourceGroup": 10241,
+      "sourceRecords": 970,
+      "nondegenerateSourceRecords": 954,
+      "remainderBefore": 0.013776635751128197,
+      "remainderAfter": 0,
+      "reverseRemainingRecords": 0,
+      "forwardRejectedDomains": 0,
+      "forwardMaxAreaPerPerimeter": 0.0005256667804291923
+    }
+  ]
+}

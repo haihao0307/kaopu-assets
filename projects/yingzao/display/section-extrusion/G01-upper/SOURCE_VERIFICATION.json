@@ -1,0 +1,614 @@
+{
+  "placements": 30,
+  "families": 3,
+  "sourceFaces": 3000,
+  "maxUncoveredAreaPerPerimeter": 3.006477485437378e-05,
+  "maxSourcePlaneError": 6.899619857977966e-05,
+  "thinSourceFaceCount": 120,
+  "maxUnmatchedFaces": 0,
+  "sourceTolerance": 0.0014597851550206542,
+  "fullCapContacts": 12,
+  "positiveCapContacts": 12,
+  "capRelations": [
+    {
+      "sourceGroup": 2661,
+      "end": "bottom",
+      "sourceZ": 311.7141418457031,
+      "area": 55.486004578967886,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 2661,
+      "end": "top",
+      "sourceZ": 347.712158203125,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 3692,
+      "end": "bottom",
+      "sourceZ": 310.2668151855469,
+      "area": 55.486004578967886,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 3692,
+      "end": "top",
+      "sourceZ": 346.26483154296875,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 4676,
+      "end": "bottom",
+      "sourceZ": 308.8352508544922,
+      "area": 55.486004578967766,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 4676,
+      "end": "top",
+      "sourceZ": 344.83326721191406,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 5815,
+      "end": "bottom",
+      "sourceZ": 308.8352508544922,
+      "area": 55.486004578967766,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 5815,
+      "end": "top",
+      "sourceZ": 344.83326721191406,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 6805,
+      "end": "bottom",
+      "sourceZ": 310.2668151855469,
+      "area": 55.486004578967766,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 6805,
+      "end": "top",
+      "sourceZ": 346.26483154296875,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 7827,
+      "end": "bottom",
+      "sourceZ": 311.7141418457031,
+      "area": 55.486004578967766,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 7827,
+      "end": "top",
+      "sourceZ": 347.712158203125,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 2662,
+      "end": "bottom",
+      "sourceZ": 384.7668151855469,
+      "area": 55.486004578968014,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 2662,
+      "end": "top",
+      "sourceZ": 398.48138427734375,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 2665,
+      "end": "bottom",
+      "sourceZ": 384.7668151855469,
+      "area": 55.486004578967886,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 2665,
+      "end": "top",
+      "sourceZ": 398.48138427734375,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 3693,
+      "end": "bottom",
+      "sourceZ": 383.3195037841797,
+      "area": 55.486004578968014,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 3693,
+      "end": "top",
+      "sourceZ": 397.03407287597656,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 3696,
+      "end": "bottom",
+      "sourceZ": 383.3195037841797,
+      "area": 55.486004578967886,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 3696,
+      "end": "top",
+      "sourceZ": 397.03407287597656,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 4677,
+      "end": "bottom",
+      "sourceZ": 381.88792419433594,
+      "area": 55.48600457896789,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 4677,
+      "end": "top",
+      "sourceZ": 395.6024932861328,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 4680,
+      "end": "bottom",
+      "sourceZ": 381.88792419433594,
+      "area": 55.486004578967766,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 4680,
+      "end": "top",
+      "sourceZ": 395.6024932861328,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 5811,
+      "end": "bottom",
+      "sourceZ": 381.88792419433594,
+      "area": 55.48600457896789,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 5811,
+      "end": "top",
+      "sourceZ": 395.6024932861328,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 5814,
+      "end": "bottom",
+      "sourceZ": 381.88792419433594,
+      "area": 55.486004578967766,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 5814,
+      "end": "top",
+      "sourceZ": 395.6024932861328,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 6801,
+      "end": "bottom",
+      "sourceZ": 383.3195037841797,
+      "area": 55.48600457896789,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 6801,
+      "end": "top",
+      "sourceZ": 397.03407287597656,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 6804,
+      "end": "bottom",
+      "sourceZ": 383.3195037841797,
+      "area": 55.486004578967766,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 6804,
+      "end": "top",
+      "sourceZ": 397.03407287597656,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 7823,
+      "end": "bottom",
+      "sourceZ": 384.7668151855469,
+      "area": 55.48600457896789,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 7823,
+      "end": "top",
+      "sourceZ": 398.48138427734375,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 7826,
+      "end": "bottom",
+      "sourceZ": 384.7668151855469,
+      "area": 55.486004578967766,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 7826,
+      "end": "top",
+      "sourceZ": 398.48138427734375,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 2663,
+      "end": "bottom",
+      "sourceZ": 417.38153076171875,
+      "area": 55.486004578968014,
+      "coveredFraction": 0.9999999999999998,
+      "opposingGroups": [
+        {
+          "sourceGroup": 2803,
+          "area": 55.486004578968
+        }
+      ],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 2663,
+      "end": "top",
+      "sourceZ": 438.971435546875,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 2664,
+      "end": "bottom",
+      "sourceZ": 417.38153076171875,
+      "area": 55.486004578968014,
+      "coveredFraction": 0.9999999999999991,
+      "opposingGroups": [
+        {
+          "sourceGroup": 2803,
+          "area": 55.486004578967965
+        }
+      ],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 2664,
+      "end": "top",
+      "sourceZ": 438.971435546875,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 3694,
+      "end": "bottom",
+      "sourceZ": 415.9342041015625,
+      "area": 55.486004578968014,
+      "coveredFraction": 0.9999999999999998,
+      "opposingGroups": [
+        {
+          "sourceGroup": 3824,
+          "area": 55.486004578968
+        }
+      ],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 3694,
+      "end": "top",
+      "sourceZ": 437.52410888671875,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 3695,
+      "end": "bottom",
+      "sourceZ": 415.9342041015625,
+      "area": 55.486004578968014,
+      "coveredFraction": 0.9999999999999991,
+      "opposingGroups": [
+        {
+          "sourceGroup": 3824,
+          "area": 55.486004578967965
+        }
+      ],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 3695,
+      "end": "top",
+      "sourceZ": 437.52410888671875,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 4678,
+      "end": "bottom",
+      "sourceZ": 414.50262451171875,
+      "area": 55.48600457896789,
+      "coveredFraction": 1.0000000000000004,
+      "opposingGroups": [
+        {
+          "sourceGroup": 4853,
+          "area": 55.486004578967915
+        }
+      ],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 4678,
+      "end": "top",
+      "sourceZ": 436.092529296875,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 4679,
+      "end": "bottom",
+      "sourceZ": 414.50262451171875,
+      "area": 55.48600457896789,
+      "coveredFraction": 0.999999999999999,
+      "opposingGroups": [
+        {
+          "sourceGroup": 4853,
+          "area": 55.48600457896784
+        }
+      ],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 4679,
+      "end": "top",
+      "sourceZ": 436.092529296875,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 5812,
+      "end": "bottom",
+      "sourceZ": 414.50262451171875,
+      "area": 55.48600457896789,
+      "coveredFraction": 1.0000000000000004,
+      "opposingGroups": [
+        {
+          "sourceGroup": 5694,
+          "area": 55.486004578967915
+        }
+      ],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 5812,
+      "end": "top",
+      "sourceZ": 436.092529296875,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 5813,
+      "end": "bottom",
+      "sourceZ": 414.50262451171875,
+      "area": 55.48600457896789,
+      "coveredFraction": 0.999999999999999,
+      "opposingGroups": [
+        {
+          "sourceGroup": 5694,
+          "area": 55.48600457896784
+        }
+      ],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 5813,
+      "end": "top",
+      "sourceZ": 436.092529296875,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 6802,
+      "end": "bottom",
+      "sourceZ": 415.9342041015625,
+      "area": 55.48600457896789,
+      "coveredFraction": 1.0000000000000004,
+      "opposingGroups": [
+        {
+          "sourceGroup": 6670,
+          "area": 55.486004578967915
+        }
+      ],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 6802,
+      "end": "top",
+      "sourceZ": 437.52410888671875,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 6803,
+      "end": "bottom",
+      "sourceZ": 415.9342041015625,
+      "area": 55.48600457896789,
+      "coveredFraction": 0.999999999999999,
+      "opposingGroups": [
+        {
+          "sourceGroup": 6670,
+          "area": 55.48600457896784
+        }
+      ],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 6803,
+      "end": "top",
+      "sourceZ": 437.52410888671875,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 7824,
+      "end": "bottom",
+      "sourceZ": 417.38153076171875,
+      "area": 55.48600457896789,
+      "coveredFraction": 1.0000000000000004,
+      "opposingGroups": [
+        {
+          "sourceGroup": 7697,
+          "area": 55.486004578967915
+        }
+      ],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 7824,
+      "end": "top",
+      "sourceZ": 438.971435546875,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 7825,
+      "end": "bottom",
+      "sourceZ": 417.38153076171875,
+      "area": 55.48600457896789,
+      "coveredFraction": 0.999999999999999,
+      "opposingGroups": [
+        {
+          "sourceGroup": 7697,
+          "area": 55.48600457896784
+        }
+      ],
+      "physicalConnection": null
+    },
+    {
+      "sourceGroup": 7825,
+      "end": "top",
+      "sourceZ": 438.971435546875,
+      "area": 13.871501144741941,
+      "coveredFraction": 0.0,
+      "opposingGroups": [],
+      "physicalConnection": null
+    }
+  ]
+}

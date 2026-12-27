@@ -1,0 +1,13 @@
+{
+  "schema": "kaopu.001-separated-base/1",
+  "sourceParents": [1615, 8875, 8880],
+  "profileTemplateRef": "base-profile/24",
+  "originZ": 40.954463958740234,
+  "placements": [
+    {"sourceGroup":1615,"origin":[159.87313016255698,413.4791552225749]},
+    {"sourceGroup":8875,"origin":[1061.79833984375,413.4791552225749]},
+    {"sourceGroup":8880,"origin":[1061.79909769694,413.4791552225749]}
+  ],
+  "physicalConnections":null,
+  "physicalUnits":null
+}

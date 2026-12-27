@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>营造法式 · 殿七副五 · 題字摹錄 · 8,025 B</title>
+<link rel="stylesheet" href="../building/hall/entry.css">
+
+<link rel="stylesheet" href="../building/research/illustrations/facsimile.css">
+<script>(()=>{
+ const net=window.fetch.bind(window)
+ const cache=Promise.resolve().then(()=>caches.open('kaopu-yingzao-sha256-v1')).catch(()=>null)
+ const prefixes=new Map()
+ const sha=async a=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),x=>x.toString(16).padStart(2,'0')).join('')
+ window.fetch=async(input,init={})=>{
+  const url=new URL(input instanceof Request?input.url:input,location.href)
+  const key=url.pathname.match(/^\/games\/yingzao\/kp-data\/([a-f0-9]{64})\.bin$/)?.[1]
+  if(!key||url.origin!==location.origin||init.method&&init.method!=='GET')return net(input,init)
+  const store=await cache
+  if(store&&init.cache!=='reload'){
+    try{
+     const hit=await store.match(url)
+     if(hit){
+      const b=await hit.arrayBuffer()
+      if(await sha(b)===key)return new Response(b)
+      await store.delete(url)
+     }
+    }catch{}
+  }
+  let saved=prefixes.get(key)||new Uint8Array()
+  const off=saved.length
+  const response=await net(url,off?{...init,headers:{Range:'bytes='+off+'-'}}:init)
+  if(!response.ok)return response
+  if(response.status===206){
+    const match=/^bytes (\d+)-(\d+)\/(\d+)$/.exec(response.headers.get('Content-Range')||'')
+    if(!match||+match[1]!==off||+match[2]+1!==+match[3]||+match[3]>196608){
+      prefixes.delete(key);await response.body.cancel();throw Error('Invalid range')
+    }
+  }else saved=new Uint8Array()
+  const reader=response.body.getReader()
+  return new Response(new ReadableStream({
+   async start(ctrl){
+    const bytes=new Uint8Array(196608)
+    let n=saved.length
+    if(n){bytes.set(saved);ctrl.enqueue(saved)}
+    try{
+     for(;;){
+      const {done,value}=await reader.read()
+      if(done)break
+      if(value.length+n>bytes.length){n=0;throw Error('Oversize block')}
+      bytes.set(value,n);n+=value.length;ctrl.enqueue(value)
+     }
+     prefixes.delete(key)
+     const b=bytes.slice(0,n)
+     if(await sha(b)!==key){n=0;throw Error('Corrupted block')}
+     if(store)store.put(url,new Response(b)).catch(()=>{})
+     ctrl.close()
+    }catch(e){
+      if(n&&n<bytes.length)prefixes.set(key,bytes.slice(0,n))
+      else prefixes.delete(key)
+      ctrl.error(e)
+    }
+   }
+  }))
+ }
+})()
+</script><script src="../kaopu-load-3f1e2f18d7f320ac.js"></script><script defer src="/project-nav.js" data-home="/#tools/wood/halls-and-frames"></script><script type="module" src="../building/research/illustrations/facsimile.mjs"></script>
+</head>
+<body>
+<main>
+<div id="stages">
+  <div id="view" tabindex="0" aria-label="殿七副五，可拖动旋转、右键平移、滚轮缩放，单击构件辨认，Home 复位">
+    <canvas id="canvas"></canvas>
+    <div id="cine" hidden><b></b><span></span></div>
+    <div id="status" role="status">正在读取 001 构件和位姿…</div>
+  </div>
+  <iframe id="source" title="原站 001 · 原件对照" hidden></iframe>
+  <div id="hall-comparison-label" hidden><span>原站 001 · 原件统一色</span><span>靠谱 · 函数装配</span></div>
+</div>
+<div id="readout" hidden>
+  <strong id="picked-name"></strong><span id="picked-text"></span>
+  <button id="inspect-picked">近看</button><button id="solo">单看</button><button id="set-view" hidden>看整组</button><button id="joint" hidden>看相连件</button><button id="trace" hidden>追到地盘</button><button id="picked-seat">柱端数据</button>
+  <button id="picked-close" aria-label="取消选中">×</button>
+</div>
+<div id="route-panel" hidden><nav id="route-groups" aria-label="从当前构件追到地盘"></nav><span>同点与重叠关系，仅供读图，受力待证</span></div>
+<div id="assembly-panel" hidden>
+  <select id="instance-picker" aria-label="切换到另一处同形组合"></select>
+  <select id="assembly-mode" aria-label="整组、下联或同形组合"></select>
+  <nav id="assembly-layers" aria-label="组合内的读图层次"></nav>
+  <span id="assembly-status"></span>
+</div>
+<div class="quick-actions" aria-label="整殿查看">
+  <button id="fit" title="恢复当前取景">复位</button>
+  <button hidden disabled id="compare" aria-pressed="false">原件对照</button>
+  <label id="hall-color-label" hidden><select id="hall-color" aria-label="木材配色">
+    <option value="wood-8">分材显色</option>
+    <option value="source">原站统一色</option><option value="gray">灰模检查</option>
+  </select></label>
+  <button id="seed" title="保留形体与色系，改变木纹种子">换木纹</button>
+  <select id="axis-view" aria-label="按柱网、铺作、梁架或椽列查看"><option value="">构架关系</option></select>
+  <label class="members"><i id="swatch"></i><select id="role" aria-label="按部件查看"><option value="-1">全部构件</option></select></label>
+  <button id="options-toggle" type="button" aria-expanded="false" aria-controls="display-options">构件详情</button>
+</div>
+<section class="sequence" aria-label="自下而上读图">
+  <div id="timeline" hidden><output></output><input type="range" min="0" step="0.05" aria-label="演示进度"><select aria-label="演示倍速"><option>0.5×</option><option selected>1×</option><option>1.5×</option><option>2×</option></select><button type="button">退出演示</button></div>
+  <div class="steps"><button id="play" type="button">整殿演示</button>
+    <button id="back" aria-label="上一步">‹</button><nav id="ladder" aria-label="装配阶段"></nav><button id="next" aria-label="下一步">›</button>
+    <label><input type="checkbox" id="single">仅本步</label>
+    <button id="reset">整殿</button>
+  </div>
+  <div class="caption" aria-live="polite"><b id="stage-label"></b><span id="stage-note">十步拆读原站木构</span><span id="stats"></span></div>
+</section>
+</main>
+<footer>
+ <div id="column-seat-status" hidden></div>
+ <div class="help">拖动旋转　右键平移　滚轮推拉　单击辨认构件　<span id="material-caption"></span></div>
+ <section id="display-options" hidden>
+   <header><h1>营造法式 · 殿七副五 · 題字摹錄 · 8,025 B</h1><p></p></header>
+   <form id="group-form">
+     <label>来源组号 <input id="group-id" type="number" min="0" max="10487" step="1" required placeholder="0–10487"></label>
+     <button type="submit">看关联构件</button><button type="submit" value="set">看所在组合</button><button type="submit" value="route">追到地盘</button>
+   </form>
+   <div id="palette"></div>
+   <div class="toolbar">
+    <button id="seed-home">恢复木纹</button>
+    <label>柱身与柱础 <select id="column-resolution" aria-label="柱身与柱础的周向细分"><option value="1">圆截面细分</option><option value="0">原档棱数</option></select></label>
+    <label>查看 <select id="mode"><option value="one">一件近看</option><option value="all" selected>整组</option></select></label>
+    <label>形体 <select id="kind"><option value="all">全部母函数</option><option value="block">槽体</option><option value="profile">来源截面挤出</option><option value="box">矩形截面</option><option value="axial">轴向柱形</option><option value="miter">折线斜接与双半径杆形</option></select></label>
+    <label id="part-scope-label" hidden>部件 <select id="part-scope"></select></label>
+    <label>参数 <select id="family"></select></label>
+    <a download hidden></a>
+   </div>
+   <pre id="picked-detail"></pre>
+ </section>
+ <details id="column-contacts"><summary>柱脚、柱头和承座</summary><label>柱件 <select></select></label><pre></pre></details>
+ <details><summary>柱梁关系与原件间隙</summary>
+ <p>选择一个轴位，可单看原柱、柱头承座、两端横材和所接的相邻柱。选择架上短柱可看同一榀的六根短柱与周围的梁、垫件和斜撑。每端核了九个边界点和七个端面记录的中心，只标明有证据的位置。</p>
+ <p>单击构件，选「追到地盘」可沿实测相邻记录逐件查看。边界同点指落在原档容差内，范围重叠指抽查位置落入邻件。每条路径只是多种相邻关系中的一条。原档留缝的 38 段单独提示，不能据此推断工艺、荷载或用材。</p>
+ <p>同位柱保留各自来源号。64 个轴位中，58 处柱顶与承座端面吻合，2 处局部重合，4 处只证实轴位对应。136 根横材的两端按原件投影辨认。以上均为模型位置关系，实际榫接与受力待证。</p>
+ <p>原站上檐有 38 组椽段与邻材留缝，已保留原坐标。可用「柱梁关系」逐一对照。标高沿用来源 Z 轴，长度单位未注明。</p>
+ </details>
+ <details><summary>来源、显示和核对范围</summary>
+ <p>「殿七副五（七间）厦两头造」。保留 001 原件中各组的身份与姿态，近同位重复组只显示一份。选取「原站统一色」可对照原件的整体橙红色。</p>
+ <p>装配十步按几何与文献分读，不代表作者施工记录。木作色差及石作表面供辨认，原件未提供树种、材料单位或涂装。部分柱头存在来源标高差。69 组涉及来源坐标精度，未据此补造接头。</p>
+ <p>96 条来源记录共用 10 组柱形参数。圆截面细分将沿周向的 16 或 24 段改为 64 或 96 段，保留原半径、收分、柱础、端口和摆放。逐棱核对时可在构件详情选「原档棱数」。</p>
+ <p>形体由共享截面与挤压函数直接求值。最终由显卡三角光栅化。</p>
+ <span id="technical-stats"></span>
+ </details>
+ <details id="object-record" hidden><summary>当前构件身份与来源</summary><pre></pre></details>
+</footer>
+<pre id="qa-output"></pre>
+<script>window.addEventListener('error',e=>{if(e.target?.tagName==='SCRIPT'||e.message){const s=document.getElementById('status');s.hidden=false;s.classList.add('error');s.textContent='三维启动失败。'+(e.message||'请通过本机工作台服务打开，检查相邻资源。')}} ,true)</script>
+<script type="module">if(!location.search)history.replaceState(null,"",location.pathname+"?mode=all");const text=(await(await fetch('./hall.bin')).text()).replaceAll('PLACEHOLDER/games/yingzao/',new URL('../',location.href).href);await import(URL.createObjectURL(new Blob([text],{type:'text/javascript'})))</script>
+</body></html>

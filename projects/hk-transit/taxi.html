@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-HK">
+<head><script>(()=>{
+ const net=window.fetch.bind(window)
+ const cache=Promise.resolve().then(()=>caches.open('kaopu-hk-transit-sha256-v1')).catch(()=>null)
+ const prefixes=new Map()
+ const sha=async a=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),x=>x.toString(16).padStart(2,'0')).join('')
+ window.fetch=async(input,init={})=>{
+  const url=new URL(input instanceof Request?input.url:input,location.href)
+  const key=url.pathname.match(/^\/games\/hk-transit\/kp-data\/([a-f0-9]{64})\.bin$/)?.[1]
+  if(!key||url.origin!==location.origin||init.method&&init.method!=='GET')return net(input,init)
+  const store=await cache
+  if(store&&init.cache!=='reload'){
+    try{
+     const hit=await store.match(url)
+     if(hit){
+      const b=await hit.arrayBuffer()
+      if(await sha(b)===key)return new Response(b)
+      await store.delete(url)
+     }
+    }catch{}
+  }
+  let saved=prefixes.get(key)||new Uint8Array()
+  const off=saved.length
+  const response=await net(url,off?{...init,headers:{Range:'bytes='+off+'-'}}:init)
+  if(!response.ok)return response
+  if(response.status===206){
+    const match=/^bytes (\d+)-(\d+)\/(\d+)$/.exec(response.headers.get('Content-Range')||'')
+    if(!match||+match[1]!==off||+match[2]+1!==+match[3]||+match[3]>196608){
+      prefixes.delete(key);await response.body.cancel();throw Error('Invalid range')
+    }
+  }else saved=new Uint8Array()
+  const reader=response.body.getReader()
+  return new Response(new ReadableStream({
+   async start(ctrl){
+    const bytes=new Uint8Array(196608)
+    let n=saved.length
+    if(n){bytes.set(saved);ctrl.enqueue(saved)}
+    try{
+     for(;;){
+      const {done,value}=await reader.read()
+      if(done)break
+      if(value.length+n>bytes.length){n=0;throw Error('Oversize block')}
+      bytes.set(value,n);n+=value.length;ctrl.enqueue(value)
+     }
+     prefixes.delete(key)
+     const b=bytes.slice(0,n)
+     if(await sha(b)!==key){n=0;throw Error('Corrupted block')}
+     if(store)store.put(url,new Response(b)).catch(()=>{})
+     ctrl.close()
+    }catch(e){
+      if(n&&n<bytes.length)prefixes.set(key,bytes.slice(0,n))
+      else prefixes.delete(key)
+      ctrl.error(e)
+    }
+   }
+  }))
+ }
+})()
+</script><script src="kaopu-load-5722de1f7be46ec7.js"></script><script defer src="/project-nav.js" data-home="/#tools/metal/hk-buses"></script><script src="./shared/start.js" data-kind="taxi" data-query="" data-sub="hk-taxis"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crown Comfort · Urban · Kaopu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23b51223'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='7.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='3.2' ry='7.2' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3Cellipse cx='16' cy='13.2' rx='7.2' ry='2.5' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles/taxi/assets/workbench.css">
+<link rel="stylesheet" href="./shared/fleet16.css"><style>
+@media(max-width:389px){body header #taxiLivery{width:186px!important;font-size:12px}}
+@media(max-width:359px){body header #taxiLivery{width:174px!important;font-size:11px}body header.topBar{gap:4px!important;padding:0 3px!important}body header .kaopuLogo{width:23px;height:auto!important}body header #homeFleet{padding:0 3px}}
+</style><style data-hk-header="09">body header :is(a,select):focus-visible{outline:2px solid #ffca28;outline-offset:-3px}
+body :is(#bottomDock,footer,section,div) button:is(#fullDemo,#demo,[data-cmd=demo]){
+ background:#ffc94a!important;color:#241b06!important;border:1px solid #a56408!important;
+ font-weight:750!important;box-shadow:inset 0 1px 0 #ffe39b}
+body :is(#bottomDock,footer,section,div) button:is(#fullDemo,#demo,[data-cmd=demo]):hover{background:#ffdd82!important;color:#241b06!important}
+body :is(#bottomDock,footer,section,div) button:is(#fullDemo,#demo,[data-cmd=demo]):is([aria-pressed=true],.sel){
+ background:#9d3808!important;color:white!important;border-color:#652100!important;box-shadow:inset 0 -3px #ffab55}
+body :is(#bottomDock,footer,section,div) button:is(#fullDemo,#demo,[data-cmd=demo]):focus-visible{outline:3px solid #166494;outline-offset:1px}
+body[data-car=police] button[data-cmd=demo]{white-space:normal!important}
+body :is(#bottomDock,footer,section,div) button:is(#fullDemo,#demo,[data-cmd=demo]) small{color:inherit!important}
+@media(min-width:1261px){
+body .app{grid-template-rows:auto minmax(0,1fr) auto!important}
+body header.topBar{height:auto!important;min-height:46px;flex-flow:row wrap!important;overflow:visible!important;row-gap:4px!important}
+body header.topBar :is(.fleetNav,.fleetTabs){flex:none!important;min-width:max-content!important;height:45px;overflow:visible}
+body header.topBar :is(.fleetNav,.fleetTabs) a{flex:none}
+body header.topBar .topMeta{flex:1 1 0%;min-width:min-content;flex-flow:row wrap!important;align-content:center;justify-content:flex-end;row-gap:0}
+body header.topBar .topMeta>*{flex:none}
+body header.topBar #homeFleet{margin-inline-start:auto}
+}</style><style data-fleet-cinema>
+/* Retain the application's state and layout. Only the WebGL surface is presented. */
+html.hk-cinema,html.hk-cinema body{overflow:hidden!important;height:100%!important}
+html.hk-cinema body *{visibility:hidden!important;pointer-events:none!important}
+html.hk-cinema body *::before,html.hk-cinema body *::after{visibility:hidden!important}
+html.hk-cinema body .app,html.hk-cinema body .stageSplit,html.hk-cinema body [data-screen32]{
+ position:fixed!important; inset:0!important; width:100%!important; height:100%!important;
+ max-width:none!important; max-height:none!important; min-height:0!important; min-width:0!important;
+ margin:0!important; padding:0!important; border:0!important; transform:none!important;
+ box-sizing:border-box!important; display:block!important; overflow:hidden!important; z-index:2147483646!important
+}
+html.hk-cinema body [data-screen32] canvas[data-scene32]{
+ display:block!important; visibility:visible!important; pointer-events:auto!important;
+ position:absolute!important; inset:0!important; width:100%!important; height:100%!important;
+ margin:0!important; border:none!important; outline:none!important; cursor:none!important;
+ touch-action:none!important; z-index:2147483647!important
+}
+</style>
+<script data-fleet-cinema>
+(()=>{
+ const root=document.documentElement,trigger='#fullDemo,#demo,button[data-cmd="demo"]';
+ const hint='示範中按 Esc 或點一下畫面退出 · Esc or tap to exit';
+ let button,canvas,screen,playing=false,focusOnReturn=false;
+ function layout(){
+   window.dispatchEvent(new Event('resize'));
+ }
+ function sync(){
+   const active=button.isConnected&&(button.classList.contains('sel')||button.getAttribute('aria-pressed')==='true');
+   if(active===playing)return;
+   if(active){
+     canvas=document.querySelector('#viewport canvas,#stage canvas,#view canvas');
+     if(!canvas)return;
+     screen=canvas.closest('#viewport,#stage,#view');
+     focusOnReturn=document.activeElement===button;
+     screen.setAttribute('data-screen32','');
+     canvas.setAttribute('data-scene32','');
+   } else {
+     screen.removeAttribute('data-screen32');
+     canvas.removeAttribute('data-scene32');
+   }
+   playing=active;
+   root.classList.toggle('hk-cinema',active);
+   layout();
+   if(!playing&&focusOnReturn)button.focus({preventScroll:true});
+ }
+ function attach(){
+   const b=document.querySelector(trigger);
+   if(!b||b===button)return;
+   button=b;
+   button.title=hint;
+   button.setAttribute('aria-description',hint);
+   new MutationObserver(sync).observe(b,{attributes:true,attributeFilter:['aria-pressed','class']});
+   sync();
+ }
+ function exit(){
+   if(!playing)return;
+   const reset=document.querySelector('#reset,button[data-cmd="reset"]');
+   (reset||button).click();
+   sync();
+ }
+ // Some pages mount their complete controls only after inflating the model.
+ function ready(){
+   attach();
+   if(!button){
+     const watch=new MutationObserver(()=>{attach();if(button)watch.disconnect()});
+     watch.observe(document.body,{childList:true,subtree:true});
+   }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
+ window.addEventListener('keydown',e=>{
+   if(!playing||e.ctrlKey||e.metaKey||e.altKey)return;
+   if(e.key==='Escape'||e.key==='Enter'||e.key==='Tab'){
+     e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)exit();
+   }else if(e.code==='Space'){
+     e.preventDefault();e.stopImmediatePropagation();
+     const pause=document.querySelector('#demoPause,button[data-cmd="pause"]');
+     if(!e.repeat&&pause)pause.click();
+   }
+ },true);
+ // Block picking and the orbit control's start event on a tap used to leave the show.
+ for(const name of ['pointerdown','pointerup','mousedown','mouseup','click','wheel']){
+   window.addEventListener(name,e=>{
+     if(!playing||e.target!==canvas)return;
+     e.stopImmediatePropagation();
+     if(name==='click'){e.preventDefault();exit()}
+     if(name==='wheel')e.preventDefault();
+   },{capture:true,passive:false});
+ }
+ window.addEventListener('pageshow',()=>{if(button)sync()});
+})();
+</script>
+</head>
+<body data-car="taxi">
+<div class="app">
+  <header class="topBar">
+    <div class="brandGroup">
+      <img class="kaopuLogo" src="./shared/kaopu-logo.svg" alt="靠譜 / KaoPu">
+      <span class="topSep" aria-hidden="true"></span>
+      <div class="brandMarks"><svg class="brandEmblem" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.848C5.223 3.848 0 7.298 0 12c0 4.702 5.224 8.152 12 8.152S24 16.702 24 12c0-4.702-5.223-8.152-12-8.152zm7.334 3.839c0 1.08-1.725 1.913-4.488 2.246-.26-2.58-1.005-4.279-1.963-4.913 2.948.184 6.45 1.227 6.45 2.667zM12 16.401c-.96 0-1.746-1.5-1.808-4.389.577.047 1.18.072 1.808.072.628 0 1.23-.025 1.807-.072-.061 2.89-.847 4.389-1.807 4.389zm0-6.308c-.59 0-1.155-.019-1.69-.054.261-1.728.92-3.15 1.69-3.15.77 0 1.428 1.422 1.689 3.15-.535.034-1.099.054-1.689.054zm-.882-5.075c-.956.633-1.706 2.333-1.964 4.915C6.391 9.6 4.665 8.767 4.665 7.687c0-1.44 3.504-2.49 6.453-2.669zM2.037 11.68a5.265 5.265 0 011.048-3.164c.27 1.547 2.522 2.881 5.972 3.37V12c0 3.772.879 6.203 2.087 6.97-5.107-.321-9.107-3.48-9.107-7.29zm10.823 7.29c1.207-.767 2.087-3.198 2.087-6.97v-.115c3.447-.488 5.704-1.826 5.972-3.37a5.265 5.265 0 011.049 3.165c-.004 3.81-4.008 6.969-9.109 7.29z"/></svg><svg class="brandWordmark" viewBox="0 0 116 20" aria-hidden="true"><text x="0" y="15.5" fill="currentColor" font-family="Arial Black,Segoe UI Black,sans-serif" font-size="16" font-weight="900" letter-spacing="1.6">TOYOTA</text></svg></div>
+      <span class="topSep" aria-hidden="true"></span>
+      <span id="modelLabel" class="sceneLabel">正在載入整車 / Loading…</span>
+    </div>
+    <div class="topMeta">
+      <span id="topFps" class="topFps">-- FPS</span>
+      <span id="driveStatus">P　0 km/h</span>
+      <span data-hk class="size">入口 | Entry 17.365 KB　完整離線 | Offline 622.908 KB</span>
+    </div>
+  </header>
+
+  <div class="stageSplit">
+    <main id="viewport" class="viewport" aria-label="三维机械工作台视口">
+    <div id="loading" role="status">正在裝配豐田 Crown Comfort / Preparing lights and reflections…</div>
+    <div id="error" class="error" hidden></div>
+    <section id="motherDrawer" class="motherDrawer" hidden>
+      <div class="motherHead">
+        <strong>豐田 Crown Comfort TSS10 · 13 組總成 / Modules · 1,370 kg</strong>
+        <div class="motherActions">
+          <button type="button" id="motherExplode" aria-pressed="false">爆炸分解</button>
+          <button type="button" id="motherReset">整车复装</button>
+          <button type="button" id="motherClose" aria-label="关闭">✕</button>
+        </div>
+      </div>
+      <div id="motherStatus" class="motherStatus"></div>
+      <div id="motherList" class="motherList"></div>
+    </section>
+    <section id="circuitBar" class="circuitBar" hidden>
+      <div id="circuitChips" class="circuitChips"></div>
+      <div id="circuitDesc" class="circuitDesc"></div>
+    </section>
+    <section id="paintPopover" class="paintPopover" hidden aria-label="车身漆面与涂装选择">
+      <div class="paintPopHead">
+        <strong>香港的士 · 3 款</strong>
+        <span id="paintActiveMeta">市区红的</span>
+        <button type="button" id="paintClose" aria-label="关闭漆面面板">✕</button>
+      </div>
+      <div id="taxiRegion" style="color:#c3d7db;line-height:1.5;margin:5px 0 8px;font-size:12px"></div>
+      <div id="paintSwatches" class="paintSwatches"></div>
+    </section>
+    <div id="timeline" class="timeline" hidden>
+      <button type="button" id="demoPause" aria-pressed="false">暂停</button>
+      <label for="motionPosition">演示进度<input id="motionPosition" type="range" min="0" max="100" step="0.05" value="0"></label>
+      <select id="demoChapter" aria-label="演示章节"></select><span id="motionStatus" hidden></span>
+      <span id="timelineFps" class="timelineFps fpsPill">-- FPS</span>
+    </div>
+    <div class="sceneFooter"><span id="measure"></span><span id="pixels"></span></div>
+    </main>
+  </div>
+
+  <footer id="bottomDock" class="bottomDock compact">
+    <div class="dockBar">
+      <div class="controls">
+        <select id="vehicleAngle" aria-label="整车角度">
+          <option value="front">左前</option>
+          <option value="frontRight">右前</option>
+          <option value="side">左侧</option>
+          <option value="right">右侧</option>
+          <option value="rear">左后</option>
+          <option value="upper">俯看</option>
+          <option value="bottom">仰视</option>
+        </select>
+        <select id="emblemShot" aria-label="原厂徽标位置" hidden></select>
+        <span id="closureControls" style="display:inline-flex;flex-wrap:wrap;gap:4px"></span>
+        <label class="ctrlSlider" id="windowCtrl" title="电动升降四门车窗（0% 升满关闭 → 100% 降入门腔）">车窗<input id="windowRange" type="range" min="0" max="100" step="2" value="0"><output id="windowVal">合</output></label>
+        <button type="button" id="envModeToggle" class="iconBtn" aria-pressed="false" title="切换白昼/黑夜模式">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12.5 9.8A5.4 5.4 0 0 1 6.2 3.5a5.5 5.5 0 1 0 6.3 6.3Z"/></svg><span>黑夜</span>
+        </button>
+        <button type="button" id="lightsToggle" class="iconBtn" aria-pressed="false" title="开启或关闭全车灯光">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6.2 4.3a3.7 3.7 0 0 0 0 7.4h1.6V4.3H6.2Z"/><path d="M9.8 5.2l3.4-.9M9.8 8h3.7M9.8 10.8l3.4.9"/></svg><span>灯光</span>
+        </button>
+        <select id="beamMode" aria-label="车灯模式"><option value="low">近光</option><option value="high">远光</option><option value="fog">近光及雾灯</option></select>
+        <button type="button" id="hazards" aria-pressed="false">双闪</button>
+        <button type="button" id="visorToggle" aria-pressed="false">遮阳板</button>
+        <button type="button" id="plateToggle" title="点击更换随机港牌，前后车牌及仪表台牌证同步">随机车牌</button>
+        <select id="taxiLivery" aria-label="选择涂装" style="width:204px;max-width:none;flex:none" title="市区红银、新界绿白、大屿山蓝白"></select>
+        <button type="button" id="paintToggle" aria-pressed="false" title="香港的士营运区域及配色">涂装</button>
+        <button type="button" id="soundToggle" aria-pressed="true" title="开启或静音 1TR-FPE 实车程序化声学与机械拆装音效（0 音频文件）">声效 开</button>
+        <button type="button" id="motherPanelToggle" class="iconBtn" aria-pressed="false" title="展开机械母体总成拆装面板">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><rect x="2" y="2.2" width="5.2" height="4.8" rx="1"/><rect x="8.8" y="2.2" width="5.2" height="4.8" rx="1"/><rect x="2" y="9" width="5.2" height="4.8" rx="1"/><rect x="8.8" y="9" width="5.2" height="4.8" rx="1"/></svg><span>母体总成</span>
+        </button>
+        <button type="button" id="circuitFlowToggle" class="iconBtn" aria-pressed="false" title="显示因果物理系统回路">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M2 11.5C5 11.5 5.5 4.5 8.5 4.5S11 11.5 14 11.5"/><circle cx="3" cy="11.5" r="1.4" fill="currentColor"/><circle cx="8.5" cy="4.5" r="1.4" fill="currentColor"/><circle cx="13.5" cy="11.5" r="1.4" fill="currentColor"/></svg><span>系统回路</span>
+        </button>
+        <button type="button" id="explodeToggle" aria-pressed="false">拆开</button>
+        <button type="button" id="driveToggle" aria-pressed="false">行驶</button>
+        <label class="ctrlSlider" title="车速调节">车速<input id="speedRange" type="range" min="0" max="90" step="2" value="36"><output id="speedVal">36</output></label>
+        <label class="ctrlSlider" title="前轮转向">转向<input id="steerRange" type="range" min="-32" max="32" step="1" value="0"><output id="steerVal">0°</output></label>
+        <button type="button" id="fullDemo" aria-pressed="false">整车实况演示</button>
+        <button type="button" id="reset">复位视角</button>
+      </div>
+      <button type="button" id="dockToggle" aria-expanded="false">展开详情</button>
+    </div>
+    <nav id="viewNav" class="navigation" aria-label="检视视角"></nav>
+    <aside class="inspector">
+      <div class="dockCol">
+        <section class="inspection">
+          <h2>当前部件</h2>
+          <h3 id="partName"></h3>
+          <p id="partTrail" class="trail"></p>
+          <div id="materialReadout" class="materialReadout" hidden><strong id="materialName"></strong><small id="materialStatus"></small><p id="materialReason"></p></div>
+          <p id="partDetails" class="details"></p>
+          <div id="partInterfaces" class="details" style="margin-top:4px;font-size:11px;line-height:1.45"></div>
+        </section>
+      </div>
+      <div class="dockCol">
+        <section><h2>装配层级</h2><div id="partTree" class="tree"></div></section>
+      </div>
+    </aside>
+  </footer>
+</div>
+
+<script>
+(async()=>{
+  const formReady=null;await fleetLoad();
+  if(typeof window.kaopuReview!=='function')throw Error('工作台啟動失敗 / Startup failed');
+  document.getElementById('loading').remove();
+})().catch(e=>{
+  document.getElementById('loading')?.remove();
+  const n=document.getElementById('error');
+  n.hidden=false;
+  n.textContent='未能載入離線工作台 / Load failed · Chrome / Edge · styles/taxi/assets/ · '+e.message;
+  console.error(e);
+});
+</script>
+<script defer src="./shared/fleet16.js"></script></body>
+</html>

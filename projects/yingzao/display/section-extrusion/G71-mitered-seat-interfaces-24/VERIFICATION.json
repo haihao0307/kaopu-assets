@@ -1,0 +1,1160 @@
+{
+  "schema": "kaopu.001-miter-24-closures/1",
+  "precision": 0.0014597851550206542,
+  "interfaceGeometricEvidenceOnly": true,
+  "physicalConnections": null,
+  "records": [
+    {
+      "sourceGroup": 177,
+      "sourcePrototype": 24,
+      "renderedOutsideError": 0.0004130260252197946,
+      "oppositeInterfaceEvents": [
+        {
+          "sourceFace": 592,
+          "sharedBoundaries": [
+            "shared-cradle-interface/9"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 593,
+          "sharedBoundaries": [
+            "shared-cradle-interface/9"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 598,
+          "sharedBoundaries": [
+            "shared-cradle-interface/11"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 599,
+          "sharedBoundaries": [
+            "shared-cradle-interface/11"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 600,
+          "sharedBoundaries": [
+            "shared-cradle-interface/11"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 601,
+          "sharedBoundaries": [
+            "shared-cradle-interface/11"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 616,
+          "sharedBoundaries": [
+            "shared-cradle-interface/10"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 617,
+          "sharedBoundaries": [
+            "shared-cradle-interface/10"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 618,
+          "sharedBoundaries": [
+            "shared-cradle-interface/10"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 619,
+          "sharedBoundaries": [
+            "shared-cradle-interface/10"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 620,
+          "sharedBoundaries": [
+            "shared-cradle-interface/6"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 621,
+          "sharedBoundaries": [
+            "shared-cradle-interface/6"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 686,
+          "sharedBoundaries": [
+            "shared-cradle-interface/7"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 687,
+          "sharedBoundaries": [
+            "shared-cradle-interface/7"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 688,
+          "sharedBoundaries": [
+            "shared-cradle-interface/7"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 689,
+          "sharedBoundaries": [
+            "shared-cradle-interface/7"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 692,
+          "sharedBoundaries": [
+            "shared-cradle-interface/8"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 693,
+          "sharedBoundaries": [
+            "shared-cradle-interface/8"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 694,
+          "sharedBoundaries": [
+            "shared-cradle-interface/8"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 695,
+          "sharedBoundaries": [
+            "shared-cradle-interface/8"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 698,
+          "sharedBoundaries": [
+            "shared-cradle-interface/3"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 699,
+          "sharedBoundaries": [
+            "shared-cradle-interface/3"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 704,
+          "sharedBoundaries": [
+            "shared-cradle-interface/4"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 705,
+          "sharedBoundaries": [
+            "shared-cradle-interface/4"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 706,
+          "sharedBoundaries": [
+            "shared-cradle-interface/4"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 707,
+          "sharedBoundaries": [
+            "shared-cradle-interface/4"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 722,
+          "sharedBoundaries": [
+            "shared-cradle-interface/5"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 723,
+          "sharedBoundaries": [
+            "shared-cradle-interface/5"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 724,
+          "sharedBoundaries": [
+            "shared-cradle-interface/5"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 725,
+          "sharedBoundaries": [
+            "shared-cradle-interface/5"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 726,
+          "sharedBoundaries": [
+            "shared-cradle-interface/0"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 727,
+          "sharedBoundaries": [
+            "shared-cradle-interface/0"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 792,
+          "sharedBoundaries": [
+            "shared-cradle-interface/2"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 793,
+          "sharedBoundaries": [
+            "shared-cradle-interface/2"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 794,
+          "sharedBoundaries": [
+            "shared-cradle-interface/2"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 795,
+          "sharedBoundaries": [
+            "shared-cradle-interface/2"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 798,
+          "sharedBoundaries": [
+            "shared-cradle-interface/1"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 799,
+          "sharedBoundaries": [
+            "shared-cradle-interface/1"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 800,
+          "sharedBoundaries": [
+            "shared-cradle-interface/1"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 801,
+          "sharedBoundaries": [
+            "shared-cradle-interface/1"
+          ],
+          "oppositeWidth": 0.0
+        }
+      ],
+      "unresolvedOuterBoundaries": []
+    },
+    {
+      "sourceGroup": 649,
+      "sourcePrototype": 24,
+      "renderedOutsideError": 0.0004137154736006272,
+      "oppositeInterfaceEvents": [
+        {
+          "sourceFace": 592,
+          "sharedBoundaries": [
+            "shared-cradle-interface/9"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 593,
+          "sharedBoundaries": [
+            "shared-cradle-interface/9"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 598,
+          "sharedBoundaries": [
+            "shared-cradle-interface/11"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 599,
+          "sharedBoundaries": [
+            "shared-cradle-interface/11"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 600,
+          "sharedBoundaries": [
+            "shared-cradle-interface/11"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 601,
+          "sharedBoundaries": [
+            "shared-cradle-interface/11"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 616,
+          "sharedBoundaries": [
+            "shared-cradle-interface/10"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 617,
+          "sharedBoundaries": [
+            "shared-cradle-interface/10"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 618,
+          "sharedBoundaries": [
+            "shared-cradle-interface/10"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 619,
+          "sharedBoundaries": [
+            "shared-cradle-interface/10"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 620,
+          "sharedBoundaries": [
+            "shared-cradle-interface/6"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 621,
+          "sharedBoundaries": [
+            "shared-cradle-interface/6"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 686,
+          "sharedBoundaries": [
+            "shared-cradle-interface/7"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 687,
+          "sharedBoundaries": [
+            "shared-cradle-interface/7"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 688,
+          "sharedBoundaries": [
+            "shared-cradle-interface/7"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 689,
+          "sharedBoundaries": [
+            "shared-cradle-interface/7"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 692,
+          "sharedBoundaries": [
+            "shared-cradle-interface/8"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 693,
+          "sharedBoundaries": [
+            "shared-cradle-interface/8"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 694,
+          "sharedBoundaries": [
+            "shared-cradle-interface/8"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 695,
+          "sharedBoundaries": [
+            "shared-cradle-interface/8"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 698,
+          "sharedBoundaries": [
+            "shared-cradle-interface/3"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 699,
+          "sharedBoundaries": [
+            "shared-cradle-interface/3"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 704,
+          "sharedBoundaries": [
+            "shared-cradle-interface/4"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 705,
+          "sharedBoundaries": [
+            "shared-cradle-interface/4"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 706,
+          "sharedBoundaries": [
+            "shared-cradle-interface/4"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 707,
+          "sharedBoundaries": [
+            "shared-cradle-interface/4"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 722,
+          "sharedBoundaries": [
+            "shared-cradle-interface/5"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 723,
+          "sharedBoundaries": [
+            "shared-cradle-interface/5"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 724,
+          "sharedBoundaries": [
+            "shared-cradle-interface/5"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 725,
+          "sharedBoundaries": [
+            "shared-cradle-interface/5"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 726,
+          "sharedBoundaries": [
+            "shared-cradle-interface/0"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 727,
+          "sharedBoundaries": [
+            "shared-cradle-interface/0"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 792,
+          "sharedBoundaries": [
+            "shared-cradle-interface/2"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 793,
+          "sharedBoundaries": [
+            "shared-cradle-interface/2"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 794,
+          "sharedBoundaries": [
+            "shared-cradle-interface/2"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 795,
+          "sharedBoundaries": [
+            "shared-cradle-interface/2"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 798,
+          "sharedBoundaries": [
+            "shared-cradle-interface/1"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 799,
+          "sharedBoundaries": [
+            "shared-cradle-interface/1"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 800,
+          "sharedBoundaries": [
+            "shared-cradle-interface/1"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 801,
+          "sharedBoundaries": [
+            "shared-cradle-interface/1"
+          ],
+          "oppositeWidth": 0.0
+        }
+      ],
+      "unresolvedOuterBoundaries": []
+    },
+    {
+      "sourceGroup": 9852,
+      "sourcePrototype": 24,
+      "renderedOutsideError": 0.00042038003160933167,
+      "oppositeInterfaceEvents": [
+        {
+          "sourceFace": 592,
+          "sharedBoundaries": [
+            "shared-cradle-interface/9"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 593,
+          "sharedBoundaries": [
+            "shared-cradle-interface/9"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 598,
+          "sharedBoundaries": [
+            "shared-cradle-interface/11"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 599,
+          "sharedBoundaries": [
+            "shared-cradle-interface/11"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 600,
+          "sharedBoundaries": [
+            "shared-cradle-interface/11"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 601,
+          "sharedBoundaries": [
+            "shared-cradle-interface/11"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 616,
+          "sharedBoundaries": [
+            "shared-cradle-interface/10"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 617,
+          "sharedBoundaries": [
+            "shared-cradle-interface/10"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 618,
+          "sharedBoundaries": [
+            "shared-cradle-interface/10"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 619,
+          "sharedBoundaries": [
+            "shared-cradle-interface/10"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 620,
+          "sharedBoundaries": [
+            "shared-cradle-interface/6"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 621,
+          "sharedBoundaries": [
+            "shared-cradle-interface/6"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 686,
+          "sharedBoundaries": [
+            "shared-cradle-interface/7"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 687,
+          "sharedBoundaries": [
+            "shared-cradle-interface/7"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 688,
+          "sharedBoundaries": [
+            "shared-cradle-interface/7"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 689,
+          "sharedBoundaries": [
+            "shared-cradle-interface/7"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 692,
+          "sharedBoundaries": [
+            "shared-cradle-interface/8"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 693,
+          "sharedBoundaries": [
+            "shared-cradle-interface/8"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 694,
+          "sharedBoundaries": [
+            "shared-cradle-interface/8"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 695,
+          "sharedBoundaries": [
+            "shared-cradle-interface/8"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 698,
+          "sharedBoundaries": [
+            "shared-cradle-interface/3"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 699,
+          "sharedBoundaries": [
+            "shared-cradle-interface/3"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 704,
+          "sharedBoundaries": [
+            "shared-cradle-interface/4"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 705,
+          "sharedBoundaries": [
+            "shared-cradle-interface/4"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 706,
+          "sharedBoundaries": [
+            "shared-cradle-interface/4"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 707,
+          "sharedBoundaries": [
+            "shared-cradle-interface/4"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 722,
+          "sharedBoundaries": [
+            "shared-cradle-interface/5"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 723,
+          "sharedBoundaries": [
+            "shared-cradle-interface/5"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 724,
+          "sharedBoundaries": [
+            "shared-cradle-interface/5"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 725,
+          "sharedBoundaries": [
+            "shared-cradle-interface/5"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 726,
+          "sharedBoundaries": [
+            "shared-cradle-interface/0"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 727,
+          "sharedBoundaries": [
+            "shared-cradle-interface/0"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 792,
+          "sharedBoundaries": [
+            "shared-cradle-interface/2"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 793,
+          "sharedBoundaries": [
+            "shared-cradle-interface/2"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 794,
+          "sharedBoundaries": [
+            "shared-cradle-interface/2"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 795,
+          "sharedBoundaries": [
+            "shared-cradle-interface/2"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 798,
+          "sharedBoundaries": [
+            "shared-cradle-interface/1"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 799,
+          "sharedBoundaries": [
+            "shared-cradle-interface/1"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 800,
+          "sharedBoundaries": [
+            "shared-cradle-interface/1"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 801,
+          "sharedBoundaries": [
+            "shared-cradle-interface/1"
+          ],
+          "oppositeWidth": 0.0
+        }
+      ],
+      "unresolvedOuterBoundaries": []
+    },
+    {
+      "sourceGroup": 10325,
+      "sourcePrototype": 24,
+      "renderedOutsideError": 0.00042207642219369864,
+      "oppositeInterfaceEvents": [
+        {
+          "sourceFace": 592,
+          "sharedBoundaries": [
+            "shared-cradle-interface/9"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 593,
+          "sharedBoundaries": [
+            "shared-cradle-interface/9"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 598,
+          "sharedBoundaries": [
+            "shared-cradle-interface/11"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 599,
+          "sharedBoundaries": [
+            "shared-cradle-interface/11"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 600,
+          "sharedBoundaries": [
+            "shared-cradle-interface/11"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 601,
+          "sharedBoundaries": [
+            "shared-cradle-interface/11"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 616,
+          "sharedBoundaries": [
+            "shared-cradle-interface/10"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 617,
+          "sharedBoundaries": [
+            "shared-cradle-interface/10"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 618,
+          "sharedBoundaries": [
+            "shared-cradle-interface/10"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 619,
+          "sharedBoundaries": [
+            "shared-cradle-interface/10"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 620,
+          "sharedBoundaries": [
+            "shared-cradle-interface/6"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 621,
+          "sharedBoundaries": [
+            "shared-cradle-interface/6"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 686,
+          "sharedBoundaries": [
+            "shared-cradle-interface/7"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 687,
+          "sharedBoundaries": [
+            "shared-cradle-interface/7"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 688,
+          "sharedBoundaries": [
+            "shared-cradle-interface/7"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 689,
+          "sharedBoundaries": [
+            "shared-cradle-interface/7"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 692,
+          "sharedBoundaries": [
+            "shared-cradle-interface/8"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 693,
+          "sharedBoundaries": [
+            "shared-cradle-interface/8"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 694,
+          "sharedBoundaries": [
+            "shared-cradle-interface/8"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 695,
+          "sharedBoundaries": [
+            "shared-cradle-interface/8"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 698,
+          "sharedBoundaries": [
+            "shared-cradle-interface/3"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 699,
+          "sharedBoundaries": [
+            "shared-cradle-interface/3"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 704,
+          "sharedBoundaries": [
+            "shared-cradle-interface/4"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 705,
+          "sharedBoundaries": [
+            "shared-cradle-interface/4"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 706,
+          "sharedBoundaries": [
+            "shared-cradle-interface/4"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 707,
+          "sharedBoundaries": [
+            "shared-cradle-interface/4"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 722,
+          "sharedBoundaries": [
+            "shared-cradle-interface/5"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 723,
+          "sharedBoundaries": [
+            "shared-cradle-interface/5"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 724,
+          "sharedBoundaries": [
+            "shared-cradle-interface/5"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 725,
+          "sharedBoundaries": [
+            "shared-cradle-interface/5"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 726,
+          "sharedBoundaries": [
+            "shared-cradle-interface/0"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 727,
+          "sharedBoundaries": [
+            "shared-cradle-interface/0"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 792,
+          "sharedBoundaries": [
+            "shared-cradle-interface/2"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 793,
+          "sharedBoundaries": [
+            "shared-cradle-interface/2"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 794,
+          "sharedBoundaries": [
+            "shared-cradle-interface/2"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 795,
+          "sharedBoundaries": [
+            "shared-cradle-interface/2"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 798,
+          "sharedBoundaries": [
+            "shared-cradle-interface/1"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 799,
+          "sharedBoundaries": [
+            "shared-cradle-interface/1"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 800,
+          "sharedBoundaries": [
+            "shared-cradle-interface/1"
+          ],
+          "oppositeWidth": 0.0
+        },
+        {
+          "sourceFace": 801,
+          "sharedBoundaries": [
+            "shared-cradle-interface/1"
+          ],
+          "oppositeWidth": 0.0
+        }
+      ],
+      "unresolvedOuterBoundaries": []
+    }
+  ]
+}

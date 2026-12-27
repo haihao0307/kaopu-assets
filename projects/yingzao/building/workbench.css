@@ -1,0 +1,80 @@
+:root {
+  color-scheme: dark;
+  font: 15px/1.5 system-ui, "Microsoft YaHei", sans-serif;
+  color: #eaece9;
+  background: #171b1d;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: #efca90; text-underline-offset: 3px; }
+button, select { font: inherit; color: inherit; }
+button, select {
+  border: 1px solid #4c5658;
+  border-radius: 5px;
+  background: #252c2e;
+  padding: 5px 10px;
+}
+button, summary { cursor: pointer; }
+:focus-visible { outline: 2px solid #efca90; outline-offset: 3px; }
+
+.bar, .view-bar, nav, .records {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.bar {
+  min-height: 52px;
+  padding: 8px clamp(12px, 2vw, 28px);
+  border-bottom: 1px solid #374042;
+}
+.bar h1 { margin: 0 auto 0 0; font-size: 18px; }
+.bar h1 span { margin-left: 6px; color: #b0b9b7; font-size: 13px; font-weight: 500; }
+.bar label { color: #c5ccca; }
+.bar select { max-width: 100%; }
+main { padding: 0 clamp(10px, 2vw, 28px) 24px; }
+.view-bar { min-height: 47px; padding: 6px 0; gap: 8px 16px; }
+.view-bar h2 { margin: 0; font-size: 16px; }
+.view-bar nav { gap: 5px; }
+.view-bar button { padding: 3px 9px; font-size: 13px; }
+.view-bar button[aria-pressed="true"] { color: #ffdb9d; border-color: #ad8957; }
+#expand,#other-view { white-space: nowrap; font-size: 13px; }
+#other-view,#other-view[hidden] + #expand { margin-left: auto; }
+#stage {
+  height: calc(100vh - 112px);
+  height: calc(100svh - 112px);
+  min-height: 380px;
+  background: #25272a;
+  border: 1px solid #42494b;
+  border-radius: 6px;
+  overflow: hidden;
+}
+#stage iframe { display: block; width: 100%; height: 100%; border: 0; }
+.handoff { max-width: 1040px; padding: 4px 2px; color: #c7cecc; }
+.handoff details { border-top: 1px solid #374042; padding-top: 10px; }
+.records { gap: 8px 20px; font-size: 13px; }
+.handoff a { overflow-wrap: anywhere; }
+#resources { padding-left:20px; }
+#resources li { margin:5px 0; }
+
+@media (max-width: 640px) {
+  .bar { gap: 5px 10px; }
+  .bar h1 { flex-basis: 100%; }
+  .bar select { max-width: calc(100% - 55px); min-width:0; }
+  nav { flex-wrap:nowrap; max-width:100%; overflow-x:auto; }
+  nav button { flex:none; }
+  .view-bar { gap:5px 10px; }
+  .view-bar h2 { font-size:14px; flex-basis:100%; }
+  #stage { height: calc(100svh - 198px); min-height: 320px; }
+}
+@media (min-width: 641px) and (max-width: 1030px) {
+  .view-bar nav { order:3; width:100%; }
+  #stage {height:calc(100svh - 148px)}
+}
+
+/* Reserve the canvas ahead of the controls during module initialization. */
+body:has(#stage)>.bar{display:none}
+body:has(#stage) main{display:flex;flex-direction:column}
+body:has(#stage) main[hidden]{display:none}
+body:has(#stage) #stage{order:-1}

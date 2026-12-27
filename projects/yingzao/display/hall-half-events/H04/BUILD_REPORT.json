@@ -1,0 +1,123 @@
+{
+  "file": "Hall_Source001_Cell_Entry_Halves_H04.KaoPu",
+  "bytes": 20613,
+  "sha256": "69502d0042c87b2e733bbc26514e267864ce486f30f1038c64683d020dc0255f",
+  "passed": true,
+  "CPUmodules": 6,
+  "CPUmoduleBytes": 16994,
+  "nativeShapeDataBytes": 2781,
+  "sourceParents": 8,
+  "drawChildren": 16,
+  "configurations": 2,
+  "newSectionDimensions": 0,
+  "externalSection": {
+    "path": "display/hall-cells/H01/Hall_Source001_Equal_Cells_H01.KaoPu",
+    "bytes": 14082,
+    "sha256": "da5f6fd01bfa7c31dc9a486ed8dbb810837060e9d0b82206dc7d5c7a863a5778",
+    "bundled": false,
+    "payload": "display/hall-cells/H01/cells.native.json",
+    "payloadSha256": "74910640c6e471ba746488fca69d927409b9d5bf1b769ce0906ad61012b6250c"
+  },
+  "newGPUShapeShaders": 0,
+  "wholeScopeComplete": false,
+  "verification": {
+    "profile": "kaopu.project-student/0.1-draft",
+    "files": 15,
+    "decodedBytes": 30027,
+    "graphSha256": "98c44d838c2783c237b0c8d80ce4ee0f11c469ab2bc107193e585b09ff6f5f04",
+    "contentSha256": "e7f10494ce5333b85418da328cbbf01eb1831087a63433f32192ca5ecef41426",
+    "allPayloadsReadBack": true
+  },
+  "files": [
+    {
+      "path": "display/hall-half-events/H04/mother.mjs",
+      "bytes": 6167,
+      "sha256": "728123edce9ca3d91778533d738a874c60bce36ad9947b0cc1f6f610e5e1b553",
+      "layer": "shape-runtime"
+    },
+    {
+      "path": "r90/mother.mjs",
+      "bytes": 2823,
+      "sha256": "00409d71ce921babd263fe8fe99d4547383671956f514afae3e1e92346f5915b",
+      "layer": "shape-runtime"
+    },
+    {
+      "path": "r55/mother.mjs",
+      "bytes": 3501,
+      "sha256": "d0b5536405809c05f041b28be21c5a57b626e26bca427b07a28a6ae048ebff30",
+      "layer": "shape-runtime"
+    },
+    {
+      "path": "r110/mother.mjs",
+      "bytes": 2809,
+      "sha256": "53b91d1502353cd20798aad6555f1935f6b49b11b52fcb5c05b6a2aa35b6e2ff",
+      "layer": "shape-runtime"
+    },
+    {
+      "path": "r19/basic-domains.mjs",
+      "bytes": 1322,
+      "sha256": "1ab6982d25e77ca61d776b451e494fa34bdf351ea246d317326faa5372da4e84",
+      "layer": "shape-runtime"
+    },
+    {
+      "path": "r19/frame.mjs",
+      "bytes": 372,
+      "sha256": "b9b4a23e9ebd4dc85ac572627d20f1a08f8fd5162a4f43b9bb21f94a4af0d9ad",
+      "layer": "shape-runtime"
+    },
+    {
+      "path": "display/hall-half-events/H04/paths.native.json",
+      "bytes": 2781,
+      "sha256": "0f3af4a36d4aa3bee3291e664b0dbab42cbcb2a3b656d70314cff7be9433d579",
+      "layer": "object-data"
+    },
+    {
+      "path": "display/hall-half-events/H04/CANONICAL_SOURCE_VERIFICATION.json",
+      "bytes": 4783,
+      "sha256": "22471c588ba9647c0cbbe2ecf8db60820d068e54721185d75ab77485b6a4fbb6",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-half-events/H04/NEGATIVE_VERIFICATION.json",
+      "bytes": 470,
+      "sha256": "0faeae9b7f23297ecdba108c608a8723cb99d728a588d2bd1688519d5c6d1948",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-half-events/H04/EQUIVALENCE_VERIFICATION.json",
+      "bytes": 716,
+      "sha256": "de615a43255a4bc946aa65e0bba060b982af83c431e75cb7c800ea9b3404dc5e",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-half-events/H04/INTEGRATION_VERIFICATION.json",
+      "bytes": 429,
+      "sha256": "24ddedd51dc2c5c3b3b8d411c5038fea57ab28603b3d5627a8c11128e62220e5",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-half-events/H04/GPU_VERIFICATION.json",
+      "bytes": 777,
+      "sha256": "3f9ee8c37d4348ac67609c251b60029cf764dca4d965f4dc0cb3080389b9feae",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-half-events/H04/FRAME_RULE_NONUNIQUENESS.json",
+      "bytes": 616,
+      "sha256": "642ee7c4fad17ef76fd70a58760ddd91eba3a4eca64f1f8f833cdc488da64e5a",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-half-events/H04/REJECTED_THICK_SOURCE_OBSERVATION.json",
+      "bytes": 958,
+      "sha256": "35b19d0c45f58c5de015fdc545b4b368a340c0d808e10890bd099b70612c533a",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-half-events/H04/definition.native.json",
+      "bytes": 1503,
+      "sha256": "98ae7093e2efa708cf1da24650d8e6961d8529aaf80f2eb76922f38074379ed9",
+      "layer": "object-data"
+    }
+  ]
+}

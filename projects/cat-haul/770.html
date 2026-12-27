@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark">
+<title>CAT 770 · Kaopu</title><style>:root{font:13px "Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;color:#dae0e5;--gold:#ffca36;--border:#ffffff20;--bg:#14171b}*{box-sizing:border-box}body{margin:0;height:100dvh;overflow:hidden;display:grid;grid-template-rows:32px minmax(0,1fr) auto;background:var(--bg)}[hidden]{display:none!important}button,select,input{font:inherit;color:inherit;accent-color:var(--gold)}button,select{background:transparent;border:0;border-radius:5px;cursor:pointer;white-space:nowrap;padding:5px 10px}button:disabled{opacity:.38;cursor:default}button:hover:not(:disabled),select:hover{background:#ffffff15;color:white}button.active,button[aria-pressed=true]{color:var(--gold);background:#ffd03014}button:focus-visible,select:focus-visible{outline:1px solid var(--gold)}header,footer{background:#101216;z-index:2}header,nav,.telemetry,#strip,#dock,.handle,.row,.stamp>div{display:flex;align-items:center}header{padding:0 14px;gap:12px;border-bottom:1px solid var(--border);white-space:nowrap}.kaopu,.cat{display:flex;align-items:center}.kaopu svg{width:24px;height:21px}.cat svg{width:33px;height:20px}h1{font-size:14px;color:#f9f9f8;font-weight:600;margin:0 7px 0 -1px;letter-spacing:.08em}nav{height:100%}nav button{border-radius:0;padding:0 15px;height:100%;font:600 14px Arial;color:#a9b0ba;letter-spacing:.02em;border:0;border-bottom:2px solid transparent}nav button.active{background:linear-gradient(0deg,#fbbf241e,transparent);border-bottom-color:var(--gold)}.telemetry{margin-left:auto;gap:15px;font:12px ui-monospace,Consolas,monospace;color:#bbc3ca}.telemetry span{text-align:right;min-width:70px}#gear{min-width:16px;color:var(--gold)}#fps{color:#ffe183;min-width:68px;font:700 13px/20px Consolas,monospace;font-variant-numeric:tabular-nums;text-align:center;border-radius:5px;background:#3a301c;box-shadow:inset 0 0 0 1px #f4b93547}#gear{display:inline-block}#measure{font:11px "Microsoft YaHei UI",sans-serif;color:#98a3ae;border-left:1px solid var(--border);border-radius:0;padding-right:0}main{position:relative;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 12% 48%,#35506799,transparent 68%),radial-gradient(ellipse at 88% 50%,#86593281,transparent 67%),linear-gradient(180deg,#10151c,#22272c 70%,#19191a)}main:after{position:absolute;inset:0;pointer-events:none;content:"";background:linear-gradient(180deg,#0e151b16,transparent 16%,transparent 73%,#06091039)}canvas{width:100%;height:100%;display:block;outline:0;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}.stamp{position:absolute;top:23px;left:26px;pointer-events:none;text-shadow:1px 2px 6px #12161b}.stamp>div{gap:10px}.stamp i{display:block;width:4px;height:23px;background:var(--gold);transform:skew(-12deg)}.stamp b{font:700 28px Arial;letter-spacing:-.04em;color:#fff}.stamp span{color:#d0d6dd;font-size:14px}.stamp small{font-size:12px;display:block;color:#b2b9c4;letter-spacing:.03em;margin-top:5px}#loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;z-index:5;background:#171d24ed}#tip{color:#abb6c2;text-align:center;max-width:85%;overflow-wrap:anywhere}.loader{width:42px;height:42px;border:2px solid #ffffff20;border-top-color:var(--gold);border-radius:50%;animation:turn 1s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}footer{border-top:1px solid var(--border);box-shadow:0 -6px 14px #0002}#strip{height:26px;padding:0 16px;gap:12px;background:#1c2026;font-size:11px}#phase{color:#ebd38c;width:125px}time,#rate,output{font:12px Consolas,monospace;color:#b4bbc4}#timeline{flex:auto;height:3px;cursor:pointer}#dock{height:46px;gap:4px;justify-content:center;overflow:auto hidden;scrollbar-width:thin}#dock button{font-size:13px;min-height:29px}.line{width:1px;height:17px;margin:0 6px;background:var(--border)}button.action{background:var(--gold);color:#171b1e;font-weight:bold;padding:5px 18px}button.action:hover:not(:disabled){background:#ffdd78;color:#0d141a}.action span{font-size:11px}#drawer,#tag{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(93vw,810px);background:#13181df5;backdrop-filter:blur(13px);border:1px solid #ffffff25;box-shadow:0 15px 36px #0006;border-radius:11px;z-index:3}.handle{justify-content:space-between;padding:6px 12px 6px 17px;border-bottom:1px solid var(--border);font-size:13px}.handle button{font:19px Arial}section{padding:13px 17px 16px;max-height:min(47dvh,385px);overflow:auto;line-height:1.65}section b{color:#f0f3f5}section small,section p{display:block;margin:6px 0;font-size:12px;color:#adb8c0}.row{gap:7px;flex-wrap:wrap}section button,select,section input[type=text]{background:#ffffff0a;border:1px solid #ffffff17}select,option,section input[type=text]{background:#252c33;padding:6px 8px}.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:13px 19px;margin:10px 0}label{display:flex;gap:7px;align-items:center}label input{min-width:50px;width:95px;flex:1;height:4px}output{color:#fed365;min-width:35px}#notice{position:absolute;left:50%;bottom:15px;transform:translateX(-50%);background:#12161ce8;color:#f8eed2;padding:7px 14px;border-radius:6px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:4}table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;padding:6px 9px;border-bottom:1px solid #ffffff13}th{color:#949fa8;font-weight:400}td{color:#e0e5ea}tr.on td{color:var(--gold)}#tag{padding:11px 14px;max-width:min(820px,92vw);line-height:1.6;overflow-wrap:anywhere}#tag small{color:#acb8c3}.swatch{display:inline-block;height:15px;width:15px;border-radius:50%;vertical-align:middle;margin-right:6px;border:1px solid #ffffff2e}@media(max-width:1080px){#dock{justify-content:flex-start;padding:0 9px}#measure{display:none}nav button{padding:0 10px}}@media(max-width:800px){#rpm,h1,#speed{display:none}.sliders{grid-template-columns:repeat(2,1fr)}.stamp{top:12px;left:14px}.stamp b{font-size:22px}.stamp small{font-size:10px}.stamp span{font-size:12px}}@media(max-width:420px){.kaopu,#gear{display:none}header .telemetry{gap:1px}nav button{padding-inline:4px}#fps{min-width:58px;font-size:11px}}@media(max-width:550px){header{gap:6px;padding:0 7px}.telemetry{gap:4px;font-size:10px}nav button{font-size:12px;padding:0 7px}.cat svg{width:26px}#strip{gap:6px;padding:0 8px}#phase{width:81px}#timeline{min-width:30px;width:50px}.sliders{grid-template-columns:1fr}section{max-height:46dvh}}</style><script>(()=>{
+ const net=window.fetch.bind(window)
+ const cache=Promise.resolve().then(()=>caches.open('kaopu-cat-haul-sha256-v1')).catch(()=>null)
+ const prefixes=new Map()
+ const sha=async a=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),x=>x.toString(16).padStart(2,'0')).join('')
+ window.fetch=async(input,init={})=>{
+  const url=new URL(input instanceof Request?input.url:input,location.href)
+  const key=url.pathname.match(/^\/games\/cat-haul\/kp-data\/([a-f0-9]{64})\.bin$/)?.[1]
+  if(!key||url.origin!==location.origin||init.method&&init.method!=='GET')return net(input,init)
+  const store=await cache
+  if(store&&init.cache!=='reload'){
+    try{
+     const hit=await store.match(url)
+     if(hit){
+      const b=await hit.arrayBuffer()
+      if(await sha(b)===key)return new Response(b)
+      await store.delete(url)
+     }
+    }catch{}
+  }
+  let saved=prefixes.get(key)||new Uint8Array()
+  const off=saved.length
+  const response=await net(url,off?{...init,headers:{Range:'bytes='+off+'-'}}:init)
+  if(!response.ok)return response
+  if(response.status===206){
+    const match=/^bytes (\d+)-(\d+)\/(\d+)$/.exec(response.headers.get('Content-Range')||'')
+    if(!match||+match[1]!==off||+match[2]+1!==+match[3]||+match[3]>196608){
+      prefixes.delete(key);await response.body.cancel();throw Error('Invalid range')
+    }
+  }else saved=new Uint8Array()
+  const reader=response.body.getReader()
+  return new Response(new ReadableStream({
+   async start(ctrl){
+    const bytes=new Uint8Array(196608)
+    let n=saved.length
+    if(n){bytes.set(saved);ctrl.enqueue(saved)}
+    try{
+     for(;;){
+      const {done,value}=await reader.read()
+      if(done)break
+      if(value.length+n>bytes.length){n=0;throw Error('Oversize block')}
+      bytes.set(value,n);n+=value.length;ctrl.enqueue(value)
+     }
+     prefixes.delete(key)
+     const b=bytes.slice(0,n)
+     if(await sha(b)!==key){n=0;throw Error('Corrupted block')}
+     if(store)store.put(url,new Response(b)).catch(()=>{})
+     ctrl.close()
+    }catch(e){
+      if(n&&n<bytes.length)prefixes.set(key,bytes.slice(0,n))
+      else prefixes.delete(key)
+      ctrl.error(e)
+    }
+   }
+  }))
+ }
+})()
+</script><script src="kaopu-load-77bf5b774a0646b7.js"></script><script defer src="/project-nav.js" data-home="/#tools/metal/mining-trucks"></script><script type="text/javascript" src="./boot.js"></script><style>header{padding-left:114px!important}#measure{display:none!important}body{grid-template-columns:minmax(0,1fr)}main,header,footer{min-width:0}@media(max-width:780px){body:has(#dock){grid-template-rows:54px minmax(0,1fr) auto}#dock button{min-height:44px!important}#dock{height:50px!important}header .telemetry{display:none}.stamp{top:8px!important}}.bytes{display:none!important}canvas{touch-action:none}@media(max-width:700px){header{overflow:auto!important}select{max-width:90vw}}</style></head>
+<body>
+<header><div class="kaopu"><img width="24" height="21" src="assets/kaopu.svg" alt="靠谱"></div><div class="cat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46.106995 27.901978" role="img" aria-label="CAT">
+  <title>CAT mark from Caterpillar AEHQ7094-01, page 32</title>
+  <desc>Original brochure four-fill silhouette, single ink. Exact machine film size, colors and placement are separate.</desc>
+  <path id="C" fill="#fff" fill-rule="nonzero" d="M 13.200989 23.296997 C 14.255005 22.419983 14.434998 21.330994 14.434998 20.356995 L 14.434998 16.257996 L 8.711975 16.257996 L 8.711975 21.81897 C 8.711975 22.614014 8.067017 23.258972 7.27301 23.258972 C 6.477966 23.258972 5.888 22.614014 5.888 21.81897 L 5.888 6.062988 C 5.888 5.268005 6.477966 4.624023 7.27301 4.624023 C 8.067017 4.624023 8.711975 5.268005 8.711975 6.062988 L 8.711975 11.658997 L 14.427979 11.658997 L 14.427979 5.85498 C 14.427979 2.646973 12.33197 0.007019 7.224976 0.0 C 1.981995 0.0 0.0 2.653015 0.0 5.859985 L 0.0 22.309998 C 0.0 25.48999 2.523987 27.895996 5.752014 27.895996 L 7.524963 27.895996 L 13.200989 23.296997 Z" />
+  <path id="T" fill="#fff" fill-rule="nonzero" d="M 35.762024 23.941956 L 35.762024 5.863953 L 31.814026 5.863953 L 31.814026 0.537964 L 46.106995 0.537964 L 46.106995 5.863953 L 42.138 5.863953 L 42.138 27.862976 L 40.445007 27.862976 L 35.762024 23.941956 Z" />
+  <path id="triangle" fill="#ffcb11" fill-rule="nonzero" d="M 38.322021 27.901978 L 24.403992 16.23999 L 9.979004 27.901978 L 38.322021 27.901978 Z" />
+  <path id="A" fill="#fff" fill-rule="nonzero" d="M 22.86499 13.093994 L 24.406982 5.21698 L 25.940002 13.093994 L 22.86499 13.093994 Z M 28.377014 0.56897 L 20.401978 0.56897 L 15.757019 21.411011 L 24.406982 14.430969 L 33.427002 21.987976 L 28.377014 0.56897 Z" />
+</svg></div><h1>卡特运输车辆</h1>
+<nav id="fleet" aria-label="车型"><button data-id="797F">797F</button><button data-id="785">785</button><button data-id="770">770</button><button data-id="745">745</button></nav>
+<div class="telemetry"><span id="rpm">0 rpm</span><span id="gear">N</span><span id="speed">0.0 km/h</span>
+<button id="measure" title="查看文件清单与显示分辨率">入口 11.594 KB　离线 1.842024 MB</button><strong id="fps" title="动态实测帧率，画面静止时保留最近值">— FPS</strong></div></header>
+<main><canvas id="stage" tabindex="0" aria-label="卡特运输车辆三维检查台"></canvas>
+<div class="stamp"><div><i></i><b id="model"></b><span id="series"></span></div><small id="summary"></small></div>
+<div id="loading" role="status"><div class="loader"></div><b id="step">載入模型 · Loading model</b><small id="tip">準備三維場景 · Preparing scene</small></div>
+<div id="notice" role="status"></div>
+<div id="drawer" hidden><div class="handle"><b id="drawerLabel"></b><button id="close" aria-label="收起">×</button></div><section id="contents"></section></div>
+<aside id="tag" hidden></aside></main>
+<footer><div id="strip"><span id="phase">待机</span><time id="time">00:00</time><input id="timeline" type="range" min="0" step=".01" max="70" value="0" aria-label="定位演示"><time id="duration">01:10</time><button id="rate">1.0×</button></div>
+<div id="dock"><button class="action" id="play" title="空格键"><span>▶</span> 演示</button><button id="drive" title="点火后直接起步，可在动作面板调速或熄火">起步</button><button id="reset" title="R">复位</button>
+<div class="line"></div><button id="full">整车</button><button data-open="paint">涂装</button><button data-open="parts">总成</button><button data-open="power">动力</button><button id="explode">分解</button><button data-open="motion">动作</button><button data-open="check">检查</button><button data-open="compare">对照</button>
+<div class="line"></div><button id="sun">昼夜</button><button id="lights">车灯</button><button id="sound">声音</button><button id="fitScreen">全屏</button><button data-open="help" aria-label="操作帮助">?</button>
+</div></footer>
+<script>window.files={"entry":"11.594 KB","total":"1.842024 MB","list":["index.html · 11.594 KB","assets/kaopu.svg · 25.449 KB","assets/transport.js · 1.804942 MB","打开卡特运输车辆.cmd · 0.039 KB"]};
+const issue=e=>{document.querySelector('#step').textContent='启动未完成';document.querySelector('#tip').textContent=e.message||String(e);document.querySelector('#loading').hidden=false};
+window.onerror=(m,u,l,c,e)=>issue(e||m);
+async function unpack(b){let a=Uint8Array.fromBase64?Uint8Array.fromBase64(b):Uint8Array.from(atob(b),x=>x.charCodeAt(0));return new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream("gzip"))).text()}
+async function boot(b){try{const code=await unpack(b);(0,eval)(code)}catch(e){issue(e)}}
+</script><script type="module">window.preset="770";kpRun((await Promise.all(["shared",window.preset,"controls"].map(kpFetch))).join(""))</script><script>localize()</script></body></html>

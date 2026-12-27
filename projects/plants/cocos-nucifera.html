@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Coconut palm · Kaopu</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#191e1c;color:white;font:15px system-ui;display:flex;flex-direction:column;height:100vh;height:100dvh}header,fieldset,label{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}header{justify-content:flex-start;padding:max(6px,env(safe-area-inset-top)) 8px 6px}main{flex:1;min-height:0;position:relative}canvas{display:block;touch-action:none}fieldset{border:0;padding:7px 4px max(7px,env(safe-area-inset-bottom));margin:0;min-width:0}select,button,label{min-height:44px;font:inherit;background:#313835;border:0;border-radius:10px;color:white;padding:0 10px}input{width:90px;accent-color:#c9e4bf}p{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);text-align:center;background:#191e1c;padding:16px;border-radius:12px}button{margin:6px} @media(max-width:560px){fieldset>*{width:46%}body{font-size:14px}header b{flex:1}}</style>
+<script>(()=>{
+ const net=window.fetch.bind(window)
+ const cache=Promise.resolve().then(()=>caches.open('kaopu-plants-sha256-v1')).catch(()=>null)
+ const prefixes=new Map()
+ const sha=async a=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),x=>x.toString(16).padStart(2,'0')).join('')
+ window.fetch=async(input,init={})=>{
+  const url=new URL(input instanceof Request?input.url:input,location.href)
+  const key=url.pathname.match(/^\/games\/plants\/kp-data\/([a-f0-9]{64})\.bin$/)?.[1]
+  if(!key||url.origin!==location.origin||init.method&&init.method!=='GET')return net(input,init)
+  const store=await cache
+  if(store&&init.cache!=='reload'){
+    try{
+     const hit=await store.match(url)
+     if(hit){
+      const b=await hit.arrayBuffer()
+      if(await sha(b)===key)return new Response(b)
+      await store.delete(url)
+     }
+    }catch{}
+  }
+  let saved=prefixes.get(key)||new Uint8Array()
+  const off=saved.length
+  const response=await net(url,off?{...init,headers:{Range:'bytes='+off+'-'}}:init)
+  if(!response.ok)return response
+  if(response.status===206){
+    const match=/^bytes (\d+)-(\d+)\/(\d+)$/.exec(response.headers.get('Content-Range')||'')
+    if(!match||+match[1]!==off||+match[2]+1!==+match[3]||+match[3]>196608){
+      prefixes.delete(key);await response.body.cancel();throw Error('Invalid range')
+    }
+  }else saved=new Uint8Array()
+  const reader=response.body.getReader()
+  return new Response(new ReadableStream({
+   async start(ctrl){
+    const bytes=new Uint8Array(196608)
+    let n=saved.length
+    if(n){bytes.set(saved);ctrl.enqueue(saved)}
+    try{
+     for(;;){
+      const {done,value}=await reader.read()
+      if(done)break
+      if(value.length+n>bytes.length){n=0;throw Error('Oversize block')}
+      bytes.set(value,n);n+=value.length;ctrl.enqueue(value)
+     }
+     prefixes.delete(key)
+     const b=bytes.slice(0,n)
+     if(await sha(b)!==key){n=0;throw Error('Corrupted block')}
+     if(store)store.put(url,new Response(b)).catch(()=>{})
+     ctrl.close()
+    }catch(e){
+      if(n&&n<bytes.length)prefixes.set(key,bytes.slice(0,n))
+      else prefixes.delete(key)
+      ctrl.error(e)
+    }
+   }
+  }))
+ }
+})()
+</script><script src="kaopu-load-ddef43dfc82dacc9.js"></script><script defer src="/project-nav.js" data-home="/#tools/wood/plants"></script><body data-id="cocos-nucifera"><header data-kaopu-toolbar><b id="title">Coconut palm</b></header><main id="scene"><p id="notice" role="status">Loading…</p></main>
+<fieldset id="bar" disabled><select id="stage" ><option value="mature">Mature</option><option value="immature">Young</option></select><select id="view"><option value="front">Full plant</option><option value="leaf-macro">Leaf</option><option value="backlit-closeup">Backlight</option><option value="collar-grazing">Root collar</option><option value="root-side">Roots</option></select><select id="mode"><option value="pbr">Natural</option><option value="clay">Clay</option><option value="normal">Normals</option><option value="thickness">Thickness</option></select><label><span id="air">Wind</span><input id="wind" type="range" min="0" max="1" step=".05" value="0"></label></fieldset>
+<script type="module">
+const $=id=>document.getElementById(id)
+let z=false;try{z=localStorage.getItem('kaopu.language')==='zh-Hant'}catch{}
+if(z){document.documentElement.lang='zh-Hant';$('title').textContent='椰子';document.title='椰子 · Kaopu';$('notice').textContent='載入中…';$('air').textContent='風力'}
+for(const [id,a,b,labels] of [['stage','Growth','生長階段',['成熟株','幼株']],['view','Camera','鏡頭',['全株','葉片','逆光','根頸','根系']],['mode','Material','材質',['自然','白模','法線','厚度']]]){
+ $(id).setAttribute('aria-label',z?b:a);if(z)Array.from($(id).options).forEach((o,j)=>o.textContent=labels[j])
+}
+window.fail=e=>{console.error(e);document.body.dataset.error=String(e);$('notice').hidden=false;$('notice').textContent=z?'無法載入。請檢查網絡與 WebGPU 或 WebGL2 支援。':'Check your connection and WebGPU or WebGL2 support.';const b=document.createElement('button');b.textContent=z?'重試':'Retry';b.onclick=()=>location.reload();$('notice').append(b)}
+try{const url=URL.createObjectURL(new Blob([await (await fetch('./studio.bin')).arrayBuffer()],{type:'text/javascript'}));await import(url);URL.revokeObjectURL(url)}catch(e){fail(e)}
+</script></body></html>

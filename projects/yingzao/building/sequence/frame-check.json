@@ -1,0 +1,393 @@
+{
+  "sources": {
+    "sequence.json": {
+      "bytes": 51613,
+      "sha256": "2987e9b84fc7114d31f0902c9b9d7e39f1a35f2531352ccc9c5ef83e1309465b"
+    },
+    "../hall/qa/initial-bindings.json": {
+      "bytes": 1163142,
+      "sha256": "262b4e5e61ffb70e9993c3d35274f3496cf0dfc75cb40abb7b77e565d818d36d"
+    },
+    "../hall/display-map.json": {
+      "bytes": 409,
+      "sha256": "0997aa4b9320e9ba16a4c8127561567f508bc49df064f0c898747334ff2974db"
+    },
+    "verification.json": {
+      "bytes": 16027,
+      "sha256": "5485f19f410ae41d5b384458ba63c9451a99fe9715df998268799ade4f65fa52"
+    }
+  },
+  "caution": "坐标均取原组包围范围。梁跨与槫排在图中可辨，中心数值不能替代墨线、真实接触或工序。一个来源组可对应多条绘制记录。",
+  "units": null,
+  "frameFamilies": [
+    294,
+    295,
+    297,
+    296,
+    291
+  ],
+  "frames": [
+    {
+      "sourceGroups": [
+        2801,
+        2802,
+        2804,
+        2803,
+        2767
+      ],
+      "centersX": [
+        288.727066,
+        288.727066,
+        288.727066,
+        288.727066,
+        288.728027
+      ],
+      "spanY": [
+        596.462616,
+        447.52977,
+        344.653244,
+        236.068054,
+        121.183594
+      ],
+      "centersZ": [
+        323.159897,
+        347.778061,
+        376.295029,
+        409.113815,
+        449.53511
+      ]
+    },
+    {
+      "sourceGroups": [
+        3822,
+        3823,
+        3825,
+        3824,
+        3790
+      ],
+      "centersX": [
+        417.568802,
+        417.568802,
+        417.568802,
+        417.568802,
+        417.569763
+      ],
+      "spanY": [
+        596.462616,
+        447.52977,
+        344.653244,
+        236.068054,
+        121.183594
+      ],
+      "centersZ": [
+        321.712601,
+        346.330734,
+        374.847702,
+        407.666489,
+        448.087784
+      ]
+    },
+    {
+      "sourceGroups": [
+        4851,
+        4852,
+        4854,
+        4853,
+        4822
+      ],
+      "centersX": [
+        546.410522,
+        546.410522,
+        546.410522,
+        546.410522,
+        546.41153
+      ],
+      "spanY": [
+        596.462616,
+        447.52977,
+        344.653244,
+        236.068054,
+        121.183594
+      ],
+      "centersZ": [
+        320.281021,
+        344.899185,
+        373.416122,
+        406.234909,
+        446.656204
+      ]
+    },
+    {
+      "sourceGroups": [
+        5692,
+        5693,
+        5695,
+        5694,
+        5729
+      ],
+      "centersX": [
+        675.260925,
+        675.260925,
+        675.260925,
+        675.260925,
+        675.259979
+      ],
+      "spanY": [
+        596.462616,
+        447.52977,
+        344.653244,
+        236.068054,
+        121.183594
+      ],
+      "centersZ": [
+        320.281021,
+        344.899185,
+        373.416122,
+        406.234909,
+        446.656204
+      ]
+    },
+    {
+      "sourceGroups": [
+        6668,
+        6669,
+        6671,
+        6670,
+        6709
+      ],
+      "centersX": [
+        804.102661,
+        804.102661,
+        804.102661,
+        804.102661,
+        804.101654
+      ],
+      "spanY": [
+        596.462616,
+        447.52977,
+        344.653244,
+        236.068054,
+        121.183594
+      ],
+      "centersZ": [
+        321.712601,
+        346.330734,
+        374.847702,
+        407.666489,
+        448.087784
+      ]
+    },
+    {
+      "sourceGroups": [
+        7695,
+        7696,
+        7698,
+        7697,
+        7737
+      ],
+      "centersX": [
+        932.944397,
+        932.944397,
+        932.944397,
+        932.944397,
+        932.94339
+      ],
+      "spanY": [
+        596.462616,
+        447.52977,
+        344.653244,
+        236.068054,
+        121.183594
+      ],
+      "centersZ": [
+        323.159897,
+        347.778061,
+        376.295029,
+        409.113815,
+        449.53511
+      ]
+    }
+  ],
+  "rails": [
+    {
+      "sourceGroup": 2736,
+      "f": 276,
+      "boxCenterY": 155.954842,
+      "boxCenterZ": 330.810593,
+      "spanX": 929.134674
+    },
+    {
+      "sourceGroup": 2737,
+      "f": 277,
+      "boxCenterY": 207.491539,
+      "boxCenterZ": 355.154694,
+      "spanX": 831.544647
+    },
+    {
+      "sourceGroup": 2738,
+      "f": 278,
+      "boxCenterY": 259.028229,
+      "boxCenterZ": 383.35405,
+      "spanX": 718.456589
+    },
+    {
+      "sourceGroup": 2739,
+      "f": 279,
+      "boxCenterY": 310.564926,
+      "boxCenterZ": 416.170761,
+      "spanX": 717.719315
+    },
+    {
+      "sourceGroup": 2740,
+      "f": 280,
+      "boxCenterY": 362.101608,
+      "boxCenterZ": 456.658264,
+      "spanX": 716.809753
+    },
+    {
+      "sourceGroup": 2741,
+      "f": 281,
+      "boxCenterY": 413.638306,
+      "boxCenterZ": 511.39566,
+      "spanX": 715.580109
+    },
+    {
+      "sourceGroup": 2733,
+      "f": 273,
+      "boxCenterY": 465.175003,
+      "boxCenterZ": 456.658234,
+      "spanX": 716.809753
+    },
+    {
+      "sourceGroup": 2734,
+      "f": 274,
+      "boxCenterY": 516.7117,
+      "boxCenterZ": 416.170731,
+      "spanX": 717.719315
+    },
+    {
+      "sourceGroup": 2735,
+      "f": 275,
+      "boxCenterY": 568.248383,
+      "boxCenterZ": 383.354019,
+      "spanX": 718.456589
+    },
+    {
+      "sourceGroup": 2742,
+      "f": 282,
+      "boxCenterY": 619.785095,
+      "boxCenterZ": 355.154694,
+      "spanX": 831.544647
+    },
+    {
+      "sourceGroup": 2743,
+      "f": 283,
+      "boxCenterY": 671.321777,
+      "boxCenterZ": 330.823975,
+      "spanX": 933.90036
+    }
+  ],
+  "slopes": [
+    {
+      "role": "hip",
+      "records": 24,
+      "draws": 144,
+      "stages": {
+        "4": 12,
+        "8": 12
+      },
+      "sharedRecords": 16,
+      "kindCount": {
+        "repeatedRoofSection": 8,
+        "twinSweep60": 16,
+        "diagonal197": 12,
+        "diagonalArray219": 96,
+        "diagonal244": 12
+      }
+    },
+    {
+      "role": "lowRafter",
+      "records": 1098,
+      "draws": 1098,
+      "stages": {
+        "5": 1098
+      },
+      "sharedRecords": 0,
+      "kindCount": {
+        "affineAxial": 964,
+        "obliqueAxial": 16,
+        "diagonalRoof": 24,
+        "openOblique40": 8,
+        "endSloped": 32,
+        "miter": 54
+      }
+    },
+    {
+      "role": "upperRafter",
+      "records": 1074,
+      "draws": 1146,
+      "stages": {
+        "8": 1074
+      },
+      "sharedRecords": 72,
+      "kindCount": {
+        "affineAxial": 886,
+        "diagonalRoof": 8,
+        "endSloped": 40,
+        "miter": 208,
+        "bentAxial328": 4
+      }
+    },
+    {
+      "role": "flyingRafter",
+      "records": 1039,
+      "draws": 1039,
+      "stages": {
+        "5": 577,
+        "9": 462
+      },
+      "sharedRecords": 0,
+      "kindCount": {
+        "contraction": 871,
+        "roofBand": 168
+      }
+    },
+    {
+      "role": "eaveTrim",
+      "records": 45,
+      "draws": 99,
+      "stages": {
+        "5": 21,
+        "9": 24
+      },
+      "sharedRecords": 9,
+      "kindCount": {
+        "fiveSidedSpine": 2,
+        "fullTailSpan": 8,
+        "profile": 8,
+        "affineRail91": 4,
+        "archedRail": 4,
+        "arcWedge": 4,
+        "hipTrapezoidSpan": 4,
+        "eaveBranchReuse": 49,
+        "fiveSidedSpineBranch": 4,
+        "coupledSpine": 4,
+        "coupledEaveBranch": 4,
+        "affineRails238239": 4
+      }
+    }
+  ],
+  "stageDraw": [
+    155,
+    99,
+    154,
+    5213,
+    336,
+    1746,
+    7655,
+    469,
+    1258,
+    490
+  ],
+  "drawCount": 17575
+}

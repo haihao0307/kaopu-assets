@@ -1,0 +1,97 @@
+{
+  "schema": "kaopu.001-shared-cross-roundover/1",
+  "families": [
+    {
+      "prototype": 0,
+      "accepted": [
+        0,
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        16,
+        17,
+        20,
+        21,
+        90,
+        91,
+        92
+      ],
+      "count": 15,
+      "labelCounts": {
+        "\u978b\u90e8\u6a2a\u5411\u5706\u80a9": 6,
+        "\u978b\u90e8\u8f74\u5411\u5706\u80a9": 6,
+        "\u5de6\u659c\u81c2\u5411\u4e2d\u810a\u6536\u9876": 1,
+        "\u5de6\u659c\u81c2\u5411\u4e2d\u810a\u6536\u5e95": 2
+      },
+      "maxUnsupportedAreaPerPerimeter": 2.8435140356761947e-05
+    },
+    {
+      "prototype": 111,
+      "accepted": [
+        24,
+        25,
+        28,
+        29,
+        32,
+        33,
+        36,
+        37,
+        40,
+        41,
+        44,
+        45,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        55,
+        56,
+        57,
+        58,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89
+      ],
+      "count": 45,
+      "labelCounts": {
+        "\u978b\u90e8\u6a2a\u5411\u5706\u80a9": 6,
+        "\u978b\u90e8\u8f74\u5411\u5706\u80a9": 6,
+        "\u4e0a\u5c42\u978b\u90e8\u5171\u7528\u622a\u9762": 33
+      },
+      "maxUnsupportedAreaPerPerimeter": 3.0496803656140883e-05
+    },
+    {
+      "prototype": 178,
+      "accepted": [],
+      "count": 0,
+      "labelCounts": {},
+      "maxUnsupportedAreaPerPerimeter": 0.0
+    }
+  ]
+}

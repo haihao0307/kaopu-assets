@@ -1,0 +1,6 @@
+/unpacked/
+*.obj
+.DS_Store
+Thumbs.db
+.env*
+node_modules/

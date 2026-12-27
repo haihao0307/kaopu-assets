@@ -1,0 +1,108 @@
+{
+  "passed": true,
+  "file": "Hall_Oblique_Affine_Reuse_C06.KaoPu",
+  "bytes": 7398,
+  "sha256": "1704713a845741d119e78088eb0fe0c1f6fcd90e5f935f26d519e3f458618636",
+  "nativeIsolatedReadback": true,
+  "runtime": {
+    "instances": 8,
+    "domains": 24,
+    "samples": 1920,
+    "identityPoseSamplesSHA256": "2ed17b00c55439f21b5395b0b0ad417fd1ca1d5e116b7b0eac67117087909ba6"
+  },
+  "verification": {
+    "profile": "kaopu.project-student/0.1-draft",
+    "files": 7,
+    "decodedBytes": 12959,
+    "graphSha256": "c13f54808ebb7e13f3bee8b0d7390d5be193064ab798d4a730afa6f4361cbdde",
+    "contentSha256": "8b6189a929fbb30caabad53f0137a1026fe66b0f735d611aa0678f4b0e3bb628",
+    "allPayloadsReadBack": true
+  },
+  "externalPackages": [
+    {
+      "path": "r105/Hall_Source001_Linear_Taper_R105.KaoPu",
+      "bytes": 378704,
+      "sha256": "d8d3ce3b86787fbfa6c9b5ee14d96d84e1fb57265e16fa87e94dee747b4f6fc7",
+      "runtimeFiles": [
+        {
+          "path": "r19/frame.mjs",
+          "bytes": 372,
+          "sha256": "b9b4a23e9ebd4dc85ac572627d20f1a08f8fd5162a4f43b9bb21f94a4af0d9ad",
+          "layer": "function"
+        },
+        {
+          "path": "r55/mother.mjs",
+          "bytes": 3501,
+          "sha256": "d0b5536405809c05f041b28be21c5a57b626e26bca427b07a28a6ae048ebff30",
+          "layer": "function"
+        },
+        {
+          "path": "r61/profile-bands.mjs",
+          "bytes": 1693,
+          "sha256": "d2df3ef6715a0ba38a80951b01ff6a9c4363f3da95709e9672889b1739455cc7",
+          "layer": "function"
+        },
+        {
+          "path": "r70/mother.mjs",
+          "bytes": 4074,
+          "sha256": "6b664d298052fdf5802c52fac67bbc2ab6e40087d52f6043cd14bdf3553e43ba",
+          "layer": "function"
+        },
+        {
+          "path": "r82/mother.mjs",
+          "bytes": 1587,
+          "sha256": "24b74f8ea8faa547e1458c76ee82856bdd04f15e5934f7e61dc0cb9057c46c3b",
+          "layer": "function"
+        }
+      ]
+    }
+  ],
+  "externalDependencyContainerBytes": 378704,
+  "sharedExistingMothers": 1,
+  "newMotherFunctions": 0,
+  "parameterGroups": 1,
+  "sourceGroups": 8,
+  "physicalName": null,
+  "physicalConnections": null,
+  "screenshotCorrespondence": null,
+  "combinedHallIntegrated": false,
+  "visible3DVerified": false,
+  "wholeScopeComplete": false,
+  "files": [
+    {
+      "path": "display/hall-roof-corner/C06/CONTINUITY_CANDIDATE.json",
+      "bytes": 479,
+      "sha256": "6e9c10a077d28415a1254050fa5fb2bc65433523c9360508cc9f47ab650a622f"
+    },
+    {
+      "path": "display/hall-roof-corner/C06/GPU_CANDIDATE.json",
+      "bytes": 583,
+      "sha256": "46274d9ad6ab3c75f07603724899bc41f5a884aad692040accfe7846f5828c79"
+    },
+    {
+      "path": "display/hall-roof-corner/C06/SOURCE_CANDIDATE.json",
+      "bytes": 3219,
+      "sha256": "1b72ec74e9d4fd6ef8026cb4743c176e98890308c7ed4af69edc05391be1ab0e"
+    },
+    {
+      "path": "display/hall-roof-corner/C06/VERTEX_CANDIDATE.json",
+      "bytes": 2002,
+      "sha256": "d65282709d522f22488c6fffb1f4758bfd9b04170e9fa414a44dedd4135032c1"
+    },
+    {
+      "path": "display/hall-roof-corner/C06/candidate.json",
+      "bytes": 4254,
+      "sha256": "94a02ae969fdc5212b7d9844c54a83f8027e0064af39ffb101cdbfce160615c2"
+    },
+    {
+      "path": "display/hall-roof-corner/C06/definition.native.json",
+      "bytes": 1293,
+      "sha256": "347fd610ccb167fa57cff77188f11af4ae5b4a82461090bdff135a059127f69e"
+    },
+    {
+      "path": "display/hall-roof-corner/C06/open.mjs",
+      "bytes": 1129,
+      "sha256": "6a87fc59dbb1ac5a87376deac37cd7650d8ec0b46807c02aef9a084aa9628887"
+    }
+  ]
+}

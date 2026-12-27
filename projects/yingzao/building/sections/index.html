@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>营造法式 · 殿堂与厅堂侧样 · 2,665 B</title>
+<link rel="stylesheet" href="./sections.css">
+<link rel="icon" href="data:,">
+<header><span id="file">营造法式 · 殿堂与厅堂侧样 · 2,665 B</span><select id="plate" aria-label="原图编号"></select></header>
+<nav>
+<button id="reset">复位</button>
+<select id="angle" aria-label="视角"><option value="iso">整体透视</option><option value="front">正面</option><option value="side">侧面</option><option value="rear">背面</option><option value="bottom">仰看</option><option value="top">俯看</option></select>
+<select id="scope" aria-label="查看范围"><option value="all">全架</option><option value="posts">柱列与台基</option><option value="head">柱顶与承件</option><option value="cross">十一件横组</option><option value="one">单组细看</option><option value="course">成列椽件</option><option value="beams">长跨与斜材</option></select>
+<select id="color" aria-label="材质"><option value="wood-8">按构件分材</option><option value="wood-6">红木风格</option><option value="wood-7">金丝楠风格</option><option value="wood-3">暖棕木</option><option value="wood-2">浅细纹</option><option value="source">原站统一色</option><option value="gray">灰模检查</option></select>
+<button id="change">换木纹</button><button hidden disabled id="compare">原件对照</button><span id="guide">拖动旋转 · 右键平移 · 滚轮推拉 · 点选查件</span>
+</nav>
+<main id="draw">
+<section id="reference" hidden><canvas tabindex="0" id="source" aria-label="原件对照"></canvas><span id="caption"></span></section>
+<section><canvas tabindex="0" id="model" aria-label="靠谱原生构架"></canvas><span id="label"></span></section>
+<div id="loading">正在生成构架…</div>
+</main>
+<footer><strong id="facts"></strong><span id="selection"></span></footer>
+<div id="fact"></div>
+<details id="checks"><summary>中线、柱距与承件记录</summary>
+<p id="sourceTitle"></p>
+<p id="axes"></p>
+<p id="gauges"></p>
+<p id="check"></p>
+<p>中线取同一台基两端柱轴的中点。柱顶与承件记录按各自的面和标高复查，物理接头及荷载待证。原图只有侧样范围，开口、外露边界和错位照原位保留。</p>
+<p>用 Wood Mother V26 按构件类别和独立种子试配木色，柱础与台基试配石材。物理单位、年代、原始树种与涂装未确证。</p>
+<p id="links"></p>
+</details>
+<script>(()=>{
+ const net=window.fetch.bind(window)
+ const cache=Promise.resolve().then(()=>caches.open('kaopu-yingzao-sha256-v1')).catch(()=>null)
+ const prefixes=new Map()
+ const sha=async a=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),x=>x.toString(16).padStart(2,'0')).join('')
+ window.fetch=async(input,init={})=>{
+  const url=new URL(input instanceof Request?input.url:input,location.href)
+  const key=url.pathname.match(/^\/games\/yingzao\/kp-data\/([a-f0-9]{64})\.bin$/)?.[1]
+  if(!key||url.origin!==location.origin||init.method&&init.method!=='GET')return net(input,init)
+  const store=await cache
+  if(store&&init.cache!=='reload'){
+    try{
+     const hit=await store.match(url)
+     if(hit){
+      const b=await hit.arrayBuffer()
+      if(await sha(b)===key)return new Response(b)
+      await store.delete(url)
+     }
+    }catch{}
+  }
+  let saved=prefixes.get(key)||new Uint8Array()
+  const off=saved.length
+  const response=await net(url,off?{...init,headers:{Range:'bytes='+off+'-'}}:init)
+  if(!response.ok)return response
+  if(response.status===206){
+    const match=/^bytes (\d+)-(\d+)\/(\d+)$/.exec(response.headers.get('Content-Range')||'')
+    if(!match||+match[1]!==off||+match[2]+1!==+match[3]||+match[3]>196608){
+      prefixes.delete(key);await response.body.cancel();throw Error('Invalid range')
+    }
+  }else saved=new Uint8Array()
+  const reader=response.body.getReader()
+  return new Response(new ReadableStream({
+   async start(ctrl){
+    const bytes=new Uint8Array(196608)
+    let n=saved.length
+    if(n){bytes.set(saved);ctrl.enqueue(saved)}
+    try{
+     for(;;){
+      const {done,value}=await reader.read()
+      if(done)break
+      if(value.length+n>bytes.length){n=0;throw Error('Oversize block')}
+      bytes.set(value,n);n+=value.length;ctrl.enqueue(value)
+     }
+     prefixes.delete(key)
+     const b=bytes.slice(0,n)
+     if(await sha(b)!==key){n=0;throw Error('Corrupted block')}
+     if(store)store.put(url,new Response(b)).catch(()=>{})
+     ctrl.close()
+    }catch(e){
+      if(n&&n<bytes.length)prefixes.set(key,bytes.slice(0,n))
+      else prefixes.delete(key)
+      ctrl.error(e)
+    }
+   }
+  }))
+ }
+})()
+</script><script src="../../kaopu-load-3f1e2f18d7f320ac.js"></script><script defer src="/project-nav.js" data-home="/#tools/wood/halls-and-frames"></script><script type="module" src="./viewer.mjs"></script>
+</html>

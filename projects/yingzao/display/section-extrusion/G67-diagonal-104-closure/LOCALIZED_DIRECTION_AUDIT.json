@@ -1,0 +1,70 @@
+{
+  "originalTolerance": 0.0014597851550206542,
+  "runtimeGeometryReplaced": false,
+  "strictLocalizedCompleteGroups": [
+    841,
+    856
+  ],
+  "directionCoveredIncludingSourcePlaneRounding": [
+    841,
+    856
+  ],
+  "sourcePrecisionCoveredGroups": [
+    841,
+    856,
+    9639,
+    9654
+  ],
+  "records": [
+    {
+      "sourceGroup": 841,
+      "localized": [],
+      "sourceSidePlaneRoundoff": [],
+      "unresolved": []
+    },
+    {
+      "sourceGroup": 856,
+      "localized": [],
+      "sourceSidePlaneRoundoff": [],
+      "unresolved": []
+    },
+    {
+      "sourceGroup": 9639,
+      "localized": [
+        9
+      ],
+      "sourceSidePlaneRoundoff": [],
+      "unresolved": [
+        {
+          "sourceFacetOrdinal": 25,
+          "minimumAltitude": 2.3390163677814596e-05,
+          "directionalRoundingBound": 0.00012947558869540272,
+          "ratio": 0.18065307841805633
+        },
+        {
+          "sourceFacetOrdinal": 44,
+          "minimumAltitude": 3.327385202891602e-05,
+          "directionalRoundingBound": 0.00012947488358569937,
+          "ratio": 0.25699078545138887
+        }
+      ]
+    },
+    {
+      "sourceGroup": 9654,
+      "localized": [
+        9,
+        10,
+        68
+      ],
+      "sourceSidePlaneRoundoff": [],
+      "unresolved": [
+        {
+          "sourceFacetOrdinal": 25,
+          "minimumAltitude": 5.225968692458386e-05,
+          "directionalRoundingBound": 9.171137709957592e-05,
+          "ratio": 0.5698277419588056
+        }
+      ]
+    }
+  ]
+}

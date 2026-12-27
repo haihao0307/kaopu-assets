@@ -1,0 +1,572 @@
+{
+  "schema": "kaopu.001-openings44-source/1",
+  "passed": true,
+  "sourceComplete": false,
+  "sourcePrototype": 44,
+  "sourceAnchorGroup": 261,
+  "sourceTolerance": 0.0014597851550206542,
+  "physicalUnit": null,
+  "verifiedCharts": [
+    0,
+    2,
+    4,
+    6,
+    9,
+    10,
+    13,
+    15,
+    16,
+    19,
+    21,
+    22,
+    23,
+    25,
+    26,
+    29,
+    31,
+    32,
+    35,
+    37,
+    38,
+    39,
+    41,
+    44,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65
+  ],
+  "maxForwardAreaPerPerimeter": 1.9721423576782888e-05,
+  "wideWallLocalStations": [
+    -30,
+    -20
+  ],
+  "wideWallNormalSigns": [
+    -1,
+    1
+  ],
+  "wideWallMaxBufferedReverseRemainders": [
+    0.0,
+    0.0
+  ],
+  "terminalWallStations": [
+    -25,
+    -21,
+    91,
+    95
+  ],
+  "terminalWallMaxBufferedReverseRemainders": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "instances": [
+    {
+      "sourceGroup": 261,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 6.247246811569852e-06,
+      "reverseRemainingAreasBeforeAfter": [
+        180.84203897877282,
+        110.72356124533071
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 262,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 3.2130416394951695e-06,
+      "reverseRemainingAreasBeforeAfter": [
+        180.84243178724952,
+        110.72378031933671
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 263,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 3.2130416394951695e-06,
+      "reverseRemainingAreasBeforeAfter": [
+        180.84267650773472,
+        110.72406565165619
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 264,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 1.5897132932772402e-05,
+      "reverseRemainingAreasBeforeAfter": [
+        180.84258414126774,
+        110.72393267335494
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 265,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 1.5897132932772402e-05,
+      "reverseRemainingAreasBeforeAfter": [
+        180.84256972304055,
+        110.7240711708439
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 1569,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 6.247246811569852e-06,
+      "reverseRemainingAreasBeforeAfter": [
+        180.84211533852368,
+        110.72357879860732
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 1570,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 6.247246811569852e-06,
+      "reverseRemainingAreasBeforeAfter": [
+        180.84212125459626,
+        110.72359097854745
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 2728,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 6.634256114324619e-06,
+      "reverseRemainingAreasBeforeAfter": [
+        180.84199962992165,
+        110.72333099385848
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 2729,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 6.634243202109593e-06,
+      "reverseRemainingAreasBeforeAfter": [
+        180.8419974327485,
+        110.72333506049469
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 3758,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 3.2130416394951695e-06,
+      "reverseRemainingAreasBeforeAfter": [
+        180.84283207746932,
+        110.72416235566116
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 3759,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 3.2130416394951695e-06,
+      "reverseRemainingAreasBeforeAfter": [
+        180.84285258020714,
+        110.72418924211607
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 4742,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 1.6138813946800405e-05,
+      "reverseRemainingAreasBeforeAfter": [
+        180.84245971445853,
+        110.7239880711722
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 4743,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 1.6947360561624217e-05,
+      "reverseRemainingAreasBeforeAfter": [
+        180.8424803362972,
+        110.72401495202514
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 5748,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 1.613881394679917e-05,
+      "reverseRemainingAreasBeforeAfter": [
+        180.8425143271211,
+        110.7240426838348
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 5749,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 1.694736056163075e-05,
+      "reverseRemainingAreasBeforeAfter": [
+        180.842534949018,
+        110.72406956474592
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 6738,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 3.2130416394951695e-06,
+      "reverseRemainingAreasBeforeAfter": [
+        180.8428705198075,
+        110.72420079799932
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 6739,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 3.2130416394951695e-06,
+      "reverseRemainingAreasBeforeAfter": [
+        180.84289102298183,
+        110.72422768489078
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 7759,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 1.590708693092121e-05,
+      "reverseRemainingAreasBeforeAfter": [
+        180.84272938709717,
+        110.72401911282651
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 7760,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 1.6947360561624217e-05,
+      "reverseRemainingAreasBeforeAfter": [
+        180.84275001006287,
+        110.72404599971799
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 8925,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 5.666760430811767e-06,
+      "reverseRemainingAreasBeforeAfter": [
+        180.84265292921455,
+        110.72409557066008
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 8926,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 5.666760430811767e-06,
+      "reverseRemainingAreasBeforeAfter": [
+        180.84267355212205,
+        110.72412245749334
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 10237,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 1.1444094621422035e-05,
+      "reverseRemainingAreasBeforeAfter": [
+        180.84214025539006,
+        110.72345421211652
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 10238,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 1.1444091796875002e-05,
+      "reverseRemainingAreasBeforeAfter": [
+        180.84253838934387,
+        110.72367861177422
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 10239,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 1.1444091796875002e-05,
+      "reverseRemainingAreasBeforeAfter": [
+        180.84278862832278,
+        110.72396952254131
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 10240,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 1.9721423576782888e-05,
+      "reverseRemainingAreasBeforeAfter": [
+        180.84269074513742,
+        110.72383096756779
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 10241,
+      "sourceRecords": 970,
+      "maxForwardAreaPerPerimeter": 1.9721423576782888e-05,
+      "reverseRemainingAreasBeforeAfter": [
+        180.84268038255814,
+        110.72397352070466
+      ],
+      "wideWallReverseRemainders": [
+        0.0,
+        0.0
+      ],
+      "terminalWallReverseRemainders": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

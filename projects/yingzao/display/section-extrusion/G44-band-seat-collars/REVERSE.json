@@ -1,0 +1,341 @@
+{
+  "schema": "kaopu.001-double-wing-reverse-proof/1",
+  "groups": [
+    {
+      "sourceGroup": 2150,
+      "sourcePrototype": 223,
+      "orientedSourceFaces": 906,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 9.506213357144003e-06
+    },
+    {
+      "sourceGroup": 2152,
+      "sourcePrototype": 223,
+      "orientedSourceFaces": 906,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 1.879869152558126e-05
+    },
+    {
+      "sourceGroup": 2301,
+      "sourcePrototype": 231,
+      "orientedSourceFaces": 741,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 0.0013035324629563406
+    },
+    {
+      "sourceGroup": 2302,
+      "sourcePrototype": 231,
+      "orientedSourceFaces": 741,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 0.0013035324629563406
+    },
+    {
+      "sourceGroup": 3013,
+      "sourcePrototype": 223,
+      "orientedSourceFaces": 906,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 1.1122594281229143e-05
+    },
+    {
+      "sourceGroup": 3015,
+      "sourcePrototype": 223,
+      "orientedSourceFaces": 906,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 1.8540594700945395e-05
+    },
+    {
+      "sourceGroup": 3175,
+      "sourcePrototype": 231,
+      "orientedSourceFaces": 741,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 0.0013035324629563406
+    },
+    {
+      "sourceGroup": 3176,
+      "sourcePrototype": 231,
+      "orientedSourceFaces": 741,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 0.0013035324629563406
+    },
+    {
+      "sourceGroup": 3319,
+      "sourcePrototype": 223,
+      "orientedSourceFaces": 906,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 9.50621335714401e-06
+    },
+    {
+      "sourceGroup": 3321,
+      "sourcePrototype": 223,
+      "orientedSourceFaces": 906,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 1.8798691525581324e-05
+    },
+    {
+      "sourceGroup": 3486,
+      "sourcePrototype": 231,
+      "orientedSourceFaces": 741,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 0.0013035324629563406
+    },
+    {
+      "sourceGroup": 3487,
+      "sourcePrototype": 231,
+      "orientedSourceFaces": 741,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 0.0013035324629563406
+    },
+    {
+      "sourceGroup": 4024,
+      "sourcePrototype": 223,
+      "orientedSourceFaces": 906,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 1.4082641535125496e-05
+    },
+    {
+      "sourceGroup": 4026,
+      "sourcePrototype": 223,
+      "orientedSourceFaces": 906,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 1.8540594700945395e-05
+    },
+    {
+      "sourceGroup": 4180,
+      "sourcePrototype": 231,
+      "orientedSourceFaces": 741,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 0.0013035324734284263
+    },
+    {
+      "sourceGroup": 4181,
+      "sourcePrototype": 231,
+      "orientedSourceFaces": 741,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 0.0013035324734284263
+    },
+    {
+      "sourceGroup": 4316,
+      "sourcePrototype": 223,
+      "orientedSourceFaces": 906,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 1.6416583244795003e-05
+    },
+    {
+      "sourceGroup": 4318,
+      "sourcePrototype": 223,
+      "orientedSourceFaces": 906,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 1.9857712837463285e-05
+    },
+    {
+      "sourceGroup": 4473,
+      "sourcePrototype": 231,
+      "orientedSourceFaces": 741,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 0.0013035324629563406
+    },
+    {
+      "sourceGroup": 4474,
+      "sourcePrototype": 231,
+      "orientedSourceFaces": 741,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 0.0013035324629563406
+    },
+    {
+      "sourceGroup": 5061,
+      "sourcePrototype": 223,
+      "orientedSourceFaces": 906,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 1.7960009394930293e-05
+    },
+    {
+      "sourceGroup": 5063,
+      "sourcePrototype": 223,
+      "orientedSourceFaces": 906,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 2.076157127318782e-05
+    },
+    {
+      "sourceGroup": 5222,
+      "sourcePrototype": 231,
+      "orientedSourceFaces": 741,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 0.0013035324629563172
+    },
+    {
+      "sourceGroup": 5223,
+      "sourcePrototype": 231,
+      "orientedSourceFaces": 741,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 0.0013035324629563172
+    },
+    {
+      "sourceGroup": 5328,
+      "sourcePrototype": 231,
+      "orientedSourceFaces": 741,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 0.0013035324629563172
+    },
+    {
+      "sourceGroup": 5329,
+      "sourcePrototype": 231,
+      "orientedSourceFaces": 741,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 0.0013035324629563172
+    },
+    {
+      "sourceGroup": 5488,
+      "sourcePrototype": 223,
+      "orientedSourceFaces": 906,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 1.4973110266481085e-05
+    },
+    {
+      "sourceGroup": 5490,
+      "sourcePrototype": 223,
+      "orientedSourceFaces": 906,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 1.8540594700945263e-05
+    },
+    {
+      "sourceGroup": 6019,
+      "sourcePrototype": 231,
+      "orientedSourceFaces": 741,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 0.0013035324629563172
+    },
+    {
+      "sourceGroup": 6020,
+      "sourcePrototype": 231,
+      "orientedSourceFaces": 741,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 0.0013035324629563172
+    },
+    {
+      "sourceGroup": 6176,
+      "sourcePrototype": 223,
+      "orientedSourceFaces": 906,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 1.704948823065751e-05
+    },
+    {
+      "sourceGroup": 6178,
+      "sourcePrototype": 223,
+      "orientedSourceFaces": 906,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 2.098587926643128e-05
+    },
+    {
+      "sourceGroup": 6312,
+      "sourcePrototype": 231,
+      "orientedSourceFaces": 741,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 0.0013035324629563172
+    },
+    {
+      "sourceGroup": 6313,
+      "sourcePrototype": 231,
+      "orientedSourceFaces": 741,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 0.0013035324629563172
+    },
+    {
+      "sourceGroup": 6468,
+      "sourcePrototype": 223,
+      "orientedSourceFaces": 906,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 1.6713534015832806e-05
+    },
+    {
+      "sourceGroup": 6470,
+      "sourcePrototype": 223,
+      "orientedSourceFaces": 906,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 1.8540594700945263e-05
+    },
+    {
+      "sourceGroup": 7012,
+      "sourcePrototype": 231,
+      "orientedSourceFaces": 741,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 0.0013035324629563172
+    },
+    {
+      "sourceGroup": 7013,
+      "sourcePrototype": 231,
+      "orientedSourceFaces": 741,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 0.0013035324629563172
+    },
+    {
+      "sourceGroup": 7179,
+      "sourcePrototype": 223,
+      "orientedSourceFaces": 906,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 1.704948823065751e-05
+    },
+    {
+      "sourceGroup": 7181,
+      "sourcePrototype": 223,
+      "orientedSourceFaces": 906,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 2.098587926643128e-05
+    },
+    {
+      "sourceGroup": 7323,
+      "sourcePrototype": 231,
+      "orientedSourceFaces": 741,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 0.0013035324629563172
+    },
+    {
+      "sourceGroup": 7324,
+      "sourcePrototype": 231,
+      "orientedSourceFaces": 741,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 0.0013035324629563172
+    },
+    {
+      "sourceGroup": 7485,
+      "sourcePrototype": 223,
+      "orientedSourceFaces": 906,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 1.7960009394930293e-05
+    },
+    {
+      "sourceGroup": 7487,
+      "sourcePrototype": 223,
+      "orientedSourceFaces": 906,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 2.0761571273185698e-05
+    },
+    {
+      "sourceGroup": 8188,
+      "sourcePrototype": 231,
+      "orientedSourceFaces": 741,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 0.0013035324629563172
+    },
+    {
+      "sourceGroup": 8189,
+      "sourcePrototype": 231,
+      "orientedSourceFaces": 741,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 0.0013035324629563172
+    },
+    {
+      "sourceGroup": 8339,
+      "sourcePrototype": 223,
+      "orientedSourceFaces": 906,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 1.61935430764817e-05
+    },
+    {
+      "sourceGroup": 8341,
+      "sourcePrototype": 223,
+      "orientedSourceFaces": 906,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 1.879869151773578e-05
+    }
+  ]
+}

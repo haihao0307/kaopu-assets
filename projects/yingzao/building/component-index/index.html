@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大木作圖樣索引 · Members · 10,937 B</title>
+<base target="_top">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#202427;color:#eeeae2;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1260px;margin:auto;padding:clamp(12px,2vw,32px)}
+header,nav,section,article,aside{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}h1{font-size:21px;margin:0}p{margin:5px 0 13px}
+small,p,aside,footer{color:#b4bfc2;font-size:13px}
+a{color:#e8c388;text-decoration:none}a:hover{text-decoration:underline}
+details{margin:14px 0;padding:10px 12px;background:#262e30;border-radius:6px}summary{color:#eed9b5;cursor:pointer}#lookup{max-width:9em}#choice{min-width:10em}#related{line-height:2}input,button,select{font:inherit;color:inherit;border-radius:6px;border:1px solid #526065;background:#30383b;padding:6px 11px;max-width:100%}
+input{min-width:0;flex:1 1 240px}input::placeholder{color:#b4bfc2}
+button,select{cursor:pointer}
+button:hover,button[aria-pressed=true]{color:#ffd089;background:#443a2d;border-color:#bd9454}
+:focus-visible{outline:2px solid #ffd089;outline-offset:3px}
+section{padding:12px 0}nav{gap:6px;margin:12px 0 6px}
+nav button{font-size:14px;padding:3px 9px}aside a{color:#a7dcd4}
+#toolbar{background:#202427;position:sticky;top:0;padding:10px 0;border-bottom:1px solid #516065}
+#total{font-size:14px;color:#b4bfc2}
+article{padding:11px 6px;border-bottom:1px solid #353c40}
+article:hover{background:#282e31}
+code{font:15px monospace;color:#a7dcd4;min-width:72px}
+article div{flex:1;min-width:180px}article small{display:block}
+article a{padding:5px 9px}article a:last-child{border:1px solid #776245;border-radius:6px}
+footer{margin:18px 0}
+@media(max-width:670px){article div{flex:1 1 65%}article a{font-size:14px}#toolbar{position:static}section{gap:6px}}
+</style>
+<main>
+<header><h1>大木作图样索引</h1><a href="../index.html#mainHall">回到 001 整殿</a></header>
+<p>按構件名或圖號開啟函數裝配。题名沿用原图，勘误与异本在条目中标明。</p>
+<aside id="hall">001 实例</aside>
+<aside>001 分镜　<a href="../index.html#mainHall/film">整殿演示</a>　<a href="../../r68/hall001-inscriptions.html?mode=all&amp;film=374">通槽</a>　<a href="../../r68/hall001-inscriptions.html?mode=all&amp;film=295">单侧缺口</a>　<a href="../../r68/hall001-inscriptions.html?mode=all&amp;film=323">交叉槽</a>　<a href="../index.html#mainHall/book">梁注与宋本</a></aside>
+<details id="instances"><summary>001 构件库　·　按 22 个用途、10 个装配阶段或 10,488 个来源组号查找</summary>
+<section>
+<select id="phase" aria-label="装配阶段"></select>
+<select id="use" aria-label="构件用途"></select>
+<select id="choice" aria-label="来源组"></select>
+<label>直达 <input id="lookup" type="number" min="0" max="10487" placeholder="输入组号"></label>
+</section>
+<aside id="description"></aside><aside id="related"></aside>
+<small>同位身份合显。相邻按模型原位记录，未认定榫接或受力。图样检索在下方。</small>
+</details>
+<nav aria-label="构造部位"></nav>
+<section id="toolbar">
+<input type="search" placeholder="查图号或名称，如 20-2、卯口、斗拱、四阿" aria-label="查图号或构件名">
+<select aria-label="图样类别"></select><button id="reset">清除筛选</button><span id="total" role="status">读取目录中…</span>
+</section>
+<div id="list"></div>
+<footer>按圖號查看裝配。 · Browse by plate.</footer>
+</main>
+<script>(()=>{
+ const net=window.fetch.bind(window)
+ const cache=Promise.resolve().then(()=>caches.open('kaopu-yingzao-sha256-v1')).catch(()=>null)
+ const prefixes=new Map()
+ const sha=async a=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),x=>x.toString(16).padStart(2,'0')).join('')
+ window.fetch=async(input,init={})=>{
+  const url=new URL(input instanceof Request?input.url:input,location.href)
+  const key=url.pathname.match(/^\/games\/yingzao\/kp-data\/([a-f0-9]{64})\.bin$/)?.[1]
+  if(!key||url.origin!==location.origin||init.method&&init.method!=='GET')return net(input,init)
+  const store=await cache
+  if(store&&init.cache!=='reload'){
+    try{
+     const hit=await store.match(url)
+     if(hit){
+      const b=await hit.arrayBuffer()
+      if(await sha(b)===key)return new Response(b)
+      await store.delete(url)
+     }
+    }catch{}
+  }
+  let saved=prefixes.get(key)||new Uint8Array()
+  const off=saved.length
+  const response=await net(url,off?{...init,headers:{Range:'bytes='+off+'-'}}:init)
+  if(!response.ok)return response
+  if(response.status===206){
+    const match=/^bytes (\d+)-(\d+)\/(\d+)$/.exec(response.headers.get('Content-Range')||'')
+    if(!match||+match[1]!==off||+match[2]+1!==+match[3]||+match[3]>196608){
+      prefixes.delete(key);await response.body.cancel();throw Error('Invalid range')
+    }
+  }else saved=new Uint8Array()
+  const reader=response.body.getReader()
+  return new Response(new ReadableStream({
+   async start(ctrl){
+    const bytes=new Uint8Array(196608)
+    let n=saved.length
+    if(n){bytes.set(saved);ctrl.enqueue(saved)}
+    try{
+     for(;;){
+      const {done,value}=await reader.read()
+      if(done)break
+      if(value.length+n>bytes.length){n=0;throw Error('Oversize block')}
+      bytes.set(value,n);n+=value.length;ctrl.enqueue(value)
+     }
+     prefixes.delete(key)
+     const b=bytes.slice(0,n)
+     if(await sha(b)!==key){n=0;throw Error('Corrupted block')}
+     if(store)store.put(url,new Response(b)).catch(()=>{})
+     ctrl.close()
+    }catch(e){
+      if(n&&n<bytes.length)prefixes.set(key,bytes.slice(0,n))
+      else prefixes.delete(key)
+      ctrl.error(e)
+    }
+   }
+  }))
+ }
+})()
+</script><script src="../../kaopu-load-3f1e2f18d7f320ac.js"></script><script defer src="/project-nav.js" data-home="/#tools/wood/halls-and-frames"></script><script type="module">
+import {projects} from '../catalog.mjs';
+import {fileSizes} from '../file-sizes.mjs';
+const $=s=>document.querySelector(s);
+const node=(tag,text,parent)=>{const n=document.createElement(tag);n.textContent=text;parent.append(n);return n};
+const link=(label,route,parent)=>{const a=node('a',label,parent);a.href='../index.html#'+route;return a};
+const files=async()=>{
+ const n=fileSizes['./component-index/index.html']||Number((await fetch(location.href,{method:'HEAD'})).headers.get('Content-Length'));
+ if(n)document.title=$('h1').textContent+=' · '+n.toLocaleString('en-US')+' B';
+};
+files().catch(console.error);
+const groups=[
+ ['地盘与柱网','分槽平面','殿阁地盘'],
+ ['柱、梁与卯口','梁柱与卯口'],
+ ['斗栱分件','材与斗栱分件'],
+ ['铺作与绞割','铺作组合','平坐与绞割','转角铺作'],
+ ['整架与侧样','殿阁仰视图','殿堂草架侧样','厅堂梁柱侧样'],
+ ['屋面与檐角','屋架与转角','亭榭与举折'],
+ ['另存档','未列入主页']
+];
+const variants=['枓斗','栱拱','鋪铺','昻昂','頭头','補补','裡裏里','內内','轉转','雙双','單单','計计','兩两','騎骑','華华','鴛鸳','鴦鸯','櫨栌','間间','須须','蝦虾','齊齐','橫横','絞绞','開开','風风','額额','闌阑','廈厦','殺杀','舉举','簷檐','鷰燕','頷颔','劄札','摶抟','鐙镫','順顺','處处'];
+const mapping=new Map(variants.flatMap(g=>[...g].map(c=>[c,g.at(-1)])));
+const norm=s=>[...s.normalize('NFKC').toLowerCase()].map(c=>mapping.get(c)||c).join('').replace(/[，、。·()\s]/g,'');
+const routes=new Map();
+for(const id of ['plans','frames','sections','details','joinery','brackets','pavilion27']){
+ const project=projects[id];
+ for(const [key,[,path]] of Object.entries(project.views)){
+  const plate=new URL(path,location.href).searchParams.get('plate');
+  if(plate)for(const code of [plate,...(project.groups?.[key]||[])])routes.set(code,id+'/plate'+code);
+ }
+}
+for(const [name,view] of [['台基','stage0'],['柱网','stage1'],['柱头铺作','set581'],['转角','set650'],['整榀梁架','set2801'],['架上短柱','trace2663'],['上檐椽列','set2205']])link(name,'mainHall/'+view,$('#hall'));
+if(projects.parts?.views.model)link('另看 R20 旧研究 →','parts/model',$('header'));
+const input=$('#toolbar input'),select=$('#toolbar select'),list=$('#list'),status=$('#total');
+const meta={'27-2':'甲甲、乙乙两档原数据相同','27-4':'与图 27-2 原数据相同','03-3-2':'原目录两条题名同址'};
+async function instances(){
+ const read=async path=>{const r=await fetch('../'+path);if(!r.ok)throw Error(path);return r.json()};
+ const [s,graph,obs]=await Promise.all([read('sequence/sequence.json'),read('construction/supports.json'),read('sequence/adjacencies.json')]);
+ const phase=$('#phase'),use=$('#use'),choice=$('#choice'),direct=$('#lookup'),info=$('#description'),around=$('#related');
+ const ids=s.role.map((_,i)=>i),same=new Map(s.seedPairs.map(([a,b])=>[b,a]));
+ const valid=id=>Number.isInteger(id)&&id>=0&&id<ids.length;
+ if(ids.length!==10488||s.roles.length!==22||s.stages.length!==10||s.sourceSha256!==graph.sourceSha256)throw Error('整殿身份表未同步');
+ phase.add(new Option('全部阶段',''));
+ for(const t of s.stages)phase.add(new Option((t.id+1)+'　'+t.label,t.id));
+ function show(){
+  const id=+choice.value,key=same.get(id)??id,axis=graph.axes.find(a=>a.columns.includes(id));
+  info.replaceChildren();around.replaceChildren();
+  node('strong',s.roles[s.role[id]].label+'　'+id+(id!==key?' · 同位 '+key:''),info);
+  link('原位与相邻件','mainHall/group'+key,info);
+  if(key!==0)link('追至地盘','mainHall/trace'+key,info);
+  link('第 '+(1+s.stage[id])+' 步 · '+s.stages[s.stage[id]].label,'mainHall/stage'+s.stage[id],info);
+  if(axis)node('span','下接 '+axis.below.join('、')+'（'+axis.belowEvidence+'）　上方 '+axis.above+'（'+axis.aboveEvidence+'）',info);
+  const near=new Set();
+  for(const [a,b] of obs.pairs)if(a===key||b===key)near.add(a===key?b:a);
+  if(near.size){
+   node('span','相邻 '+near.size+' 组',around);
+   const sel=node('select','',around);sel.setAttribute('aria-label','相邻件');
+   for(const i of near)sel.add(new Option(s.roles[s.role[i]].label+' · '+i,i));
+   node('button','沿此件查找',around).onclick=()=>jump(+sel.value);
+  }
+ }
+ function selectIds(id){
+  const filtered=ids.filter(i=>(!phase.value||s.stage[i]===+phase.value)&&s.role[i]===+use.value);
+  const fragment=document.createDocumentFragment();
+  for(const i of filtered)fragment.append(new Option('来源组 '+i,i));
+  choice.replaceChildren(fragment);if(valid(id))choice.value=id;show();
+ }
+ function uses(id){
+  const counts=s.roles.map(()=>0);
+  for(const i of ids)if(!phase.value||s.stage[i]===+phase.value)counts[s.role[i]]++;
+  use.replaceChildren();
+  for(const r of s.roles)if(counts[r.id])use.add(new Option(r.label+' · '+counts[r.id],r.id));
+  if(valid(id))use.value=s.role[id];selectIds(id);
+ }
+ function jump(id){if(valid(id)){phase.value=s.stage[id];uses(id);direct.value=''}}
+ choice.onchange=show;phase.onchange=()=>uses();use.onchange=()=>selectIds();
+ direct.onchange=()=>jump(direct.valueAsNumber);direct.onkeydown=e=>{if(e.key==='Enter')jump(direct.valueAsNumber)};
+ jump(654);phase.value='';uses(654);
+}
+$('#instances').addEventListener('toggle',()=>instances().catch(e=>$('#description').textContent='读取失败 · '+e.message),{once:true});
+async function init(){
+ const {plates}=await (await fetch('../atlas/catalog.json')).json();
+ const cats=groups.flatMap(g=>g.slice(1));
+ plates.sort((a,b)=>cats.indexOf(a.category)-cats.indexOf(b.category));
+ for(const r of plates){
+  if(!routes.has(r.id)||!cats.includes(r.category))throw Error('未登记图号 '+r.id);
+  r.key=norm([r.title,r.category,/卯口/.test(r.title)?'榫卯':''].join(' '));
+ }
+ let selected=0;
+ const filters=[['全部',...cats],...groups];
+ function filter(i){
+  selected=i;
+  [...$('nav').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  select.replaceChildren(new Option('全部类别',''),...filters[i].slice(1).map(c=>new Option(c,c)));
+  render();
+ }
+ function render(){
+  const terms=input.value.trim().split(/\s+/).map(norm);
+  list.replaceChildren();
+  for(const r of plates){
+   if(!filters[selected].includes(r.category)||(select.value&&r.category!==select.value))continue;
+   if(!terms.every(t=>/^\d/.test(t)?r.id===t||r.id.startsWith(t+'-')||r.id.replace(/^0/,'')===t||r.id.replace(/^0/,'').startsWith(t+'-'):r.key.includes(t)))continue;
+   const row=node('article','',list);
+   node('code',r.id,row);
+   const d=node('div',r.title,row);node('small',[r.category,meta[r.id]].filter(Boolean).join(' · '),d);
+   
+   link('靠谱装配',routes.get(r.id),row);
+  }
+  status.textContent=list.children.length+' / '+plates.length+' 份';
+  if(!list.children.length)node('p','没有匹配图样。请改用图号或清除筛选。',list);
+ }
+ filters.forEach(([name],i)=>node('button',name,$('nav')).onclick=()=>filter(i));
+ input.oninput=select.onchange=render;
+ $('#reset').onclick=()=>{input.value='';filter(0);input.focus()};
+ filter(0);
+}
+init().catch(e=>status.textContent='目录加载失败 · '+e.message);
+</script>
+</html>

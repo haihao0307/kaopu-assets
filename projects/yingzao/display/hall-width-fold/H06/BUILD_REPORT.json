@@ -1,0 +1,123 @@
+{
+  "passed": true,
+  "file": "Hall_Source001_Beveled_Width_Fold_H06.KaoPu",
+  "bytes": 13981,
+  "sha256": "d31dd3fd96c6223dbe38e54b8b98cc2a923439fa5a2520ae2c50c79abdc62b38",
+  "CPUownedModules": 1,
+  "CPUownedBytes": 4803,
+  "externalSharedCPUModules": 3,
+  "externalSharedCPUBytes": 6696,
+  "nativeShapeDataBytes": 1901,
+  "GPUruleBytes": 2310,
+  "externalRuntimeFiles": [
+    {
+      "path": "r19/frame.mjs",
+      "bytes": 372,
+      "sha256": "b9b4a23e9ebd4dc85ac572627d20f1a08f8fd5162a4f43b9bb21f94a4af0d9ad",
+      "layer": "function"
+    },
+    {
+      "path": "r55/mother.mjs",
+      "bytes": 3501,
+      "sha256": "d0b5536405809c05f041b28be21c5a57b626e26bca427b07a28a6ae048ebff30",
+      "layer": "function"
+    },
+    {
+      "path": "r90/mother.mjs",
+      "bytes": 2823,
+      "sha256": "00409d71ce921babd263fe8fe99d4547383671956f514afae3e1e92346f5915b",
+      "layer": "function"
+    }
+  ],
+  "externalShape": {
+    "path": "r105/Hall_Source001_Linear_Taper_R105.KaoPu",
+    "bytes": 378704,
+    "sha256": "d8d3ce3b86787fbfa6c9b5ee14d96d84e1fb57265e16fa87e94dee747b4f6fc7",
+    "bundled": false
+  },
+  "decodedRuntime": {
+    "passed": true,
+    "acceptedInstances": 8,
+    "rejectedInstances": 4,
+    "sourceFacesAccepted": 672,
+    "shapeConfigurations": 1,
+    "sharedMotherObject": true,
+    "materialRegions": 56,
+    "boundaryDomains": 72,
+    "maxJoinError": 1.4210854715202004e-14,
+    "minimumSampledMaterialJacobian": 2.595101631818459,
+    "queries": 4152,
+    "sampleSHA256": "739d430fc1a5b9b8863f34808cdeb2f16f05d25a7f55bc1502b403d559f914b3",
+    "serializedSourceVertices": 0,
+    "physicalConnections": null,
+    "wholeScopeComplete": false
+  },
+  "sourceCoverageAccepted": 8,
+  "sourceCoverageRejected": 4,
+  "combinedHallIntegrated": false,
+  "wholeScopeComplete": false,
+  "verification": {
+    "profile": "kaopu.project-student/0.1-draft",
+    "files": 9,
+    "decodedBytes": 28810,
+    "graphSha256": "8fd648bd7c37dd1434424ea6b8b8f2fa92be13819cd061b7f143c64c43f66222",
+    "contentSha256": "8373b3bd3c0a2e2af86d504ff2cba4c26a444536f49790e43068aa7f55ebafb4",
+    "allPayloadsReadBack": true
+  },
+  "files": [
+    {
+      "path": "display/hall-width-fold/H06/mother.mjs",
+      "bytes": 4803,
+      "sha256": "b456537ceb0eab0ee2b279cb67f2d234698c36652814e40a7a3115ba0b8373a3",
+      "layer": "shape-runtime"
+    },
+    {
+      "path": "display/hall-width-fold/H06/fold.native.json",
+      "bytes": 1901,
+      "sha256": "9009ab01071aebbbe22ee37ff01a3ffebcfde4d339e9760edc1e447e18c0c391",
+      "layer": "object-data"
+    },
+    {
+      "path": "display/hall-width-fold/H06/SOURCE_VERIFICATION.json",
+      "bytes": 4126,
+      "sha256": "4305db78f88fb1d1250566e36b34b2298ca8a8af394a59b16860695dec434a31",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-width-fold/H06/NEGATIVE_VERIFICATION.json",
+      "bytes": 9702,
+      "sha256": "f113942af1782995092eff9b91189e42787a02963fe22a91b92e111b34bed88f",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-width-fold/H06/REJECTED_WINDING_OBSERVATION.json",
+      "bytes": 3978,
+      "sha256": "61436c0f15955201ff8a5cfcd4c01e32a82b5e00d63a89ad6a1d7c6e169f999f",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-width-fold/H06/EQUIVALENCE_VERIFICATION.json",
+      "bytes": 508,
+      "sha256": "9dc46433a839e7158ea3657e9b3c5f00cb3936bb0d3e73859d646880df5ef65c",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-width-fold/H06/shader.mjs",
+      "bytes": 2310,
+      "sha256": "51aa879b7c8b5e6e52f046b5ecc98dc62b2ff12bf10c07883b7f0163c52e6507",
+      "layer": "gpu-runtime"
+    },
+    {
+      "path": "display/hall-width-fold/H06/GPU_VERIFICATION.json",
+      "bytes": 261,
+      "sha256": "1e4543cf1107b44bc87906ab01be4801176deb2788c50a73e9b8caa68098e2a8",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-width-fold/H06/definition.native.json",
+      "bytes": 1221,
+      "sha256": "5f61df2b5373ffcfc26090f3a0d7eecae1b9288a95095e0ca620805474ca3da9",
+      "layer": "object-data"
+    }
+  ]
+}

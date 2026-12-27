@@ -1,0 +1,480 @@
+{
+  "schema": "kaopu.001-apron-lip74-source/1",
+  "passed": true,
+  "sourceComplete": false,
+  "sourcePrototype": 74,
+  "sourceAnchorGroup": 581,
+  "verifiedCharts": [
+    0,
+    2,
+    4,
+    6,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    20,
+    22,
+    25,
+    27,
+    29,
+    31,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    45,
+    47
+  ],
+  "unitInSourceCoordinates": 0.3579093269679857,
+  "physicalUnit": null,
+  "samePlaneTolerance": 0.0014597851550206542,
+  "maxAreaPerChartPerimeter": 2.797568811524746e-05,
+  "reference581ResidualProjectedAreasBeforeAfter": [
+    154.77866999860683,
+    111.1167047865206
+  ],
+  "collarWallScope": {
+    "axis": 0,
+    "localStations": [
+      -30,
+      -20,
+      204.18016,
+      205.68016
+    ],
+    "normalSigns": [
+      1,
+      -1,
+      -1,
+      1
+    ],
+    "maxBufferedReverseAreaByWallAcross26": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "instances": [
+    {
+      "sourceGroup": 581,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 3.340490682197323e-06,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.77866999860683,
+        111.1167047865206
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 582,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 7.271084889663767e-06,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.77846205168706,
+        111.11647511184519
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 583,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 3.2072504009491714e-06,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.77867166876308,
+        111.11675859595628
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 584,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 1.5735796199469542e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.77826329677578,
+        111.11625242136165
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 585,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 1.5735796199469542e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.77856794010768,
+        111.11660699615642
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 1645,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 3.3404906817170134e-06,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.77866793724067,
+        111.11672736934676
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 1646,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 1.3135579157684739e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.778872309635,
+        111.11687158645186
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 2762,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 5.4268506258797255e-06,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.77834617412992,
+        111.11631478121383
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 2764,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 1.444555171628991e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.7785505476884,
+        111.11645899820252
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 3785,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 7.271084890073097e-06,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.77846996565802,
+        111.11646951197636
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 3786,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 1.2002417255024526e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.77867433706285,
+        111.11661372890683
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 4818,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 1.4429644190802193e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.77841182925712,
+        111.11630229430249
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 4819,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 1.9438884059803888e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.77861619984702,
+        111.11644650960314
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 5731,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 1.4429644190549359e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.77836737849447,
+        111.11625784353981
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 5732,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 1.943888405982756e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.7785717500157,
+        111.1164020597718
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 6711,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 5.621353007692928e-06,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.7782897356344,
+        111.11633330114702
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 6712,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 1.4259562451474157e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.7784941089018,
+        111.11647751784466
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 7738,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 1.4429644190802193e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.77830325313352,
+        111.11619995978637
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 7740,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 1.9438884059803888e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.77850762529505,
+        111.11634417584372
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 8844,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 2.7870781717823498e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.778667196273,
+        111.11642116470276
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 8845,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 2.797568811524746e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.77887156663007,
+        111.11656538268096
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 9917,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 1.858388652500516e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.779054712421,
+        111.11725538681324
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 9918,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 1.7495602035751937e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.77884676823697,
+        111.11702571580491
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 9919,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 1.7495602035751937e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.77905638379957,
+        111.11730919828621
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 9920,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 2.420338121437794e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.77864800913477,
+        111.1168030217125
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sourceGroup": 9921,
+      "comparisonRecords": 1142,
+      "charts": 24,
+      "maxAreaPerChartPerimeter": 2.420338121437794e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        154.7789526489742,
+        111.11715759348048
+      ],
+      "collarWallResidualProjectedAreas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "passed": true,
+  "file": "Hall_Source165_Inset_Layer_Boundaries_H08.KaoPu",
+  "bytes": 15283,
+  "sha256": "57f6da54d7604a9bafa3a6d717aefdffe99960240e002156132759bb434889a7",
+  "CPUownedShapeModules": 1,
+  "CPUownedShapeBytes": 4317,
+  "displayAdapterModules": 1,
+  "displayAdapterBytes": 2340,
+  "GPUownedModules": 1,
+  "GPUownedBytes": 2630,
+  "externalSharedCPUModules": 3,
+  "externalSharedCPUBytes": 5415,
+  "nativeShapeDataBytes": 1610,
+  "externalPackages": [
+    {
+      "path": "r105/Hall_Source001_Linear_Taper_R105.KaoPu",
+      "sha256": "d8d3ce3b86787fbfa6c9b5ee14d96d84e1fb57265e16fa87e94dee747b4f6fc7",
+      "bytes": 378704,
+      "runtimeFiles": [
+        {
+          "path": "r19/frame.mjs",
+          "bytes": 372,
+          "sha256": "b9b4a23e9ebd4dc85ac572627d20f1a08f8fd5162a4f43b9bb21f94a4af0d9ad",
+          "layer": "function"
+        },
+        {
+          "path": "r19/basic-domains.mjs",
+          "bytes": 1322,
+          "sha256": "1ab6982d25e77ca61d776b451e494fa34bdf351ea246d317326faa5372da4e84",
+          "layer": "function"
+        }
+      ]
+    },
+    {
+      "path": "display/hall-footprint/H05/Hall_Source001_Repeated_Rectangle_Boundary_H05.KaoPu",
+      "sha256": "12068e15fa9eee83db6e686ae14302773513371b6d9598716f91efbd64be8876",
+      "bytes": 7015,
+      "document": "display/hall-footprint/H05/footprint.native.json",
+      "documentSHA256": "5b484fb279e970d8d9e255f657798a5495b68f1d882ec9e2e04b3a1dd4963d9c",
+      "runtimeFiles": [
+        {
+          "path": "display/hall-footprint/H05/mother.mjs",
+          "bytes": 3721,
+          "sha256": "762c36eb4d660bd2f5a14194f66d574e493cb861ef1aac9f1e758952f6891512",
+          "layer": "shape-runtime"
+        }
+      ]
+    },
+    {
+      "path": "display/hall-foundation/H07/Hall_Source165_Repeated_Open_Step_Boundaries_H07.KaoPu",
+      "sha256": "edb15648e1e7151e7f9eb74d45ce9bf4343cbe802d1af28643638526e8cab6ca",
+      "bytes": 21528,
+      "document": "display/hall-foundation/H07/steps.native.json",
+      "documentSHA256": "53dd65292d4ac1faf28492edc13614f039a838ad332d694af5929d8321ef3d68",
+      "runtimeFiles": []
+    }
+  ],
+  "externalRuntimeFiles": [
+    {
+      "path": "r19/frame.mjs",
+      "bytes": 372,
+      "sha256": "b9b4a23e9ebd4dc85ac572627d20f1a08f8fd5162a4f43b9bb21f94a4af0d9ad",
+      "layer": "function"
+    },
+    {
+      "path": "r19/basic-domains.mjs",
+      "bytes": 1322,
+      "sha256": "1ab6982d25e77ca61d776b451e494fa34bdf351ea246d317326faa5372da4e84",
+      "layer": "function"
+    },
+    {
+      "path": "display/hall-footprint/H05/mother.mjs",
+      "bytes": 3721,
+      "sha256": "762c36eb4d660bd2f5a14194f66d574e493cb861ef1aac9f1e758952f6891512",
+      "layer": "shape-runtime"
+    }
+  ],
+  "newCompleteSourceGroups": 0,
+  "sourceParentComplete": false,
+  "digitalBoundaryChildren": 1,
+  "decodedRuntime": {
+    "passed": true,
+    "queries": 376,
+    "sampleSHA256": "688f01d837f23599147f7d3e7d3ab63b829bfc0ad106d1f9c4662b2b39f8df1f",
+    "nativeBoundaryDomains": 30,
+    "coordinatedDisplayDomains": 64,
+    "dimensionObjects": 1,
+    "nativeChildIdentities": 1,
+    "materialVolume": null,
+    "physicalConnections": null,
+    "serializedChildMatrices": 0,
+    "source165Complete": false,
+    "wholeScopeComplete": false
+  },
+  "verification": {
+    "profile": "kaopu.project-student/0.1-draft",
+    "files": 10,
+    "decodedBytes": 38677,
+    "graphSha256": "73684a55232a1f9d842a947d6fa55fbc4a689ee945d97d485ce099e7dbcd3f86",
+    "contentSha256": "2268edf247794e76ab022343be9592862ad27d9b4855ed48f57d459c28986b57",
+    "allPayloadsReadBack": true
+  },
+  "wholeScopeComplete": false,
+  "files": [
+    {
+      "path": "display/hall-foundation/H08/mother.mjs",
+      "bytes": 4317,
+      "sha256": "733b6fd0405018c78dfdeb20ad0354c6be11b5c71b2cf18249d0e4fcc104043b",
+      "layer": "shape-runtime"
+    },
+    {
+      "path": "display/hall-foundation/H08/display.mjs",
+      "bytes": 2340,
+      "sha256": "4f27e6686009665ced1f513e69aeeef8472c0907c3fefb63f7e185555b2fa6e5",
+      "layer": "display-function"
+    },
+    {
+      "path": "display/hall-foundation/H08/shader.mjs",
+      "bytes": 2630,
+      "sha256": "60aae87c2fde4f493afd6b0bb4d3e4e4114bb19ee3d448a91972a81d5bdf076c",
+      "layer": "gpu-runtime"
+    },
+    {
+      "path": "display/hall-foundation/H08/envelope.native.json",
+      "bytes": 1610,
+      "sha256": "10de96475c704e21c4fe1204d837796be312bb2cdfd49f5d44a356ee23acf9c7",
+      "layer": "object-data"
+    },
+    {
+      "path": "display/hall-foundation/H08/SOURCE_VERIFICATION.json",
+      "bytes": 22846,
+      "sha256": "0aad4d5539fca81a809c29b9575ab237eeb7222f022deffebd6b97bbc891f848",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-foundation/H08/NEGATIVE_VERIFICATION.json",
+      "bytes": 887,
+      "sha256": "862aebeeffef05d5a6a2e73a80f72dafef66f8dd3933b8836d87ab1faa8ceb9c",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-foundation/H08/EQUIVALENCE_VERIFICATION.json",
+      "bytes": 396,
+      "sha256": "fd5639b600d897943d875d245a17d052db63b8055f228dcf1aaf9729c9856434",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-foundation/H08/GPU_VERIFICATION.json",
+      "bytes": 405,
+      "sha256": "2b260ded1f724ab86805d56cb6f05d10886b816976244785311639d1d8702481",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-foundation/H08/UPPER_PLANE_OBSERVATION.json",
+      "bytes": 679,
+      "sha256": "4bebbc43b9a2a9cd7a0d48722f3601c2f81ff9a9e0f47895df3416a5d435a451",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-foundation/H08/definition.native.json",
+      "bytes": 2567,
+      "sha256": "33251abcba5511adbcc3a2ffc4ab2493ae4791fbb0b3ac32c3a40ead7b1ed399",
+      "layer": "object-data"
+    }
+  ]
+}

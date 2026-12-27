@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hitachi ZC120S-6 · Kaopu</title>
+<style>
+:root{color-scheme:dark;font-family:"Microsoft JhengHei UI","PingFang HK","Segoe UI",sans-serif;background:#161718;color:#f0f0f1;--line:#383a3d;--orange:#fd7937;--sub:#b7b8bb}
+*{box-sizing:border-box}body{margin:0;min-width:320px}
+button,select,input{font:inherit}button,select{background:#282a2d;color:inherit;border:1px solid #44474b;border-radius:6px;padding:.49rem .59rem;white-space:nowrap}
+button:hover,select:hover{background:#37393d}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #ffac71;outline-offset:2px}
+button[aria-pressed="true"]{color:#ffe9db;background:#61361f;border-color:#df824d}button:disabled,select:disabled,input:disabled{opacity:.44;cursor:default}
+[hidden]{display:none!important}button{cursor:pointer}
+.shell{height:100svh;min-height:580px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:58px auto minmax(310px,1fr) auto}
+header{display:flex;align-items:center;gap:.9rem;padding:0 1.05rem;border-bottom:1px solid var(--line);background:#191a1c}
+.brand{display:flex;align-items:center;gap:.8rem;flex:none}
+.kaopu-wordmark{font-size:.87rem;font-weight:750;white-space:nowrap}
+.kaopu-wordmark span{font-size:.78em;letter-spacing:.04em;color:var(--sub)}
+.hitachi{width:86px;height:18px;filter:brightness(0) invert(.98);object-fit:contain}
+.separator{height:20px;width:1px;background:#484a4d;flex:none}
+h1{font-size:1.1rem;font-weight:700;letter-spacing:.035em;margin:0}
+.entry-size{font-size:.74em;font-weight:500;letter-spacing:0;color:var(--sub);white-space:nowrap}
+.scene-datum{font-size:.8rem;color:var(--sub);white-space:nowrap}
+@media(max-width:700px){.scene-datum{display:none}}
+#frameRate{margin-left:auto;color:#cde6d5;font:600 .94rem ui-monospace,monospace;font-variant-numeric:tabular-nums;
+  border:1px solid #3f584e;background:#182823;border-radius:5px;padding:.38rem .56rem;white-space:nowrap}
+.stage{position:relative;overflow:hidden;background:linear-gradient(#303133,#696b6d 50%,#2f3032);isolation:isolate}
+#scene{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#scene:active{cursor:grabbing}
+#renderResolution{position:absolute;top:.55rem;left:.58rem;padding:.28rem .44rem;border-radius:4px;
+  color:#edf0f3;background:#1c1d1fdb;font:.76rem ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:1rem;background:#202123;color:#ebebec;font-size:.95rem}
+#instrumentStack{position:absolute;z-index:2;right:clamp(.45rem,1.1vw,1.1rem);top:clamp(.45rem,1.2vw,1.05rem);
+  display:grid;gap:.48rem;width:clamp(235px,24vw,405px);max-width:46vw;pointer-events:none}
+.instrument{min-width:0;border:1px solid #717376;border-radius:8px;background:#18191bea;overflow:hidden;
+  box-shadow:0 6px 22px #0b0e1270}
+.instrument figcaption{display:block;padding:.3rem .58rem;background:#2b2d30;color:#efeff0;
+  font:650 .73rem system-ui,sans-serif;letter-spacing:.027em}
+.instrument canvas{display:block;width:100%;height:auto;margin-inline:auto}
+#monitor{aspect-ratio:520/312}
+#monitor50{aspect-ratio:350/188}
+#instrumentStack[data-dual="true"]{width:min(23vw,365px);max-height:100%}
+#instrumentStack[data-dual="true"] #monitor{width:min(100%,45svh)}
+#instrumentStack[data-dual="true"] #monitor50{width:min(100%,50.26svh)}
+.instrument{margin:0}
+#viewStatus{position:absolute;left:1rem;bottom:.85rem;max-width:calc(100% - 2rem);padding:.35rem .58rem;background:#1c1d1fd9;border:1px solid #616467;border-radius:5px;font-size:.8rem;color:#f0f0f1}
+.controls{font-size:.81rem;background:#202123;border-top:1px solid var(--line)}
+.equipment-bar{border-top:0;border-bottom:1px solid var(--line)}
+section{display:flex;flex-wrap:wrap;align-items:center;gap:.44rem;padding:.54rem 1rem}
+section+section{border-top:1px solid var(--line)}fieldset{display:contents;border:0;padding:0;margin:0}
+.rule{height:24px;width:1px;background:#46494c;margin:0 .24rem}
+.primary{background:#a74722;border-color:#ea895c;color:#fff6f0;font-weight:600}
+#readout{font-variant-numeric:tabular-nums;color:#f4ded1;white-space:nowrap;margin-left:auto;padding:.35rem .55rem;border:1px solid #424448;border-radius:5px}
+#assembly{min-width:0;max-width:100%}
+.range{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;margin-left:.15rem;color:var(--sub)}
+input[type=range]{width:86px;accent-color:var(--orange)}
+@media(max-width:900px){section{padding:.51rem .62rem;gap:.37rem}button,select{padding:.44rem .51rem}#readout{margin-left:0}#instrumentStack{width:min(35vw,265px)}}
+@media(max-width:590px){.shell{grid-template-rows:54px auto minmax(290px,1fr) auto;height:auto;min-height:100svh}.stage{min-height:45svh}
+header{padding:0 .62rem;gap:.5rem}.brand{gap:.45rem}.kaopu-wordmark{font-size:.73rem}
+.hitachi{width:66px;height:15px}h1{font-size:.94rem;white-space:nowrap}#frameRate{font-size:.78rem;padding:.32rem .4rem}
+.rule{display:none}#viewStatus{left:.52rem;bottom:.56rem}#instrumentStack{top:.48rem;right:.48rem;width:42vw}#instrumentStack[data-dual="true"]{width:42vw}}
+@media(max-width:380px){.entry-size{display:block}.brand{gap:.35rem}.hitachi{width:54px}.separator{display:none}h1{font-size:.85rem}}
+</style>
+<script>(()=>{
+ const net=window.fetch.bind(window)
+ const cache=Promise.resolve().then(()=>caches.open('kaopu-rollers-sha256-v1')).catch(()=>null)
+ const prefixes=new Map()
+ const sha=async a=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),x=>x.toString(16).padStart(2,'0')).join('')
+ window.fetch=async(input,init={})=>{
+  const url=new URL(input instanceof Request?input.url:input,location.href)
+  const key=url.pathname.match(/^\/games\/rollers\/kp-data\/([a-f0-9]{64})\.bin$/)?.[1]
+  if(!key||url.origin!==location.origin||init.method&&init.method!=='GET')return net(input,init)
+  const store=await cache
+  if(store&&init.cache!=='reload'){
+    try{
+     const hit=await store.match(url)
+     if(hit){
+      const b=await hit.arrayBuffer()
+      if(await sha(b)===key)return new Response(b)
+      await store.delete(url)
+     }
+    }catch{}
+  }
+  let saved=prefixes.get(key)||new Uint8Array()
+  const off=saved.length
+  const response=await net(url,off?{...init,headers:{Range:'bytes='+off+'-'}}:init)
+  if(!response.ok)return response
+  if(response.status===206){
+    const match=/^bytes (\d+)-(\d+)\/(\d+)$/.exec(response.headers.get('Content-Range')||'')
+    if(!match||+match[1]!==off||+match[2]+1!==+match[3]||+match[3]>196608){
+      prefixes.delete(key);await response.body.cancel();throw Error('Invalid range')
+    }
+  }else saved=new Uint8Array()
+  const reader=response.body.getReader()
+  return new Response(new ReadableStream({
+   async start(ctrl){
+    const bytes=new Uint8Array(196608)
+    let n=saved.length
+    if(n){bytes.set(saved);ctrl.enqueue(saved)}
+    try{
+     for(;;){
+      const {done,value}=await reader.read()
+      if(done)break
+      if(value.length+n>bytes.length){n=0;throw Error('Oversize block')}
+      bytes.set(value,n);n+=value.length;ctrl.enqueue(value)
+     }
+     prefixes.delete(key)
+     const b=bytes.slice(0,n)
+     if(await sha(b)!==key){n=0;throw Error('Corrupted block')}
+     if(store)store.put(url,new Response(b)).catch(()=>{})
+     ctrl.close()
+    }catch(e){
+      if(n&&n<bytes.length)prefixes.set(key,bytes.slice(0,n))
+      else prefixes.delete(key)
+      ctrl.error(e)
+    }
+   }
+  }))
+ }
+})()
+</script><script src="kaopu-load-5cff7623c3b9cdd0.js"></script><script defer src="/project-nav.js" data-home="/#tools/metal/mining-trucks"></script><script type="module">window.preset="120";for(const s of await Promise.all(["materials","engine"].map(kpFetch)))kpRun(s)</script>
+<script type="text/javascript" src="./boot.js"></script><style>header{padding-left:114px!important}#measure{display:none!important}body{grid-template-columns:minmax(0,1fr)}main,header,footer{min-width:0}@media(max-width:780px){body:has(#dock){grid-template-rows:54px minmax(0,1fr) auto}#dock button{min-height:44px!important}#dock{height:50px!important}header .telemetry{display:none}.stamp{top:8px!important}}.bytes{display:none!important}canvas{touch-action:none}@media(max-width:700px){header{overflow:auto!important}select{max-width:90vw}}</style></head>
+<body>
+<main class="shell">
+<header>
+  <div class="brand"><span class="kaopu-wordmark">靠譜 <span lang="en">· KAOPU</span></span><img class="hitachi" src="./assets/hitachi-mark.svg" alt="HITACHI"></div>
+  <span class="separator" aria-hidden="true"></span>
+  <h1><span id="activeModel">日立雙機</span><span class="entry-size" title="入口 HTML 檔案大小 / Entry HTML file size"> · 12.4 KB</span></h1>
+  <span class="scene-datum">香港 <span lang="en">Hong Kong</span> · 2010-10-11 09:00（演示 <span lang="en">Demo</span>）</span>
+  <output id="frameRate" title="三維視圖實際繪製幀率 / Measured render frame rate" aria-label="三維幀率 / Render frame rate" aria-live="off">— FPS</output>
+</header>
+<section class="controls equipment-bar" aria-label="設備操作 / Equipment controls">
+  <fieldset disabled>
+  <button id="park" type="button" aria-pressed="false">泊車制動 · Park brake</button>
+  <button id="spray50" data-spray="50" type="button" aria-pressed="false">ZC50 灑水 · Spray</button>
+  <button id="spray" data-spray="120" type="button" aria-pressed="false" title="可選前置灑水演示 / Optional front spray demo">ZC120 灑水 · Spray</button>
+  <button id="wipers" type="button" aria-pressed="false">前後雨撥 · Wipers</button>
+  <button id="lcdMode" type="button">切換儀表 · Display</button>
+  <button id="yardReset" type="button">重整場地 · Reset site</button>
+  <label class="range">等效壓實面積 · Compacted area <output id="yardArea">0.0 m²</output></label>
+  <button id="night" type="button" aria-label="切換霞光或夜景 / Toggle sunset or night" aria-pressed="false">霞光 · Sunset</button>
+  <button id="lamps" type="button" aria-pressed="false">工作燈 · Work lights</button>
+  <label class="range">速度 · Speed <select id="travelMode" aria-label="速度模式 / Travel mode">
+    <option value="superLo">慢行 · Crawl</option><option value="lo">作業 · Work</option><option value="hi" selected>高速 · High</option>
+  </select></label>
+  <label class="range">車速上限 · Speed limit <input id="speedLimit" type="range" min="2.2" max="11" step=".1" value="11"><output id="speedLimitValue">11 km/h</output></label>
+  </fieldset>
+</section>
+<div class="stage" id="viewport">
+  <canvas id="scene" aria-label="日立 ZC50C-5 與 ZC120S-6 共用三維場景 / Shared Hitachi roller scene"></canvas>
+  <output id="renderResolution" aria-label="三維視圖實際像素 / Actual render resolution" aria-live="off" hidden></output>
+  <aside id="instrumentStack" aria-label="車輛儀表 / Instruments" hidden>
+    <figure id="panel120" class="instrument" hidden>
+      <figcaption>ZC120S-6</figcaption>
+      <canvas id="monitor" width="520" height="312" aria-label="ZC120S-6 儀表及倒車影像 / Instruments and reversing camera"></canvas>
+    </figure>
+    <figure id="panel50" class="instrument" hidden>
+      <figcaption>ZC50C-5</figcaption>
+    </figure>
+  </aside>
+  <div id="viewStatus" hidden></div>
+  <div role="status" id="loading">正在計算三維曲面 · Calculating 3D surfaces</div>
+</div>
+<div class="controls">
+<section aria-label="檢視 / Inspection">
+  <fieldset disabled>
+  <button data-machine="both" type="button" aria-pressed="true">雙機總覽 · Both rollers</button>
+  <button data-machine="50" type="button" aria-pressed="false">ZC50C-5</button>
+  <button data-machine="120" type="button" aria-pressed="false">ZC120S-6</button>
+  <span class="rule" aria-hidden="true"></span>
+  <select id="assembly" aria-label="選擇組件 / Select assembly">
+    <option value="all">整車 · Whole machine</option><option value="front-drum-fit">鋼輪及前叉 · Drum and fork</option><option value="drum">鋼輪及偏心機構 · Drum and exciter</option>
+    <option value="rear-wheels">後輪及車軸 · Rear wheels and axle</option><option value="front-frame">前叉及橫樑 · Fork and crossmember</option>
+    <option value="spray">灑水附件 · Spray kit</option><option value="scrapers">前後刮板 · Scrapers</option><option value="steering">鉸接及轉向油缸 · Joint and steering rams</option>
+    <option value="rear-frame">後車架及踏板 · Rear frame and steps</option><option value="powertrain">引擎及喉管 · Engine and lines</option><option value="hydraulics">鉸接及前鋼輪油路 · Joint and drum hydraulics</option>
+    <option value="hood">機罩及散熱器 · Bonnet and radiator</option><option value="cab">駕駛室 · Cab</option><option value="controls">座椅及駕駛台 · Seat and controls</option>
+  </select>
+  <button id="openMechanicalLedger" type="button">裝配及重用記錄 · Assembly ledger</button>
+  <button id="driverView" type="button" aria-pressed="false" aria-controls="viewport">駕駛位 · Cab view</button>
+  <span class="rule" aria-hidden="true"></span>
+  <button id="disassemble" type="button" aria-pressed="false">分解 · Explode</button>
+  <button id="cabdoor" type="button" aria-pressed="false">左門 · Left door</button>
+  <button id="hood" type="button" aria-pressed="false">引擎罩 · Bonnet</button>
+  <label class="range">前架擺動 · Frame oscillation <input id="swing" type="range" min="-15" max="15" step="1" value="0"><output id="swingValue">0°</output></label>
+  </fieldset>
+</section>
+<section aria-label="駕駛 / Driving">
+  <fieldset disabled>
+  <button id="demo" class="primary" type="button">整車演示 · Demo</button>
+  <button id="demoBoth" type="button">雙機演示 · Fleet demo</button>
+  <button id="engine" type="button" aria-pressed="false">啟動 · Start</button>
+  <button data-drive="1" type="button" aria-pressed="false">前進 · Forward</button>
+  <button data-drive="0" type="button" aria-pressed="true">停穩 · Stop</button>
+  <button data-drive="-1" type="button" aria-pressed="false">倒車 · Reverse</button>
+  <span class="rule" aria-hidden="true"></span>
+  <button data-turn="1" type="button" aria-pressed="false">左轉 · Left</button>
+  <button data-turn="0" type="button" aria-pressed="true">回正 · Centre</button>
+  <button data-turn="-1" type="button" aria-pressed="false">右轉 · Right</button>
+  <button id="vibration" type="button" aria-pressed="false">振動 · Vibration</button>
+  <select id="amplitude" aria-label="振幅 / Vibration amplitude"><option value="1">低幅 · Low</option><option value="2">高幅 · High</option></select>
+  <button id="horn" type="button">響號 · Horn</button>
+  <button id="mute" type="button" aria-pressed="false">靜音 · Mute</button>
+  <button id="reset" type="button">重設 · Reset</button>
+  <output id="readout" aria-label="檔位、車速及鉸接角 / Gear, speed and articulation angle">N · 0.0 km/h · 0.0°</output>
+  </fieldset>
+</section>
+</div>
+</main>
+<dialog id="mechanicalLedger" aria-label="裝配及重用記錄 / Assembly ledger"></dialog>
+<script>localize()</script></body></html>

@@ -1,0 +1,54 @@
+{
+  "readyForRelease": false,
+  "command": "node building/verify.mjs --internal-g07 --all-scenes --capture-runtime",
+  "isolatedBrowserPassed": true,
+  "verifiedRoutes": 44,
+  "renderedHallInstances": 17575,
+  "complete": 10419,
+  "partial": 69,
+  "scope": [
+    "hall",
+    "pavilion",
+    "smallHall",
+    "pagoda",
+    "architecture",
+    "parts"
+  ],
+  "r20BaselineVerified": true,
+  "files": {
+    "r68/material-view.hall-internal-g07.html": {
+      "bytes": 6820,
+      "sha256": "ac48740b7c8df4e66bdebb788896071cdae19b03d085d39745f79735d66bd08f"
+    },
+    "r68/material-view.hall-internal-g07-aad776303a47c10e.mjs": {
+      "bytes": 1613498,
+      "sha256": "aad776303a47c10e7b22320ac1d8ba05379f87b1a828213588b8b421d829d852"
+    },
+    "display/section-extrusion/G07-internal/REMAINING.json": {
+      "bytes": 2182,
+      "sha256": "a05285137e0ff790cf1f18502ca2bbc84492af4a32bf3009117aa39ee5f39cc9"
+    },
+    "display/section-extrusion/G07-internal/SOURCE_LIMITS.json": {
+      "bytes": 81035,
+      "sha256": "f2a461fa421452c3fda9ab7d0fd0a72b004b95982aeea2b4725ac8e028eccaf0"
+    }
+  },
+  "sourceRoundoffGroups": 69,
+  "unresolvedGeometryGroups": 0,
+  "additionalVerifiedTimberInstances": 564,
+  "wholeHallVisualGeometryReady": true,
+  "publishedHallWorkbench": "building/index.html#mainHall",
+  "nativeReadback": {
+    "nativeReadback": true,
+    "drawnInstances": 17575,
+    "strictSourceGroups": 10419,
+    "geometryBufferBytes": 0,
+    "teacherIncluded": false
+  },
+  "hallNative": {
+    "path": "display/section-extrusion/G07-internal/Hall_Source001_Whole.KaoPu",
+    "bytes": 1966883,
+    "sha256": "ddd449bdc3e0ecced22db559762a803de26f5670e170add66c7471cf8137bfe1"
+  },
+  "formalWorkbenchRoutesVerified": 51
+}

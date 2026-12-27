@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="zh-HK">
+<head><script>(()=>{
+ const net=window.fetch.bind(window)
+ const cache=Promise.resolve().then(()=>caches.open('kaopu-hk-transit-sha256-v1')).catch(()=>null)
+ const prefixes=new Map()
+ const sha=async a=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),x=>x.toString(16).padStart(2,'0')).join('')
+ window.fetch=async(input,init={})=>{
+  const url=new URL(input instanceof Request?input.url:input,location.href)
+  const key=url.pathname.match(/^\/games\/hk-transit\/kp-data\/([a-f0-9]{64})\.bin$/)?.[1]
+  if(!key||url.origin!==location.origin||init.method&&init.method!=='GET')return net(input,init)
+  const store=await cache
+  if(store&&init.cache!=='reload'){
+    try{
+     const hit=await store.match(url)
+     if(hit){
+      const b=await hit.arrayBuffer()
+      if(await sha(b)===key)return new Response(b)
+      await store.delete(url)
+     }
+    }catch{}
+  }
+  let saved=prefixes.get(key)||new Uint8Array()
+  const off=saved.length
+  const response=await net(url,off?{...init,headers:{Range:'bytes='+off+'-'}}:init)
+  if(!response.ok)return response
+  if(response.status===206){
+    const match=/^bytes (\d+)-(\d+)\/(\d+)$/.exec(response.headers.get('Content-Range')||'')
+    if(!match||+match[1]!==off||+match[2]+1!==+match[3]||+match[3]>196608){
+      prefixes.delete(key);await response.body.cancel();throw Error('Invalid range')
+    }
+  }else saved=new Uint8Array()
+  const reader=response.body.getReader()
+  return new Response(new ReadableStream({
+   async start(ctrl){
+    const bytes=new Uint8Array(196608)
+    let n=saved.length
+    if(n){bytes.set(saved);ctrl.enqueue(saved)}
+    try{
+     for(;;){
+      const {done,value}=await reader.read()
+      if(done)break
+      if(value.length+n>bytes.length){n=0;throw Error('Oversize block')}
+      bytes.set(value,n);n+=value.length;ctrl.enqueue(value)
+     }
+     prefixes.delete(key)
+     const b=bytes.slice(0,n)
+     if(await sha(b)!==key){n=0;throw Error('Corrupted block')}
+     if(store)store.put(url,new Response(b)).catch(()=>{})
+     ctrl.close()
+    }catch(e){
+      if(n&&n<bytes.length)prefixes.set(key,bytes.slice(0,n))
+      else prefixes.delete(key)
+      ctrl.error(e)
+    }
+   }
+  }))
+ }
+})()
+</script><script src="kaopu-load-5722de1f7be46ec7.js"></script><script defer src="/project-nav.js" data-home="/#tools/metal/hk-buses"></script><script src="./shared/start.js" data-kind="minibus" data-query="livery=rmbMk" data-sub="hk-buses"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coaster · Red Minibus · Kaopu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b8f4c'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23fff' font-family='Arial Black' font-size='12' font-weight='900'%3E13%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles/minibus/assets/fleet-panel.css">
+<link rel="stylesheet" href="styles/minibus/assets/workbench.css">
+<link rel="stylesheet" href="./shared/fleet16.css"><style>/* mini-inspect:start */
+#bottomDock.compact > #miniInspectControls{display:none}
+#bottomDock:not(.compact){max-height:min(46dvh,320px);overflow-y:auto}
+#bottomDock:not(.compact) > #miniInspectControls{display:flex;flex:0 0 auto;flex-wrap:wrap;align-items:center;gap:5px 7px;padding:4px 8px;border-block:1px solid #bdcad3;background:#e5ebef;color:#152e45;min-width:0}
+#miniInspectControls :is(button,select,input){font:600 13px/16px system-ui;background:#fff;color:#152e45;border:1px solid #b2c3cf;border-radius:5px;height:39px;padding:2px 8px}
+#miniInspectControls .plateControl{display:inline-flex;align-items:center;height:39px;overflow:visible;gap:4px;border:0;background:none}
+#miniInspectControls #plateInput{box-sizing:border-box;width:91px;font-weight:750}
+#miniInspectControls select option{color:#152e45;background:#fff}
+#miniInspectControls button[aria-pressed=true]{background:#106e68;color:white}
+#bottomDock #miniInspectControls :is(button,select,input):focus-visible,#bottomDock #dockToggle:focus-visible{outline:3px solid #1760af;outline-offset:1px}
+#bottomDock .controls #dockToggle{order:-1}
+#bottomDock:not(.compact) > #miniInspector{min-height:64px}
+@media(max-width:680px){#bottomDock:not(.compact){max-height:48dvh}#bottomDock:not(.compact) > #miniInspectControls{gap:4px;padding-inline:4px}}
+/* mini-inspect:end */</style><style data-hk-header="09">body header :is(a,select):focus-visible{outline:2px solid #ffca28;outline-offset:-3px}
+body :is(#bottomDock,footer,section,div) button:is(#fullDemo,#demo,[data-cmd=demo]){
+ background:#ffc94a!important;color:#241b06!important;border:1px solid #a56408!important;
+ font-weight:750!important;box-shadow:inset 0 1px 0 #ffe39b}
+body :is(#bottomDock,footer,section,div) button:is(#fullDemo,#demo,[data-cmd=demo]):hover{background:#ffdd82!important;color:#241b06!important}
+body :is(#bottomDock,footer,section,div) button:is(#fullDemo,#demo,[data-cmd=demo]):is([aria-pressed=true],.sel){
+ background:#9d3808!important;color:white!important;border-color:#652100!important;box-shadow:inset 0 -3px #ffab55}
+body :is(#bottomDock,footer,section,div) button:is(#fullDemo,#demo,[data-cmd=demo]):focus-visible{outline:3px solid #166494;outline-offset:1px}
+body[data-car=police] button[data-cmd=demo]{white-space:normal!important}
+body :is(#bottomDock,footer,section,div) button:is(#fullDemo,#demo,[data-cmd=demo]) small{color:inherit!important}
+
+body .app{grid-template-rows:auto minmax(0,1fr) auto!important}
+body header.topBar{height:auto!important;min-height:46px;flex-flow:row wrap!important;overflow:visible!important;row-gap:4px!important}
+body header.topBar :is(.fleetNav,.fleetTabs){flex:none!important;min-width:max-content!important;height:45px;overflow:visible}
+body header.topBar :is(.fleetNav,.fleetTabs) a{flex:none}
+body header.topBar .topMeta{flex:1 1 0%;min-width:min-content;flex-flow:row wrap!important;align-content:center;justify-content:flex-end;row-gap:0}
+body header.topBar .topMeta>*{flex:none}
+body header.topBar #homeFleet{margin-inline-start:auto}
+
+body header.topBar #liverySelect{width:max-width;max-width:none;flex:none}
+@media(max-width:810px){body header.topBar{padding-block:4px!important}}
+</style><style data-fleet-cinema>
+/* Retain the application's state and layout. Only the WebGL surface is presented. */
+html.hk-cinema,html.hk-cinema body{overflow:hidden!important;height:100%!important}
+html.hk-cinema body *{visibility:hidden!important;pointer-events:none!important}
+html.hk-cinema body *::before,html.hk-cinema body *::after{visibility:hidden!important}
+html.hk-cinema body .app,html.hk-cinema body .stageSplit,html.hk-cinema body [data-screen32]{
+ position:fixed!important; inset:0!important; width:100%!important; height:100%!important;
+ max-width:none!important; max-height:none!important; min-height:0!important; min-width:0!important;
+ margin:0!important; padding:0!important; border:0!important; transform:none!important;
+ box-sizing:border-box!important; display:block!important; overflow:hidden!important; z-index:2147483646!important
+}
+html.hk-cinema body [data-screen32] canvas[data-scene32]{
+ display:block!important; visibility:visible!important; pointer-events:auto!important;
+ position:absolute!important; inset:0!important; width:100%!important; height:100%!important;
+ margin:0!important; border:none!important; outline:none!important; cursor:none!important;
+ touch-action:none!important; z-index:2147483647!important
+}
+</style>
+<script data-fleet-cinema>
+(()=>{
+ const root=document.documentElement,trigger='#fullDemo,#demo,button[data-cmd="demo"]';
+ const hint='示範中按 Esc 或點一下畫面退出 · Esc or tap to exit';
+ let button,canvas,screen,playing=false,focusOnReturn=false;
+ function layout(){
+   window.dispatchEvent(new Event('resize'));
+ }
+ function sync(){
+   const active=button.isConnected&&(button.classList.contains('sel')||button.getAttribute('aria-pressed')==='true');
+   if(active===playing)return;
+   if(active){
+     canvas=document.querySelector('#viewport canvas,#stage canvas,#view canvas');
+     if(!canvas)return;
+     screen=canvas.closest('#viewport,#stage,#view');
+     focusOnReturn=document.activeElement===button;
+     screen.setAttribute('data-screen32','');
+     canvas.setAttribute('data-scene32','');
+   } else {
+     screen.removeAttribute('data-screen32');
+     canvas.removeAttribute('data-scene32');
+   }
+   playing=active;
+   root.classList.toggle('hk-cinema',active);
+   layout();
+   if(!playing&&focusOnReturn)button.focus({preventScroll:true});
+ }
+ function attach(){
+   const b=document.querySelector(trigger);
+   if(!b||b===button)return;
+   button=b;
+   button.title=hint;
+   button.setAttribute('aria-description',hint);
+   new MutationObserver(sync).observe(b,{attributes:true,attributeFilter:['aria-pressed','class']});
+   sync();
+ }
+ function exit(){
+   if(!playing)return;
+   const reset=document.querySelector('#reset,button[data-cmd="reset"]');
+   (reset||button).click();
+   sync();
+ }
+ // Some pages mount their complete controls only after inflating the model.
+ function ready(){
+   attach();
+   if(!button){
+     const watch=new MutationObserver(()=>{attach();if(button)watch.disconnect()});
+     watch.observe(document.body,{childList:true,subtree:true});
+   }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
+ window.addEventListener('keydown',e=>{
+   if(!playing||e.ctrlKey||e.metaKey||e.altKey)return;
+   if(e.key==='Escape'||e.key==='Enter'||e.key==='Tab'){
+     e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)exit();
+   }else if(e.code==='Space'){
+     e.preventDefault();e.stopImmediatePropagation();
+     const pause=document.querySelector('#demoPause,button[data-cmd="pause"]');
+     if(!e.repeat&&pause)pause.click();
+   }
+ },true);
+ // Block picking and the orbit control's start event on a tap used to leave the show.
+ for(const name of ['pointerdown','pointerup','mousedown','mouseup','click','wheel']){
+   window.addEventListener(name,e=>{
+     if(!playing||e.target!==canvas)return;
+     e.stopImmediatePropagation();
+     if(name==='click'){e.preventDefault();exit()}
+     if(name==='wheel')e.preventDefault();
+   },{capture:true,passive:false});
+ }
+ window.addEventListener('pageshow',()=>{if(button)sync()});
+})();
+</script>
+<style data-hk-header="10">@media(max-width:530px){body header.topBar .brandGroup>.kaopuBrand{display:inline-flex!important}}</style></head>
+<body data-car="minibus">
+<div class="app">
+  <header class="topBar">
+    <a class="hubBackBtn" href="../" title="返回香港九龍公共車輛總工作台 / Back to Kowloon Fleet Hub">← 總工作台 / Hub</a>
+    <div class="brandGroup">
+      <span class="kaopuBrand"><img class="kaopuLogo" src="./shared/kaopu-logo.svg" alt="靠譜 KaoPu"><span class="kaopuWordmark">靠譜</span></span>
+      <span class="topSep" aria-hidden="true"></span>
+      <div class="brandMarks"><svg class="brandEmblem" viewBox="0 0 132 22" aria-hidden="true"><rect x="1" y="2" width="42" height="18" rx="4" fill="#1b8f4c" stroke="#e5ebf0" stroke-width="1.3"/><text x="22" y="15" text-anchor="middle" fill="#fff" font-family="Arial Black,sans-serif" font-size="11" font-weight="900">13</text><text x="50" y="15.5" fill="#e2e8f0" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="800" letter-spacing="0.5">COASTER</text></svg></div>
+      <span class="topSep" aria-hidden="true"></span>
+      <span id="modelLabel" class="sceneLabel">豐田 Coaster 第 4 代 19 座 · 九龍 13 號專線綠小 / GMB 13 R02</span>
+    </div>
+    <nav class="fleetNav" aria-label="香港九龍車隊切換 / Fleet Switcher">
+      <a class="fleetTab" href="../taxi/" title="豐田 Crown Comfort 紅的 / HK Red Taxi">紅的 / Taxi</a>
+      <a class="fleetTab" href="../bus/" title="九巴 ADL Enviro500 MMC 12.0m 紅巴 / KMB Red Bus">九巴 E500 / Bus</a>
+      <a class="fleetTab active" href="../minibus/" aria-current="page" title="九龍 13 號綠小 Toyota Coaster R02 / Green Minibus">綠小巴 / Minibus</a>
+      <a class="fleetTab" href="../police/" title="香港警隊衝鋒車 Sprinter EU / HK Police">警車 / Police</a>
+    </nav>
+    <div class="topMeta">
+      <span id="topFps" class="topFps">-- FPS</span>
+      <span id="driveStatus">N　0 km/h</span>
+    </div>
+  </header>
+
+  <div class="stageSplit">
+    <main id="viewport" class="viewport" aria-label="三維機械工作台視口 / 3D Mechanical Workbench">
+      <div id="loading" role="status">正在裝配豐田 Coaster 第 4 代 19 座九龍 13 號綠小 / Loading Toyota Coaster R02…</div>
+      <div id="error" class="error" hidden></div>
+
+      <section id="motherDrawer" class="motherDrawer" hidden>
+        <div class="motherHead">
+          <strong>Toyota Coaster 4th-Gen 19-Seat · 九大母體總成 (3,760 kg / GVW 5,355 kg)</strong>
+          <div class="motherActions">
+            <button type="button" id="motherExplode" aria-pressed="false">爆炸分解 / Explode</button>
+            <button type="button" id="motherReset">整車復裝 / Reset</button>
+            <button type="button" id="motherClose" aria-label="關閉 / Close">✕</button>
+          </div>
+        </div>
+        <div id="motherStatus" class="motherStatus"></div>
+        <div id="motherList" class="motherList"></div>
+      </section>
+
+      <section id="circuitBar" class="circuitBar" hidden>
+        <div id="circuitChips" class="circuitChips"></div>
+        <div id="circuitDesc" class="circuitDesc"></div>
+      </section>
+
+      <div id="timeline" class="timeline" hidden>
+        <button type="button" id="demoPause" aria-pressed="false">暫停 / Pause</button>
+        <label for="motionPosition">演示進度 / Demo<input id="motionPosition" type="range" min="0" max="100" step="0.1" value="0"></label>
+        <select id="demoChapter" aria-label="演示章節 / Chapters"></select>
+        <span id="timelineFps" class="timelineFps">-- FPS</span>
+      </div>
+
+      <div class="sceneFooter"><span id="measure"></span><span id="pixels"></span></div>
+    </main>
+  </div>
+
+  <!-- STRICT 3-ROW CONTROL DOCK -->
+  <footer id="bottomDock" class="bottomDock compact">
+    <!-- ROW 1: Views, Angle, Livery, Live HK Plate & Lighting -->
+    <div id="miniInspectControls" role="group" aria-label="視角、燈光及車牌 / Camera, lights and plate">
+      <nav id="viewNav" class="navigation" aria-label="檢視視角 / Inspection Views"></nav>
+      <span class="dockSep" aria-hidden="true"></span>
+      <select id="vehicleAngle" aria-label="整車角度 / Camera Angle">
+        <option value="front">左前 3/4 / FL</option>
+        <option value="frontRight">右前 3/4 / FR</option>
+        <option value="side">左側 / Left</option>
+        <option value="right">右側 / Right</option>
+        <option value="rear">左後 3/4 / RL</option>
+        <option value="rearRight">右後 3/4 / RR</option>
+        <option value="upper">俯視 / Top</option>
+        <option value="bottom">仰視 / Under</option>
+      </select>
+      <select id="liverySelect" aria-label="香港小巴塗裝切換 / Livery">
+        <option value="gmb13">九龍 13 號綠小 / GMB 13</option>
+        <option value="rmbMk">旺角紅小 / Red Minibus</option>
+        <option value="factoryIvory">原廠米白 / Toyota Factory</option>
+      </select>
+      <span class="plateControl" title="自訂香港車牌或隨機換牌 / Custom or Random HK Plate"><input id="plateInput" class="plateInput" type="text" value="VG 1388" maxlength="8" aria-label="香港車牌號碼 / HK Plate"><button type="button" id="plateBtn">換牌 / Plate</button></span>
+      <button type="button" id="envModeToggle" aria-pressed="false" title="切換深灰棚 / 黑夜模式"><span>黑夜 / Night</span></button>
+      <button type="button" id="lightsToggle" aria-pressed="false" title="全車 KOITO 燈組">燈光 / Lights</button>
+      <select id="beamMode" aria-label="車燈模式 / Beam">
+        <option value="low">近光 / Low</option>
+        <option value="high">遠光 / High</option>
+        <option value="fog">霧燈 / Fog</option>
+      </select>
+    </div>
+
+    <!-- ROW 2: Doors, Cutaway, Stop Bell, Live Drive & Official Factory Coaster Sound -->
+    <div class="dockRow">
+      <span id="closureControls"></span>
+      <button type="button" id="cutawayToggle" aria-pressed="false" title="1BZ-FPE 4.1L 直四 LPG 引擎與波箱剖視">剖視 / Cutaway</button>
+      <button type="button" id="stopBellBtn" title="香港小巴落車鐘 / HK Minibus Stop Bell">落車鐘 / Bell</button>
+      <span class="dockSep" aria-hidden="true"></span>
+      <button type="button" id="driveToggle" aria-pressed="false" title="行駛聯動模式">行駛 / Drive</button>
+      <label class="ctrlSlider" title="車速 / Speed (km/h，法定限速 80)">車速<input id="speedRange" type="range" min="0" max="80" step="2" value="44"><output id="speedVal">44</output></label>
+      <label class="ctrlSlider" title="前輪轉向角 / Steer">轉向<input id="steerRange" type="range" min="-32" max="32" step="1" value="0"><output id="steerVal">0°</output></label>
+      <span class="dockSpacer"></span>
+      <div role="group" aria-label="車輛聲效 / Audio" id="ka-sound" data-vehicle="coaster" data-dark>
+        <button type="button" id="ka-toggle" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 5V5L7 10zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg><span id="ka-caption">開啟聲效 / Sound</span></button>
+        <button type="button" id="ka-horn" aria-pressed="false" aria-keyshortcuts="H" disabled>喇叭 / Horn <kbd>H</kbd></button>
+        <button type="button" id="ka-info" aria-expanded="false" aria-controls="ka-sheet" popovertarget="ka-sheet" disabled>聲學依據 / Sources</button>
+      </div>
+    </div>
+
+    <!-- ROW 3: Hazards, Wipers, Mechanical Mother Modules, Circuits, Explode, Inspect, Demo & Reset -->
+    <div class="dockRow rowMeta">
+      <button type="button" id="hazards" aria-pressed="false">雙閃 / Hazard</button>
+      <button type="button" id="wipersToggle" aria-pressed="false">雨刮 / Wiper</button>
+      <span class="dockSep" aria-hidden="true"></span>
+      <button type="button" id="motherPanelToggle" aria-pressed="false" title="機械母體九大總成拆裝">母體總成 / Modules</button>
+      <button type="button" id="circuitFlowToggle" aria-pressed="false" title="因果物理系統迴路">系統迴路 / Circuits</button>
+      <button type="button" id="explodeToggle" aria-pressed="false" title="14 組剛體零碰撞 MTV 爆炸分解">爆炸分解 / Explode</button>
+      <button type="button" id="dockToggle" aria-controls="miniInspectControls miniInspector" aria-expanded="false" title="展開部件詳情與裝配層級樹">詳情 / Inspect</button>
+      <button type="button" id="reset" title="重設視角與全車狀態">復位 / Reset</button>
+      <span class="dockSpacer"></span>
+      <span class="dockSizeHint">入口 21.389 KB · 整包 522.696 KB</span>
+      <span class="dockSep" aria-hidden="true"></span>
+      <button type="button" id="fullDemo" aria-pressed="false" title="7 章節全自動實況演示">▶ 實況演示 / Demo</button>
+    </div>
+
+    <aside class="inspector" id="miniInspector">
+      <div class="dockCol">
+        <section class="inspection">
+          <h2>當前部件 / Selected Part</h2>
+          <h3 id="partName"></h3>
+          <p id="partTrail" class="trail"></p>
+          <p id="partDetails" class="details"></p>
+          <div id="partInterfaces" class="details"></div>
+        </section>
+      </div>
+      <div class="dockCol">
+        <section><h2>裝配層級 / Assembly Tree</h2><div id="partTree" class="tree"></div></section>
+      </div>
+    </aside>
+  </footer>
+</div>
+
+<aside id="ka-sheet" popover="auto" aria-label="聲學依據 / Acoustic Sources">
+  <div class="ka-head">
+    <strong>Toyota Coaster · 1BZ-FPE 4.1L LPG 直四 / Inline-4</strong>
+    <button type="button" popovertarget="ka-sheet" popovertargetaction="hide" aria-label="關閉 / Close">×</button>
+  </div>
+  <label class="ka-vol">聲效音量 / Volume<input type="range" min="0" max="100" value="65" id="ka-level"><span id="ka-value">65%</span></label>
+  <div class="ka-live">
+    <span id="ka-telemetry">等待車輛載入 / Waiting for vehicle…</span>
+    <span id="ka-last"></span>
+  </div>
+  <p>按「行駛 / Drive」或操作自動客門。車速變化帶動 4.1L 四缸 LPG 引擎階次、進排氣與液壓制動摩擦聲；自動摺門開閉同步觸發原廠提示音。按住「喇叭 / Horn」或 H 鍵鳴笛。</p>
+  <p>Press Drive or operate the electric bifold door. Inline-4 LPG harmonics, hydraulic braking, and automatic passenger door chimes respond live; hold Horn or H to sound.</p>
+  <p>按原車配置即時合成聲效（零錄音檔）。喇叭參考 MARUKO <span id="ka-timbre"></span> 諧波推算。</p>
+  <p class="ka-pack">入口 Entry 21.389 KB　完整離線工作台 Full Offline 522.696 KB<br>1 KB = 1,000 位元組 / bytes。</p>
+</aside>
+
+
+<script>
+(async()=>{
+  const formReady=null;await fleetLoad();
+  if(typeof window.kaopuReview!=='function')throw Error('三維工作台初始化失敗 / Workbench init failed');
+  if(formReady&&new URLSearchParams(location.search).get('livery')!=='rmbMk'){
+    const picker=document.getElementById('liverySelect');
+    if(picker.value==='rmbMk'||picker.value==='factoryIvory')picker.dispatchEvent(new Event('change'));
+  }
+  document.getElementById('loading').remove();
+})().catch(e=>{
+  document.getElementById('loading')?.remove();
+  const n=document.getElementById('error');
+  n.hidden=false;
+  n.textContent='離線工作台未載入 / Load failed: '+e.message;
+  console.error(e);
+});
+</script>
+<script defer src="./shared/fleet-sound.js"></script>
+<script defer src="./shared/fleet16.js"></script><script data-hk-badge="10">
+(()=>{
+ const mark=document.querySelector('header .brandMarks');
+ const green=mark.querySelector('svg').cloneNode(true);
+ const chooser=document.getElementById('liverySelect');
+ function sync(){
+  const mode=chooser.value;
+  const label=mode==='gmb13'?'13 COASTER':mode==='rmbMk'?'紅小 / RMB':'COASTER';
+  if(mode==='gmb13'){
+   if(!mark.querySelector('svg'))mark.replaceChildren(green.cloneNode(true));
+  }else if(mark.textContent!==label)mark.textContent=label;
+  mark.title=label;
+  mark.setAttribute('role','img');
+  mark.setAttribute('aria-label',label);
+ }
+ document.addEventListener('DOMContentLoaded',()=>{
+  chooser.addEventListener('change',sync);
+  new MutationObserver(sync).observe(document.getElementById('modelLabel'),{childList:true});
+  window.addEventListener('pageshow',sync);
+  sync();
+ },{once:true});
+})();
+</script></body>
+</html>

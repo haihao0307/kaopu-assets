@@ -1,0 +1,89 @@
+{
+  "schema": "kaopu.001-long-roof-reverse-proof/1",
+  "groups": [
+    {
+      "sourceGroup": 2670,
+      "sourcePrototype": 257,
+      "orientedSourceFaces": 275,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 3.1791462069853884e-05
+    },
+    {
+      "sourceGroup": 3700,
+      "sourcePrototype": 257,
+      "orientedSourceFaces": 275,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 3.120919603352041e-05
+    },
+    {
+      "sourceGroup": 4683,
+      "sourcePrototype": 257,
+      "orientedSourceFaces": 275,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 3.902984067412103e-05
+    },
+    {
+      "sourceGroup": 5808,
+      "sourcePrototype": 257,
+      "orientedSourceFaces": 275,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 4.2995649729175116e-05
+    },
+    {
+      "sourceGroup": 6797,
+      "sourcePrototype": 257,
+      "orientedSourceFaces": 275,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 3.902984067412103e-05
+    },
+    {
+      "sourceGroup": 7818,
+      "sourcePrototype": 257,
+      "orientedSourceFaces": 275,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 3.902984067412103e-05
+    },
+    {
+      "sourceGroup": 2767,
+      "sourcePrototype": 291,
+      "orientedSourceFaces": 273,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 2.8602730585703285e-05
+    },
+    {
+      "sourceGroup": 3790,
+      "sourcePrototype": 291,
+      "orientedSourceFaces": 273,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 2.8602730585703285e-05
+    },
+    {
+      "sourceGroup": 4822,
+      "sourcePrototype": 291,
+      "orientedSourceFaces": 273,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 3.920258862927612e-05
+    },
+    {
+      "sourceGroup": 5729,
+      "sourcePrototype": 291,
+      "orientedSourceFaces": 273,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 4.3188583786305776e-05
+    },
+    {
+      "sourceGroup": 6709,
+      "sourcePrototype": 291,
+      "orientedSourceFaces": 273,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 3.920258862927612e-05
+    },
+    {
+      "sourceGroup": 7737,
+      "sourcePrototype": 291,
+      "orientedSourceFaces": 273,
+      "unsupportedFaces": 0,
+      "largestUnsupportedWidth": 3.920258862927612e-05
+    }
+  ]
+}

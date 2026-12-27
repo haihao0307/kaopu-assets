@@ -1,0 +1,98 @@
+[
+  {
+    "sourceGroup": 648,
+    "body": 574,
+    "nondegenerateFacets": 565,
+    "fullyCoveredFacets": 565,
+    "remainingFacetOrdinals": [],
+    "coveredDirectedAreaFraction": 0.9999909841471633,
+    "maximumForwardAreaPerPerimeter": 7.232635451876445e-06,
+    "maxPriorSameDirectionOverlap": 0.0,
+    "maximumReverseAreaPerPerimeter": 3.947090125493843e-05,
+    "sourceComplete": true
+  },
+  {
+    "sourceGroup": 651,
+    "body": 574,
+    "nondegenerateFacets": 565,
+    "fullyCoveredFacets": 565,
+    "remainingFacetOrdinals": [],
+    "coveredDirectedAreaFraction": 0.9999912604331023,
+    "maximumForwardAreaPerPerimeter": 1.2311781639774308e-05,
+    "maxPriorSameDirectionOverlap": 0.0,
+    "maximumReverseAreaPerPerimeter": 4.7371971813959584e-05,
+    "sourceComplete": true
+  },
+  {
+    "sourceGroup": 9851,
+    "body": 574,
+    "nondegenerateFacets": 565,
+    "fullyCoveredFacets": 565,
+    "remainingFacetOrdinals": [],
+    "coveredDirectedAreaFraction": 0.9999851353843943,
+    "maximumForwardAreaPerPerimeter": 1.2580370338215979e-05,
+    "maxPriorSameDirectionOverlap": 0.0,
+    "maximumReverseAreaPerPerimeter": 4.565056800411057e-05,
+    "sourceComplete": true
+  },
+  {
+    "sourceGroup": 9854,
+    "body": 574,
+    "nondegenerateFacets": 565,
+    "fullyCoveredFacets": 565,
+    "remainingFacetOrdinals": [],
+    "coveredDirectedAreaFraction": 0.9999813109839155,
+    "maximumForwardAreaPerPerimeter": 1.8502894135716066e-05,
+    "maxPriorSameDirectionOverlap": 0.0,
+    "maximumReverseAreaPerPerimeter": 5.740438064177905e-05,
+    "sourceComplete": true
+  },
+  {
+    "sourceGroup": 648,
+    "body": 740,
+    "nondegenerateFacets": 733,
+    "fullyCoveredFacets": 733,
+    "remainingFacetOrdinals": [],
+    "coveredDirectedAreaFraction": 0.9999901217534816,
+    "maximumForwardAreaPerPerimeter": 1.4603903758866181e-05,
+    "maxPriorSameDirectionOverlap": 0.0,
+    "maximumReverseAreaPerPerimeter": 3.163866928000836e-05,
+    "sourceComplete": true
+  },
+  {
+    "sourceGroup": 651,
+    "body": 740,
+    "nondegenerateFacets": 733,
+    "fullyCoveredFacets": 733,
+    "remainingFacetOrdinals": [],
+    "coveredDirectedAreaFraction": 0.9999892086172167,
+    "maximumForwardAreaPerPerimeter": 1.806477613245957e-05,
+    "maxPriorSameDirectionOverlap": 0.0,
+    "maximumReverseAreaPerPerimeter": 2.2199704833318055e-05,
+    "sourceComplete": true
+  },
+  {
+    "sourceGroup": 9851,
+    "body": 740,
+    "nondegenerateFacets": 733,
+    "fullyCoveredFacets": 733,
+    "remainingFacetOrdinals": [],
+    "coveredDirectedAreaFraction": 0.99998516295996,
+    "maximumForwardAreaPerPerimeter": 1.8361836656759775e-05,
+    "maxPriorSameDirectionOverlap": 0.0,
+    "maximumReverseAreaPerPerimeter": 4.657636932078718e-05,
+    "sourceComplete": true
+  },
+  {
+    "sourceGroup": 9854,
+    "body": 740,
+    "nondegenerateFacets": 733,
+    "fullyCoveredFacets": 733,
+    "remainingFacetOrdinals": [],
+    "coveredDirectedAreaFraction": 0.9999819585170571,
+    "maximumForwardAreaPerPerimeter": 2.679617822569606e-05,
+    "maxPriorSameDirectionOverlap": 0.0,
+    "maximumReverseAreaPerPerimeter": 5.152364971309729e-05,
+    "sourceComplete": true
+  }
+]

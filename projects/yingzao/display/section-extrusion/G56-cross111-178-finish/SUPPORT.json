@@ -1,0 +1,36 @@
+{
+  "schema": "kaopu.001-shared-cross-upper-return/1",
+  "families": [
+    {
+      "prototype": 0,
+      "accepted": [],
+      "count": 0,
+      "labelCounts": {},
+      "maxUnsupportedAreaPerPerimeter": 0.0
+    },
+    {
+      "prototype": 111,
+      "accepted": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "count": 5,
+      "labelCounts": {
+        "\u4e0a\u5c42\u901a\u69fd\u4e24\u7aef\u5185\u5899": 2,
+        "\u4e0a\u5c42\u978b\u90e8\u53f0\u9636\u7acb\u9762": 2,
+        "\u4e0a\u5c42\u978b\u90e8\u53f0\u9636\u8fde\u7eed\u9876\u9762": 1
+      },
+      "maxUnsupportedAreaPerPerimeter": 3.0601562499736725e-05
+    },
+    {
+      "prototype": 178,
+      "accepted": [],
+      "count": 0,
+      "labelCounts": {},
+      "maxUnsupportedAreaPerPerimeter": 0.0
+    }
+  ]
+}

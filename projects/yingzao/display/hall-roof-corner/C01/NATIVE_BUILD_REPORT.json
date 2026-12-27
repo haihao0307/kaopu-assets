@@ -1,0 +1,96 @@
+{
+  "passed": true,
+  "file": "Hall_Arc_Wedge_Candidate_C01.KaoPu",
+  "bytes": 8089,
+  "sha256": "e1dd3ab49d21fff06dff455e6f330bceced834c73c3efc0f28c477ce326eabdb",
+  "nativeIsolatedReadback": true,
+  "runtime": {
+    "passed": true,
+    "shapeFunctions": 1,
+    "shapeParameterGroups": 1,
+    "independentPoses": 4,
+    "queries": 608,
+    "sampleSHA256": "54b0bd0026e64e2e8d2715024f47b8feda8b37d75c5f9d9be8895cf475466c11",
+    "physicalName": null,
+    "physicalConnections": null,
+    "complete": false
+  },
+  "verification": {
+    "profile": "kaopu.project-student/0.1-draft",
+    "files": 10,
+    "decodedBytes": 12403,
+    "graphSha256": "fdf76efa6d4d24a5f22cc05c015b3ae9f84646d3f414afb2bc58a95850c0f3d2",
+    "contentSha256": "ee3e4d6491b79bd8e2f072511cf4849076072218e0450196abd8c0a8f33d5a22",
+    "allPayloadsReadBack": true
+  },
+  "sourcePoses": 4,
+  "sharedShapeFunctions": 1,
+  "physicalName": null,
+  "physicalConnections": null,
+  "materialVolume": null,
+  "userCornerCorrespondence": null,
+  "combinedHallIntegrated": false,
+  "wholeScopeComplete": false,
+  "files": [
+    {
+      "path": "display/hall-roof-corner/C01/mother.mjs",
+      "bytes": 1575,
+      "sha256": "1d9218a6f1154512bdb4acd0d9985b935816c9a5f83c603cc7dae2756a017964",
+      "layer": "shape-runtime"
+    },
+    {
+      "path": "display/hall-roof-corner/C01/visible-shader.mjs",
+      "bytes": 2688,
+      "sha256": "e15ed66eb3803efbd0214f2108aa1906dddc25e3e1d698c9dbed9e4c3ffaba1d",
+      "layer": "gpu-runtime"
+    },
+    {
+      "path": "display/hall-roof-corner/C01/candidate.json",
+      "bytes": 1999,
+      "sha256": "7e0ad1405eeed74e02413b5a9120ff92757d64ac4d7c8a1ee98caaf51ff075bf",
+      "layer": "object-data"
+    },
+    {
+      "path": "display/hall-roof-corner/C01/VERTEX_VERIFICATION.json",
+      "bytes": 1167,
+      "sha256": "937499830b92c9c95e9fd8ae076cd697af703699131c4be187b27afb20f19b7f",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-roof-corner/C01/BOUNDARY_VERIFICATION.json",
+      "bytes": 1567,
+      "sha256": "d7e1c3853d15ffad607f1bef29b8c7997f53c855c06aac7dedba81d3ca87eddd",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-roof-corner/C01/SEAM_VERIFICATION.json",
+      "bytes": 267,
+      "sha256": "da0332a9a886ea34ff151e1bee8a93c7e47c9405224054565e3bc30b4bf302f1",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-roof-corner/C01/GPU_VERIFICATION.json",
+      "bytes": 1015,
+      "sha256": "9b60a9ca1b7cd0181cbb432d0ac799080e424dc8216d1587c027561b26db5190",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-roof-corner/C01/VISIBLE_GPU_VERIFICATION.json",
+      "bytes": 1086,
+      "sha256": "7141e4b9a7e2038e53b368300d23be2a97b2054d167b428534fc37ff0777ef70",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-roof-corner/C01/FIRST_GPU_FAILURE.json",
+      "bytes": 431,
+      "sha256": "60d4c5eba55aad53e4bd257edfeae646733bcf5baecc724ba1ab180130be27b2",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-roof-corner/C01/definition.native.json",
+      "bytes": 608,
+      "sha256": "684c602d46d0462015435b67d2a5922298ff1b28c32c594cdc17df575c55e6da",
+      "layer": "definition"
+    }
+  ]
+}

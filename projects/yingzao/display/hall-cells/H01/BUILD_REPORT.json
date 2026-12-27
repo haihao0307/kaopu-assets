@@ -1,0 +1,92 @@
+{
+  "file": "Hall_Source001_Equal_Cells_H01.KaoPu",
+  "bytes": 14082,
+  "sha256": "da5f6fd01bfa7c31dc9a486ed8dbb810837060e9d0b82206dc7d5c7a863a5778",
+  "passed": true,
+  "CPUmodules": 5,
+  "CPUmoduleBytes": 13199,
+  "nativeShapeDataBytes": 2747,
+  "sourceParents": 7,
+  "drawChildren": 14,
+  "newShapeKernels": 0,
+  "arrayOperators": 1,
+  "dimensionGroups": 2,
+  "baseHallBundled": false,
+  "wholeScopeComplete": false,
+  "verification": {
+    "profile": "kaopu.project-student/0.1-draft",
+    "files": 11,
+    "decodedBytes": 21171,
+    "graphSha256": "f13d675864cd918d2acb42b85fa3589960972ec65bca5af135e0c1cef9d0d0d7",
+    "contentSha256": "581d24d20e3b22c91344842750732c76b9925656f03392a84ce67d8094818e23",
+    "allPayloadsReadBack": true
+  },
+  "files": [
+    {
+      "path": "display/hall-cells/H01/cells.mjs",
+      "bytes": 5181,
+      "sha256": "fd8dd58468a16319dcb93143d2c663cda4f5f4e5bc7713a6c2f6082fa21bf320",
+      "layer": "shape-runtime"
+    },
+    {
+      "path": "r90/mother.mjs",
+      "bytes": 2823,
+      "sha256": "00409d71ce921babd263fe8fe99d4547383671956f514afae3e1e92346f5915b",
+      "layer": "shape-runtime"
+    },
+    {
+      "path": "r55/mother.mjs",
+      "bytes": 3501,
+      "sha256": "d0b5536405809c05f041b28be21c5a57b626e26bca427b07a28a6ae048ebff30",
+      "layer": "shape-runtime"
+    },
+    {
+      "path": "r19/basic-domains.mjs",
+      "bytes": 1322,
+      "sha256": "1ab6982d25e77ca61d776b451e494fa34bdf351ea246d317326faa5372da4e84",
+      "layer": "shape-runtime"
+    },
+    {
+      "path": "r19/frame.mjs",
+      "bytes": 372,
+      "sha256": "b9b4a23e9ebd4dc85ac572627d20f1a08f8fd5162a4f43b9bb21f94a4af0d9ad",
+      "layer": "shape-runtime"
+    },
+    {
+      "path": "display/hall-cells/H01/cells.native.json",
+      "bytes": 2747,
+      "sha256": "74910640c6e471ba746488fca69d927409b9d5bf1b769ce0906ad61012b6250c",
+      "layer": "object-data"
+    },
+    {
+      "path": "display/hall-cells/H01/CANONICAL_SOURCE_VERIFICATION.json",
+      "bytes": 3153,
+      "sha256": "2c19b052120177a2b4373201b98ad35a2c62b831ced2fdfe308afe6bc28e6758",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-cells/H01/NEGATIVE_VERIFICATION.json",
+      "bytes": 462,
+      "sha256": "31645a6c59301fe0b8c3458a0bb43180930c48dea9ff167206a5f346c02602ac",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-cells/H01/EQUIVALENCE_VERIFICATION.json",
+      "bytes": 507,
+      "sha256": "ce053c6968e81672d47af283b8dee88bb1e966d79d0565774ba2bd8f599de166",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-cells/H01/INTEGRATION_VERIFICATION.json",
+      "bytes": 420,
+      "sha256": "bfd221ccc23a97fc184d12a1ee90e5e0d9ff93ac5ef4eb74bc211105400372df",
+      "layer": "evidence"
+    },
+    {
+      "path": "display/hall-cells/H01/definition.native.json",
+      "bytes": 683,
+      "sha256": "68985ae3ba760c3bde903d452678c6527d9f136c462137f420af532de25c6564",
+      "layer": "object-data"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "179": {
+    "groups": 98,
+    "faces": 66542,
+    "degenerateFaces": 1078,
+    "misses": [],
+    "maxResidualAreaPerPerimeter": 3.795080124315199e-05,
+    "missCount": 0,
+    "complete": true
+  },
+  "64": {
+    "groups": 52,
+    "faces": 31356,
+    "degenerateFaces": 364,
+    "misses": [],
+    "maxResidualAreaPerPerimeter": 3.31007829418952e-05,
+    "missCount": 0,
+    "complete": true
+  }
+}

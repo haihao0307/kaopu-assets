@@ -1,0 +1,11 @@
+Poly Haven asset license: CC0 1.0 Universal
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+Verified 2026-10-13.
+
+Fever Tree Bark by Dimitrios Savva
+https://polyhaven.com/a/fever_tree_bark
+Chinese Hackberry Bark by Charlotte Baglioni
+https://polyhaven.com/a/chinese_hackberry_bark
+
+The matching diffuse, roughness and original 16-bit displacement channels are cropped and transformed for explicit non-species proxy inputs. Exact download URLs, SHA256, crops, channel transforms and source dimensions are recorded in data/bark17/sources.json. These are not measurements of the target species. Official Hong Kong reference photographs were studied, not redistributed as textures.

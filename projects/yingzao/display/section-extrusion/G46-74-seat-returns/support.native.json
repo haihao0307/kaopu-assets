@@ -1,0 +1,358 @@
+{
+  "schema": "kaopu.001-seat-return74-source/1",
+  "passed": true,
+  "sourceComplete": false,
+  "sourcePrototype": 74,
+  "sourceAnchorGroup": 581,
+  "verifiedCharts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    63,
+    64,
+    66,
+    67,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81
+  ],
+  "unitInSourceCoordinates": 0.3579093269679857,
+  "physicalUnit": null,
+  "samePlaneTolerance": 0.0014597851550206542,
+  "maxAreaPerChartPerimeter": 2.4509679083371806e-05,
+  "reference581ResidualProjectedAreasBeforeAfter": [
+    2266.497890486352,
+    1731.8108956530618
+  ],
+  "instances": [
+    {
+      "sourceGroup": 581,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 4.194315974451215e-06,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.497890486352,
+        1731.8108956530618
+      ]
+    },
+    {
+      "sourceGroup": 582,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 4.944375899035844e-06,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.4999301849966,
+        1731.8127389124545
+      ]
+    },
+    {
+      "sourceGroup": 583,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 3.0130549876889735e-06,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.4988107961885,
+        1731.8115282487984
+      ]
+    },
+    {
+      "sourceGroup": 584,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 2.3087211276323816e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.4958347384013,
+        1731.8110539191039
+      ]
+    },
+    {
+      "sourceGroup": 585,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 1.3865595277794058e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.497281088661,
+        1731.810088511771
+      ]
+    },
+    {
+      "sourceGroup": 1645,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 4.19131712627712e-06,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.4982919110325,
+        1731.8112090607742
+      ]
+    },
+    {
+      "sourceGroup": 1646,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 1.2269285383124085e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.4988035614074,
+        1731.8115343344095
+      ]
+    },
+    {
+      "sourceGroup": 2762,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 8.263051044247747e-06,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.497418116832,
+        1731.8114081171389
+      ]
+    },
+    {
+      "sourceGroup": 2764,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 1.2862344120816367e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.497929768109,
+        1731.8117333914433
+      ]
+    },
+    {
+      "sourceGroup": 3785,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 1.0880180026983754e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.4977468064535,
+        1731.811099047657
+      ]
+    },
+    {
+      "sourceGroup": 3786,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 1.2302678157400516e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.4982584565664,
+        1731.8114243202153
+      ]
+    },
+    {
+      "sourceGroup": 4818,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 1.3865595278811299e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.50028797824,
+        1731.8123837688645
+      ]
+    },
+    {
+      "sourceGroup": 4819,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 1.5288085993202505e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.5007996285854,
+        1731.812709042121
+      ]
+    },
+    {
+      "sourceGroup": 5731,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 1.3865595277794058e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.4998799072464,
+        1731.8122378388655
+      ]
+    },
+    {
+      "sourceGroup": 5732,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 1.5288085992175644e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.500391556893,
+        1731.8125631116566
+      ]
+    },
+    {
+      "sourceGroup": 6711,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 7.599219655949526e-06,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.4987050788127,
+        1731.8115342400147
+      ]
+    },
+    {
+      "sourceGroup": 6712,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 1.3385481828982113e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.4992167274117,
+        1731.8118595128058
+      ]
+    },
+    {
+      "sourceGroup": 7738,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 1.3865595278811299e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.5000804988154,
+        1731.8129385206776
+      ]
+    },
+    {
+      "sourceGroup": 7740,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 1.5288085993202505e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.5005921489865,
+        1731.8132637939927
+      ]
+    },
+    {
+      "sourceGroup": 8844,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 4.85648425059216e-06,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.500181741063,
+        1731.8123519003325
+      ]
+    },
+    {
+      "sourceGroup": 8845,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 1.3385481828982113e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.5006933912337,
+        1731.8126771730074
+      ]
+    },
+    {
+      "sourceGroup": 9917,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 1.8174627521340987e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.4977288579967,
+        1731.810459630999
+      ]
+    },
+    {
+      "sourceGroup": 9918,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 1.8174627521340987e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.4997685608027,
+        1731.8123028935058
+      ]
+    },
+    {
+      "sourceGroup": 9919,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 1.8174627521340987e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.498649170191,
+        1731.8110922278706
+      ]
+    },
+    {
+      "sourceGroup": 9920,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 2.4509679083371806e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.4956731108323,
+        1731.8106178963135
+      ]
+    },
+    {
+      "sourceGroup": 9921,
+      "comparisonRecords": 1142,
+      "charts": 79,
+      "maxAreaPerChartPerimeter": 2.251992296440081e-05,
+      "reverseResidualProjectedAreasBeforeAfter": [
+        2266.4971194599857,
+        1731.8096524873508
+      ]
+    }
+  ]
+}

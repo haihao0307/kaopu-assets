@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>营造法式 · 四阿构架 · 4,679 B</title>
+<style>
+*{box-sizing:border-box}
+:root{background:#1b1d1f;color:#e7e8e7;font:15px/1.5 "Microsoft YaHei",system-ui,sans-serif;color-scheme:dark;--line:#414548;--oro:#efc895}
+body{margin:0}
+nav,footer,header,.step{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+nav,header,footer,details{padding:.65rem 1rem}
+header{border-bottom:1px solid var(--line)}
+#file{margin-right:auto;font-weight:600}
+strong{font-weight:600}a{color:var(--oro);text-underline-offset:4px}
+select,button{color:inherit;padding:.35rem .65rem;border:1px solid #52585d;background:#282c2f;border-radius:5px;font:inherit;line-height:1.35;cursor:pointer}
+button:hover,button[aria-pressed=true],select:hover{color:var(--oro);border-color:#af8e66;background:#373a3c}
+button:disabled{opacity:.5;cursor:progress}
+#draw{display:flex;position:relative;align-items:stretch;gap:1px;height:calc(100svh - 124px);min-height:365px;background:#46484a;border-block:1px solid var(--line)}
+section{flex:1 1 0;min-width:0;position:relative;background:#25272a}
+section>span,#loading{position:absolute;pointer-events:none;color:#f4e4cf;font-size:.9rem;top:.8rem;left:1rem;z-index:1;padding:.2rem .48rem;border-radius:3px;background:#191b1dbe}
+#loading{top:46%;left:50%;transform:translate(-50%,-50%);font-size:1rem}
+canvas{display:block;width:100%;height:100%;touch-action:none;outline-offset:-2px;cursor:grab}
+canvas:active{cursor:grabbing}
+#guide{margin-left:auto;font-size:.9rem;color:#bec4c6}
+footer{padding-bottom:.25rem}details{max-width:115ch;color:#bec4c6}
+summary{cursor:pointer;color:var(--oro)}
+p{margin:.55rem 0}
+#fact{padding:.25rem 1rem;color:#dbdfdf}
+[hidden]{display:none!important}
+@media(max-width:915px){#guide{display:none}body{font-size:13px}nav,header{padding:.48rem .6rem}#draw{height:calc(100svh - 152px)}}
+@media(max-width:680px){#draw:has(#reference:not([hidden])){flex-direction:column}section{min-height:0}#draw{height:calc(100svh - 170px)}}
+</style>
+<header><span id="file">营造法式 · 四阿构架 · 4,679 B</span><select id="plate" aria-label="图号"></select></header>
+<nav>
+<button id="reset">全架</button>
+<select id="angle" aria-label="视角"><option value="iso">整体透视</option><option value="front">正面</option><option value="side">侧面</option><option value="rear">背面</option><option value="bottom">仰看</option><option value="top">俯看</option></select>
+<select id="scope" aria-label="构件范围"><option value="all">完整原图范围</option><option value="posts">柱列与柱础</option><option value="head">柱顶及相邻铺作</option><option value="cross">十一件横组</option><option value="bay">柱间横组</option><option value="one">单组对照</option><option value="shared">与 001 同形</option></select>
+<select id="color" aria-label="材质"><option value="wood-8">按构件分材</option><option value="wood-6">红木风格</option><option value="wood-7">金丝楠风格</option><option value="wood-3">暖棕木</option><option value="wood-2">浅细纹</option><option value="source">原站统一色</option><option value="gray">灰模检查</option></select>
+<button id="change">换木纹</button><button hidden disabled id="compare">原件对照</button><span id="guide">拖动旋转 · 右键平移 · 滚轮推拉 · 点选查件</span>
+</nav>
+<main id="draw">
+<section id="reference" hidden><canvas tabindex="0" id="source" aria-label="原件对照"></canvas><span id="caption"></span></section>
+<section><canvas tabindex="0" id="model" aria-label="靠谱原生构架"></canvas><span id="label"></span></section>
+<div id="loading">正在生成构架…</div>
+</main>
+<footer><strong id="facts"></strong><span id="selection"></span></footer>
+<div id="fact"></div>
+<details><summary>横组规律、柱列关系及核验范围</summary>
+<p id="sourceTitle"></p>
+<p id="assembly"></p>
+<p id="check"></p>
+<p>同形只确认构件按轴向、姿态和等比换算后的空间形态。柱顶和上方件的对应按原件位置核对，柱间按平面共线轴位判别。真实接头、荷载、历史年代及物理单位未确证。单独留下的边界只计界面，不能据此推断厚度。</p>
+<p>按柱高、轴向及层位分别试配 Wood Mother V26，端面与侧面取自同一局部木纹场，柱础分界按原件轮廓转折试配石材。木种、原饰面和原件材料未确证。原图中的拆开、断口或开敞处保留原状。</p>
+<p id="links"></p>
+</details>
+<script>(()=>{
+ const net=window.fetch.bind(window)
+ const cache=Promise.resolve().then(()=>caches.open('kaopu-yingzao-sha256-v1')).catch(()=>null)
+ const prefixes=new Map()
+ const sha=async a=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),x=>x.toString(16).padStart(2,'0')).join('')
+ window.fetch=async(input,init={})=>{
+  const url=new URL(input instanceof Request?input.url:input,location.href)
+  const key=url.pathname.match(/^\/games\/yingzao\/kp-data\/([a-f0-9]{64})\.bin$/)?.[1]
+  if(!key||url.origin!==location.origin||init.method&&init.method!=='GET')return net(input,init)
+  const store=await cache
+  if(store&&init.cache!=='reload'){
+    try{
+     const hit=await store.match(url)
+     if(hit){
+      const b=await hit.arrayBuffer()
+      if(await sha(b)===key)return new Response(b)
+      await store.delete(url)
+     }
+    }catch{}
+  }
+  let saved=prefixes.get(key)||new Uint8Array()
+  const off=saved.length
+  const response=await net(url,off?{...init,headers:{Range:'bytes='+off+'-'}}:init)
+  if(!response.ok)return response
+  if(response.status===206){
+    const match=/^bytes (\d+)-(\d+)\/(\d+)$/.exec(response.headers.get('Content-Range')||'')
+    if(!match||+match[1]!==off||+match[2]+1!==+match[3]||+match[3]>196608){
+      prefixes.delete(key);await response.body.cancel();throw Error('Invalid range')
+    }
+  }else saved=new Uint8Array()
+  const reader=response.body.getReader()
+  return new Response(new ReadableStream({
+   async start(ctrl){
+    const bytes=new Uint8Array(196608)
+    let n=saved.length
+    if(n){bytes.set(saved);ctrl.enqueue(saved)}
+    try{
+     for(;;){
+      const {done,value}=await reader.read()
+      if(done)break
+      if(value.length+n>bytes.length){n=0;throw Error('Oversize block')}
+      bytes.set(value,n);n+=value.length;ctrl.enqueue(value)
+     }
+     prefixes.delete(key)
+     const b=bytes.slice(0,n)
+     if(await sha(b)!==key){n=0;throw Error('Corrupted block')}
+     if(store)store.put(url,new Response(b)).catch(()=>{})
+     ctrl.close()
+    }catch(e){
+      if(n&&n<bytes.length)prefixes.set(key,bytes.slice(0,n))
+      else prefixes.delete(key)
+      ctrl.error(e)
+    }
+   }
+  }))
+ }
+})()
+</script><script src="../../kaopu-load-3f1e2f18d7f320ac.js"></script><script defer src="/project-nav.js" data-home="/#tools/wood/halls-and-frames"></script><script type="module" src="./timber.mjs"></script>
+</html>
+

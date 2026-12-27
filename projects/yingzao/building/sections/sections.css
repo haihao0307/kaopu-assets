@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+:root{background:#1b1d1f;color:#e7e8e7;font:15px/1.5 "Microsoft YaHei",system-ui,sans-serif;color-scheme:dark;--line:#414548;--oro:#efc895}
+body{margin:0}
+nav,footer,header,.step{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+nav,header,footer,details{padding:.65rem 1rem}
+header{border-bottom:1px solid var(--line)}
+#file{margin-right:auto;font-weight:600}
+strong{font-weight:600}a{color:var(--oro);text-underline-offset:4px}
+select,button{color:inherit;padding:.35rem .65rem;border:1px solid #52585d;background:#282c2f;border-radius:5px;font:inherit;line-height:1.35;cursor:pointer}
+button:hover,button[aria-pressed=true],select:hover{color:var(--oro);border-color:#af8e66;background:#373a3c}
+button:disabled{opacity:.5;cursor:progress}
+#draw{display:flex;position:relative;align-items:stretch;gap:1px;height:calc(100svh - 124px);min-height:365px;background:#46484a;border-block:1px solid var(--line)}
+section{flex:1 1 0;min-width:0;position:relative;background:#25272a}
+section>span,#loading{position:absolute;pointer-events:none;color:#f4e4cf;font-size:.9rem;top:.8rem;left:1rem;z-index:1;padding:.2rem .48rem;border-radius:3px;background:#191b1dbe}
+#loading{top:46%;left:50%;transform:translate(-50%,-50%);font-size:1rem}
+canvas{display:block;width:100%;height:100%;touch-action:none;outline-offset:-2px;cursor:grab}
+canvas:active{cursor:grabbing}
+#guide{margin-left:auto;font-size:.9rem;color:#bec4c6}
+footer{padding-bottom:.25rem}details{max-width:115ch;color:#bec4c6}
+summary{cursor:pointer;color:var(--oro)}
+p{margin:.55rem 0}
+#fact{padding:.25rem 1rem;color:#dbdfdf}
+[hidden]{display:none!important}
+@media(max-width:915px){#guide{display:none}body{font-size:13px}nav,header{padding:.48rem .6rem}#draw{height:calc(100svh - 152px)}}
+@media(max-width:680px){#draw:has(#reference:not([hidden])){flex-direction:column}section{min-height:0}#draw{height:calc(100svh - 170px)}}
+
+#plate{max-width:75vw}
+#plate optgroup{font-size:1rem}
+#selection{font-size:.92rem;color:#f4d4a9}
+#fact{font-size:.93rem}
+#references p{padding:0}
+#axes{font-variant-numeric:tabular-nums}
+#checks{max-width:120ch}
+#guide{font-size:.82rem}
+main{overflow:hidden}
+@media(max-width:700px){body{font-size:12px}#plate{max-width:90vw}#draw{height:calc(100svh - 176px);min-height:370px}}

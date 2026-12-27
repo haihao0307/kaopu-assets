@@ -1,0 +1,308 @@
+{
+  "schema": "kaopu.001-cross-seat-213-wing-lips/1",
+  "sourceComplete": false,
+  "domains": [
+    [
+      17,
+      0
+    ],
+    [
+      18,
+      1
+    ],
+    [
+      21,
+      0
+    ],
+    [
+      22,
+      1
+    ],
+    [
+      25,
+      1
+    ],
+    [
+      26,
+      1
+    ],
+    [
+      29,
+      1
+    ],
+    [
+      31,
+      0
+    ],
+    [
+      33,
+      0
+    ],
+    [
+      35,
+      0
+    ],
+    [
+      37,
+      1
+    ],
+    [
+      39,
+      1
+    ],
+    [
+      41,
+      0
+    ],
+    [
+      43,
+      0
+    ],
+    [
+      45,
+      1
+    ],
+    [
+      47,
+      1
+    ],
+    [
+      49,
+      1
+    ],
+    [
+      51,
+      1
+    ],
+    [
+      53,
+      1
+    ],
+    [
+      55,
+      1
+    ],
+    [
+      78,
+      1
+    ],
+    [
+      81,
+      0
+    ],
+    [
+      82,
+      0
+    ],
+    [
+      85,
+      0
+    ],
+    [
+      86,
+      0
+    ],
+    [
+      89,
+      0
+    ],
+    [
+      90,
+      0
+    ],
+    [
+      92,
+      1
+    ],
+    [
+      94,
+      0
+    ],
+    [
+      96,
+      0
+    ],
+    [
+      98,
+      1
+    ],
+    [
+      100,
+      1
+    ],
+    [
+      102,
+      1
+    ],
+    [
+      104,
+      1
+    ],
+    [
+      106,
+      0
+    ],
+    [
+      108,
+      1
+    ],
+    [
+      110,
+      1
+    ],
+    [
+      112,
+      0
+    ],
+    [
+      114,
+      0
+    ],
+    [
+      116,
+      1
+    ]
+  ],
+  "maximumUnsupportedWidth": 1.6696694012196755e-05,
+  "maximumPriorOverlapWidth": 0.0,
+  "sourceGroups": [
+    1891,
+    1892,
+    1965,
+    1966,
+    8524,
+    8525,
+    8598,
+    8599
+  ],
+  "wingWallProof": [
+    {
+      "sourceGroup": 1891,
+      "wingWallRecords": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "maxWingWallResidualWidths": [
+        5.2596719469697234e-06,
+        2.275806657857908e-06,
+        1.0362937388997939e-06,
+        6.249874845600151e-06
+      ],
+      "wholeRemainingRecords": 160
+    },
+    {
+      "sourceGroup": 1892,
+      "wingWallRecords": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "maxWingWallResidualWidths": [
+        6.433943073809542e-06,
+        9.296023358544437e-06,
+        1.6060203588442618e-06,
+        1.2145879269524338e-05
+      ],
+      "wholeRemainingRecords": 160
+    },
+    {
+      "sourceGroup": 1965,
+      "wingWallRecords": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "maxWingWallResidualWidths": [
+        9.827698978674207e-07,
+        1.2740947874178823e-06,
+        2.7912481790572374e-06,
+        9.82769849776399e-07
+      ],
+      "wholeRemainingRecords": 159
+    },
+    {
+      "sourceGroup": 1966,
+      "wingWallRecords": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "maxWingWallResidualWidths": [
+        9.827706237025276e-07,
+        9.827700299120878e-07,
+        7.727992635925714e-06,
+        4.741161414527848e-06
+      ],
+      "wholeRemainingRecords": 161
+    },
+    {
+      "sourceGroup": 8524,
+      "wingWallRecords": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "maxWingWallResidualWidths": [
+        2.330299281883654e-06,
+        1.9830451819974904e-06,
+        8.19967403928891e-06,
+        1.7769253769964633e-06
+      ],
+      "wholeRemainingRecords": 163
+    },
+    {
+      "sourceGroup": 8525,
+      "wingWallRecords": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "maxWingWallResidualWidths": [
+        2.210095302637578e-06,
+        3.130933437719478e-06,
+        9.82856257479396e-07,
+        1.7081842389168882e-05
+      ],
+      "wholeRemainingRecords": 163
+    },
+    {
+      "sourceGroup": 8598,
+      "wingWallRecords": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "maxWingWallResidualWidths": [
+        1.717730276414079e-06,
+        1.4922097159117449e-06,
+        2.784039554564237e-06,
+        2.09497354656026e-06
+      ],
+      "wholeRemainingRecords": 164
+    },
+    {
+      "sourceGroup": 8599,
+      "wingWallRecords": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "maxWingWallResidualWidths": [
+        1.6185220114233845e-05,
+        1.4232489514881953e-05,
+        3.357982698621946e-06,
+        1.4094595059624564e-06
+      ],
+      "wholeRemainingRecords": 164
+    }
+  ]
+}

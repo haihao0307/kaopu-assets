@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>营造法式 · 图 27 · 亭榭攒尖 · 2,105 B</title>
+<link rel="stylesheet" href="./pavilion.css">
+<script>(()=>{
+ const net=window.fetch.bind(window)
+ const cache=Promise.resolve().then(()=>caches.open('kaopu-yingzao-sha256-v1')).catch(()=>null)
+ const prefixes=new Map()
+ const sha=async a=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),x=>x.toString(16).padStart(2,'0')).join('')
+ window.fetch=async(input,init={})=>{
+  const url=new URL(input instanceof Request?input.url:input,location.href)
+  const key=url.pathname.match(/^\/games\/yingzao\/kp-data\/([a-f0-9]{64})\.bin$/)?.[1]
+  if(!key||url.origin!==location.origin||init.method&&init.method!=='GET')return net(input,init)
+  const store=await cache
+  if(store&&init.cache!=='reload'){
+    try{
+     const hit=await store.match(url)
+     if(hit){
+      const b=await hit.arrayBuffer()
+      if(await sha(b)===key)return new Response(b)
+      await store.delete(url)
+     }
+    }catch{}
+  }
+  let saved=prefixes.get(key)||new Uint8Array()
+  const off=saved.length
+  const response=await net(url,off?{...init,headers:{Range:'bytes='+off+'-'}}:init)
+  if(!response.ok)return response
+  if(response.status===206){
+    const match=/^bytes (\d+)-(\d+)\/(\d+)$/.exec(response.headers.get('Content-Range')||'')
+    if(!match||+match[1]!==off||+match[2]+1!==+match[3]||+match[3]>196608){
+      prefixes.delete(key);await response.body.cancel();throw Error('Invalid range')
+    }
+  }else saved=new Uint8Array()
+  const reader=response.body.getReader()
+  return new Response(new ReadableStream({
+   async start(ctrl){
+    const bytes=new Uint8Array(196608)
+    let n=saved.length
+    if(n){bytes.set(saved);ctrl.enqueue(saved)}
+    try{
+     for(;;){
+      const {done,value}=await reader.read()
+      if(done)break
+      if(value.length+n>bytes.length){n=0;throw Error('Oversize block')}
+      bytes.set(value,n);n+=value.length;ctrl.enqueue(value)
+     }
+     prefixes.delete(key)
+     const b=bytes.slice(0,n)
+     if(await sha(b)!==key){n=0;throw Error('Corrupted block')}
+     if(store)store.put(url,new Response(b)).catch(()=>{})
+     ctrl.close()
+    }catch(e){
+      if(n&&n<bytes.length)prefixes.set(key,bytes.slice(0,n))
+      else prefixes.delete(key)
+      ctrl.error(e)
+    }
+   }
+  }))
+ }
+})()
+</script><script src="../../kaopu-load-3f1e2f18d7f320ac.js"></script><script defer src="/project-nav.js" data-home="/#tools/wood/halls-and-frames"></script></head>
+<body>
+<main>
+  <section id="displays">
+    <article id="reference" hidden><canvas id="source" aria-label="图 27-2 原站三维原件" tabindex="0"></canvas><small>原站 · 图 27-2 完整木构</small></article>
+    <article><canvas id="model" aria-label="亭榭攒尖函数装配" tabindex="0"></canvas><small>靠谱 · 函数装配</small></article>
+    <output id="loading">读取图 27 构架…</output>
+  </section>
+  <section id="tools">
+    <button id="reset">复位</button><button hidden disabled id="compare" aria-pressed="false">原件对照</button>
+    <select id="angle" aria-label="视角"><option value="iso">整体透视</option><option value="front">正面</option><option value="side">侧面</option><option value="rear">背面</option><option value="bottom">仰看</option><option value="top">俯看</option></select>
+    <select id="color" aria-label="材质"><option value="wood-8">分材显色</option><option value="wood-6">红木风格</option><option value="wood-7">金丝楠风格</option><option value="wood-3">暖棕木</option><option value="wood-2">浅细纹</option><option value="source">原站统一色</option><option value="gray">灰模检查</option></select>
+    <button id="change">换木纹</button><span id="count"></span>
+  </section>
+  <nav id="steps" aria-label="分步搭建"><button id="play">从头演示</button></nav>
+</main>
+<footer><strong id="file"></strong><p>拖动旋转，右键平移，滚轮推拉。十字方向键旋转，Home 复位。两侧使用相同镜头，原档保留收尖木构和开边，未附完整瓦面与台基。</p>
+<p>分步与材质仅按结构作释读。木色使用 Wood Mother V26 配方。27-4 与 27-2 为同一份形体，27-1 另有剖切片。</p></footer>
+<script type="module" src="./workbench.mjs"></script>
+</body></html>

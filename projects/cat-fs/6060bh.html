@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>CAT 6060 BH · Kaopu</title>
+<link rel="icon" href="assets/kaopu.svg">
+<link rel="stylesheet" href="assets/scope.css">
+<script>(()=>{
+ const net=window.fetch.bind(window)
+ const cache=Promise.resolve().then(()=>caches.open('kaopu-cat-fs-sha256-v1')).catch(()=>null)
+ const prefixes=new Map()
+ const sha=async a=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),x=>x.toString(16).padStart(2,'0')).join('')
+ window.fetch=async(input,init={})=>{
+  const url=new URL(input instanceof Request?input.url:input,location.href)
+  const key=url.pathname.match(/^\/games\/cat-fs\/kp-data\/([a-f0-9]{64})\.bin$/)?.[1]
+  if(!key||url.origin!==location.origin||init.method&&init.method!=='GET')return net(input,init)
+  const store=await cache
+  if(store&&init.cache!=='reload'){
+    try{
+     const hit=await store.match(url)
+     if(hit){
+      const b=await hit.arrayBuffer()
+      if(await sha(b)===key)return new Response(b)
+      await store.delete(url)
+     }
+    }catch{}
+  }
+  let saved=prefixes.get(key)||new Uint8Array()
+  const off=saved.length
+  const response=await net(url,off?{...init,headers:{Range:'bytes='+off+'-'}}:init)
+  if(!response.ok)return response
+  if(response.status===206){
+    const match=/^bytes (\d+)-(\d+)\/(\d+)$/.exec(response.headers.get('Content-Range')||'')
+    if(!match||+match[1]!==off||+match[2]+1!==+match[3]||+match[3]>196608){
+      prefixes.delete(key);await response.body.cancel();throw Error('Invalid range')
+    }
+  }else saved=new Uint8Array()
+  const reader=response.body.getReader()
+  return new Response(new ReadableStream({
+   async start(ctrl){
+    const bytes=new Uint8Array(196608)
+    let n=saved.length
+    if(n){bytes.set(saved);ctrl.enqueue(saved)}
+    try{
+     for(;;){
+      const {done,value}=await reader.read()
+      if(done)break
+      if(value.length+n>bytes.length){n=0;throw Error('Oversize block')}
+      bytes.set(value,n);n+=value.length;ctrl.enqueue(value)
+     }
+     prefixes.delete(key)
+     const b=bytes.slice(0,n)
+     if(await sha(b)!==key){n=0;throw Error('Corrupted block')}
+     if(store)store.put(url,new Response(b)).catch(()=>{})
+     ctrl.close()
+    }catch(e){
+      if(n&&n<bytes.length)prefixes.set(key,bytes.slice(0,n))
+      else prefixes.delete(key)
+      ctrl.error(e)
+    }
+   }
+  }))
+ }
+})()
+</script><script src="kaopu-load-66ac20ddec116f20.js"></script><script defer src="/project-nav.js" data-home="/#tools/metal/excavators"></script><script type="text/javascript" src="./boot.js"></script><style>header{padding-left:114px!important}#measure{display:none!important}body{grid-template-columns:minmax(0,1fr)}main,header,footer{min-width:0}@media(max-width:780px){body:has(#dock){grid-template-rows:54px minmax(0,1fr) auto}#dock button{min-height:44px!important}#dock{height:50px!important}header .telemetry{display:none}.stamp{top:8px!important}}.bytes{display:none!important}canvas{touch-action:none}@media(max-width:700px){header{overflow:auto!important}select{max-width:90vw}}</style></head>
+<body>
+<header class="topBar">
+  <div class="brandGroup"><img src="assets/kaopu.svg" width="28" height="23" alt="靠譜 ｜ KAOPU"><i></i><span title="卡特彼勒 ｜ Caterpillar" class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46.106995 27.901978" role="img" aria-label="CAT">
+  <title>CAT mark from Caterpillar AEHQ7094-01, page 32</title>
+  <desc>Original brochure four-fill silhouette, single ink. Exact machine film size, colors and placement are separate.</desc>
+  <path id="C" fill="#fff" fill-rule="nonzero" d="M 13.200989 23.296997 C 14.255005 22.419983 14.434998 21.330994 14.434998 20.356995 L 14.434998 16.257996 L 8.711975 16.257996 L 8.711975 21.81897 C 8.711975 22.614014 8.067017 23.258972 7.27301 23.258972 C 6.477966 23.258972 5.888 22.614014 5.888 21.81897 L 5.888 6.062988 C 5.888 5.268005 6.477966 4.624023 7.27301 4.624023 C 8.067017 4.624023 8.711975 5.268005 8.711975 6.062988 L 8.711975 11.658997 L 14.427979 11.658997 L 14.427979 5.85498 C 14.427979 2.646973 12.33197 0.007019 7.224976 0.0 C 1.981995 0.0 0.0 2.653015 0.0 5.859985 L 0.0 22.309998 C 0.0 25.48999 2.523987 27.895996 5.752014 27.895996 L 7.524963 27.895996 L 13.200989 23.296997 Z" />
+  <path id="T" fill="#fff" fill-rule="nonzero" d="M 35.762024 23.941956 L 35.762024 5.863953 L 31.814026 5.863953 L 31.814026 0.537964 L 46.106995 0.537964 L 46.106995 5.863953 L 42.138 5.863953 L 42.138 27.862976 L 40.445007 27.862976 L 35.762024 23.941956 Z" />
+  <path id="triangle" fill="#ffcd11" fill-rule="nonzero" d="M 38.322021 27.901978 L 24.403992 16.23999 L 9.979004 27.901978 L 38.322021 27.901978 Z" />
+  <path id="A" fill="#fff" fill-rule="nonzero" d="M 22.86499 13.093994 L 24.406982 5.21698 L 25.940002 13.093994 L 22.86499 13.093994 Z M 28.377014 0.56897 L 20.401978 0.56897 L 15.757019 21.411011 L 24.406982 14.430969 L 33.427002 21.987976 L 28.377014 0.56897 Z" />
+</svg></span><i></i></div>
+  <nav id="models" aria-label="卡特彼勒液压矿铲配置"><button data-code="6060" title="6060 正铲 · TriPower" aria-pressed="false">6060 FS</button><button data-code="6060bh" title="6060 反铲 · 10.5 m 动臂" aria-pressed="false">6060 BH</button><button data-code="6090" title="6090 正铲 · TriPower" aria-pressed="false">6090 FS</button></nav>
+  <div class="topMeta">
+    <output id="speed" aria-label="行走速度及状态">0.00 km/h · 停车</output>
+    <output id="fps" aria-label="实际渲染帧率" title="按当前三维画面实际渲染计数。静止时按需重绘。">— FPS</output>
+    <span class="bytes">入口 ｜ Entry <b>3.386 KB</b></span>
+    <span class="bytes">完整離線 ｜ Offline <b>2847.866 KB</b></span>
+  </div>
+</header>
+<div id="host"></div>
+<div id="splash" role="status"><div class="loadSymbol"></div><h1 id="state">CAT FS</h1><p id="detail">正在載入離線工作台 ｜ Loading offline workbench</p><button id="retry" hidden>重新載入 ｜ Reload</button></div>
+<script>window.preset="6060bh";window.FS_SIZES={"6060":164385,"6090":2039727,"runtime":538664}</script>
+<script src="assets/studio.js"></script>
+<script>localize()</script></body>
+</html>

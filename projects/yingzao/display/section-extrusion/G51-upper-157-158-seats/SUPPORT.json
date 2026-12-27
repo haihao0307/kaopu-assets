@@ -1,0 +1,72 @@
+{
+  "schema": "kaopu.001-upper-157-158-shared-seat/1",
+  "sourceChartKeys": [
+    "raised asymmetric slot end/0",
+    "raised asymmetric slot end/1",
+    "raised asymmetric slot end/2",
+    "raised asymmetric slot end/3",
+    "raised asymmetric slot cheek/4",
+    "raised asymmetric slot cheek/5"
+  ],
+  "families": [
+    {
+      "prototype": 0,
+      "sourceGroups": [
+        1227,
+        1229,
+        9266,
+        9268,
+        1228,
+        2625,
+        3651,
+        4635,
+        5864,
+        6854,
+        7871,
+        9267
+      ],
+      "accepted": [],
+      "maximumUnsupportedAreaPerPerimeter": 0.0,
+      "reusedByFunction": {}
+    },
+    {
+      "prototype": 157,
+      "sourceGroups": [
+        1227,
+        1229,
+        9266,
+        9268
+      ],
+      "accepted": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "maximumUnsupportedAreaPerPerimeter": 1.2135689108638396e-05,
+      "reusedByFunction": {
+        "raised asymmetric slot end": 4,
+        "raised asymmetric slot cheek": 2
+      }
+    },
+    {
+      "prototype": 158,
+      "sourceGroups": [
+        1228,
+        2625,
+        3651,
+        4635,
+        5864,
+        6854,
+        7871,
+        9267
+      ],
+      "accepted": [],
+      "maximumUnsupportedAreaPerPerimeter": 0.0,
+      "reusedByFunction": {}
+    }
+  ],
+  "tolerance": 0.0014597851550206542
+}

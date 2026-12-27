@@ -1,0 +1,28 @@
+{
+  "schema": "kaopu.001.tail109-local-datum/1",
+  "outerCrownDepth": 0.3769,
+  "originalCrownDepth": 0.377741,
+  "originalWidth": 3.937,
+  "width": 3.9370079,
+  "references": [
+    {
+      "groups": [
+        9597
+      ],
+      "delta": -1.2054507015951137e-05
+    },
+    {
+      "groups": [
+        897,
+        898
+      ],
+      "delta": 6.584147961353834e-06
+    },
+    {
+      "groups": [
+        9598
+      ],
+      "delta": 1.4342862701956214e-05
+    }
+  ]
+}

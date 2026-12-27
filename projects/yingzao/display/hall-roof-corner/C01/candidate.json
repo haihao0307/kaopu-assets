@@ -1,0 +1,91 @@
+{
+  "schema": "kaopu.arc-wedge-candidate/1",
+  "status": "research candidate; native/GPU/face coverage not yet validated",
+  "parameters": {
+    "radius": 1887.3393073926038,
+    "angleStart": -1.6613387039474634,
+    "angleStep": 0.006808984354662058,
+    "segments": 12,
+    "center": [
+      99.20577463328839,
+      1884.4779212235042
+    ],
+    "bottom": [
+      -71.44502589446142,
+      -1.036058463367801
+    ],
+    "depth": 3.9370126699803456
+  },
+  "sourceFrame": {
+    "origin": [
+      190.77059500558036,
+      711.7073495047433,
+      319.56324768066406
+    ],
+    "axes": [
+      [
+        0.9999999994202635,
+        -3.4051028017914984e-05,
+        -2.3641938669479907e-08
+      ],
+      [
+        3.308722450212111e-24,
+        -0.000694308934184493,
+        0.9999997589675229
+      ],
+      [
+        3.405103622532059e-05,
+        0.9999997583877865,
+        0.0006943089337819768
+      ]
+    ],
+    "units": null
+  },
+  "sourceEvidence": {
+    "fitGroup": 1031,
+    "fitArcStations": [
+      0,
+      6,
+      12
+    ],
+    "otherSourceGroups": [
+      1033,
+      9464,
+      9462
+    ],
+    "sourceSHA256": "db9c15f438a1be17de1133f5c11895a869ea511188698ba0a2df25b46e180dc0"
+  },
+  "placements": [
+    {
+      "sourceGroup": 1031,
+      "operation": "identity"
+    },
+    {
+      "sourceGroup": 1033,
+      "operation": "translation",
+      "translation": [
+        0.03772408621654222,
+        -600.39561353411,
+        0.023730686732733375
+      ]
+    },
+    {
+      "sourceGroup": 9464,
+      "operation": "reflect-x",
+      "offset": 1221.6714363098145
+    },
+    {
+      "sourceGroup": 9462,
+      "operation": "translation-then-reflect-x",
+      "translation": [
+        0.03772408621654222,
+        -600.39561353411,
+        0.023730686732733375
+      ],
+      "offset": 1221.6714096069336
+    }
+  ],
+  "physicalName": null,
+  "physicalConnections": null,
+  "complete": false
+}

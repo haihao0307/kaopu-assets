@@ -1,0 +1,196 @@
+<!doctype html><html lang="zh-HK"><head><script>(()=>{
+ const net=window.fetch.bind(window)
+ const cache=Promise.resolve().then(()=>caches.open('kaopu-hk-transit-sha256-v1')).catch(()=>null)
+ const prefixes=new Map()
+ const sha=async a=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),x=>x.toString(16).padStart(2,'0')).join('')
+ window.fetch=async(input,init={})=>{
+  const url=new URL(input instanceof Request?input.url:input,location.href)
+  const key=url.pathname.match(/^\/games\/hk-transit\/kp-data\/([a-f0-9]{64})\.bin$/)?.[1]
+  if(!key||url.origin!==location.origin||init.method&&init.method!=='GET')return net(input,init)
+  const store=await cache
+  if(store&&init.cache!=='reload'){
+    try{
+     const hit=await store.match(url)
+     if(hit){
+      const b=await hit.arrayBuffer()
+      if(await sha(b)===key)return new Response(b)
+      await store.delete(url)
+     }
+    }catch{}
+  }
+  let saved=prefixes.get(key)||new Uint8Array()
+  const off=saved.length
+  const response=await net(url,off?{...init,headers:{Range:'bytes='+off+'-'}}:init)
+  if(!response.ok)return response
+  if(response.status===206){
+    const match=/^bytes (\d+)-(\d+)\/(\d+)$/.exec(response.headers.get('Content-Range')||'')
+    if(!match||+match[1]!==off||+match[2]+1!==+match[3]||+match[3]>196608){
+      prefixes.delete(key);await response.body.cancel();throw Error('Invalid range')
+    }
+  }else saved=new Uint8Array()
+  const reader=response.body.getReader()
+  return new Response(new ReadableStream({
+   async start(ctrl){
+    const bytes=new Uint8Array(196608)
+    let n=saved.length
+    if(n){bytes.set(saved);ctrl.enqueue(saved)}
+    try{
+     for(;;){
+      const {done,value}=await reader.read()
+      if(done)break
+      if(value.length+n>bytes.length){n=0;throw Error('Oversize block')}
+      bytes.set(value,n);n+=value.length;ctrl.enqueue(value)
+     }
+     prefixes.delete(key)
+     const b=bytes.slice(0,n)
+     if(await sha(b)!==key){n=0;throw Error('Corrupted block')}
+     if(store)store.put(url,new Response(b)).catch(()=>{})
+     ctrl.close()
+    }catch(e){
+      if(n&&n<bytes.length)prefixes.set(key,bytes.slice(0,n))
+      else prefixes.delete(key)
+      ctrl.error(e)
+    }
+   }
+  }))
+ }
+})()
+</script><script src="kaopu-load-5722de1f7be46ec7.js"></script><script defer src="/project-nav.js" data-home="/#tools/metal/hk-buses"></script><script src="./shared/start.js" data-kind="road" data-query="type=aau" data-sub="hk-buses"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="./shared/kaopu-logo.svg"><title>KMB 211 · AAU · Kaopu</title><style>
+*{box-sizing:border-box}body{display:grid;grid-template-rows:44px 1fr auto;height:100dvh;margin:0;font:14px system-ui;color:white;background:#393e45}
+header,footer,section{display:flex;align-items:center;gap:10px;padding:5px 13px;white-space:nowrap;overflow:auto}header{background:#20272c}header img{width:29px}#name{border-left:1px solid #78838a;padding-left:12px}#state{margin-left:auto}#fps{color:#93e1cb;border:1px solid #427770;padding:3px 10px;border-radius:4px}#view{position:relative;min-height:0}canvas{position:absolute;top:0;left:0}aside{position:absolute;bottom:9px;left:13px;right:13px;pointer-events:none}span{background:#20272ccc;padding:5px;border-radius:4px}#px{float:right}footer{background:#e6edef;display:block}section{padding:3px;gap:5px}button,select,a{font:inherit;text-decoration:none;color:#1a3544;background:white;border:1px solid #b8c7ce;padding:5px 10px;border-radius:5px;text-align:center;cursor:pointer}button:hover,.sel,#demo{background:#0d6966;color:white}#demo.sel{background:#ac4e24}small{font-size:12px}
+body header #homeFleet{display:inline-flex!important;align-items:center;justify-content:center;height:31px;flex:none;margin-left:0;padding:0 10px;background:#254946!important;color:#e1fff6!important;border:1px solid #56867e!important;border-radius:5px;font:650 13px system-ui;white-space:nowrap;text-decoration:none}
+body header #homeFleet:hover{background:#106e68!important}
+body header select:not([hidden]){background:#303b44;color:white;border:1px solid #586874;border-radius:4px;font:600 13px system-ui;height:30px;max-width:min(230px,27vw);min-width:72px}
+body header{box-sizing:border-box;max-width:100vw;overflow:hidden!important;min-width:0}
+body header .topMeta{margin-left:auto;flex:none}
+body header #homeFleet{margin-inline-start:0}
+@media(max-width:1260px){body header .dockSizeHint,body header #bytes,body header .topMeta .size,body header small{display:none!important}body header .fleetTabs,body header .fleetNav{display:none!important}}
+@media(max-width:810px){body header,body header.topBar{padding:0 5px!important;gap:6px!important}body header .brandMarks,body header .brandEmblem,body header .solo,body header .topSep,body header #name,body header #driveStatus,body header #state{display:none!important}body header #homeFleet{font-size:11px;padding:0 6px}body header #liverySelect{max-width:38vw}}
+@media(max-width:530px){body header #fps,body header #topFps,body header .topMeta,body header .brandGroup>*:not(img){display:none!important}body header #homeFleet{margin-left:auto}}
+header #type{margin-right:auto}header #name{font-size:13px}header #state{margin-left:auto}#ka-sound span,#ka-sheet span{background:none;padding:0}#ka-sheet{bottom:auto}section{max-width:100vw}body{grid-template-columns:minmax(0,1fr)}</style><link rel="stylesheet" href="styles/bus/assets/fleet-panel.css"><style data-hk-header="09">body header :is(a,select):focus-visible{outline:2px solid #ffca28;outline-offset:-3px}
+body :is(#bottomDock,footer,section,div) button:is(#fullDemo,#demo,[data-cmd=demo]){
+ background:#ffc94a!important;color:#241b06!important;border:1px solid #a56408!important;
+ font-weight:750!important;box-shadow:inset 0 1px 0 #ffe39b}
+body :is(#bottomDock,footer,section,div) button:is(#fullDemo,#demo,[data-cmd=demo]):hover{background:#ffdd82!important;color:#241b06!important}
+body :is(#bottomDock,footer,section,div) button:is(#fullDemo,#demo,[data-cmd=demo]):is([aria-pressed=true],.sel){
+ background:#9d3808!important;color:white!important;border-color:#652100!important;box-shadow:inset 0 -3px #ffab55}
+body :is(#bottomDock,footer,section,div) button:is(#fullDemo,#demo,[data-cmd=demo]):focus-visible{outline:3px solid #166494;outline-offset:1px}
+body[data-car=police] button[data-cmd=demo]{white-space:normal!important}
+body :is(#bottomDock,footer,section,div) button:is(#fullDemo,#demo,[data-cmd=demo]) small{color:inherit!important}
+
+body footer #ka-sound #ka-toggle{width:128px!important;justify-content:center}
+@media(min-width:760px) and (max-width:1740px){
+ body footer section{flex-wrap:wrap;white-space:normal;overflow:visible;gap:4px;justify-content:flex-start}
+ body footer section button{padding:4px 7px;font-size:13px;white-space:nowrap}
+}
+@media(max-width:1260px){
+ body{grid-template-rows:auto minmax(0,1fr) auto}
+ body header{min-height:44px;flex-wrap:wrap;overflow:visible!important;row-gap:4px!important;padding-block:5px!important}
+ body header #type{width:max-content;max-width:none;flex:none}
+ body header #homeFleet{margin-inline-start:auto}
+}</style><style data-fleet-cinema>
+/* Retain the application's state and layout. Only the WebGL surface is presented. */
+html.hk-cinema,html.hk-cinema body{overflow:hidden!important;height:100%!important}
+html.hk-cinema body *{visibility:hidden!important;pointer-events:none!important}
+html.hk-cinema body *::before,html.hk-cinema body *::after{visibility:hidden!important}
+html.hk-cinema body .app,html.hk-cinema body .stageSplit,html.hk-cinema body [data-screen32]{
+ position:fixed!important; inset:0!important; width:100%!important; height:100%!important;
+ max-width:none!important; max-height:none!important; min-height:0!important; min-width:0!important;
+ margin:0!important; padding:0!important; border:0!important; transform:none!important;
+ box-sizing:border-box!important; display:block!important; overflow:hidden!important; z-index:2147483646!important
+}
+html.hk-cinema body [data-screen32] canvas[data-scene32]{
+ display:block!important; visibility:visible!important; pointer-events:auto!important;
+ position:absolute!important; inset:0!important; width:100%!important; height:100%!important;
+ margin:0!important; border:none!important; outline:none!important; cursor:none!important;
+ touch-action:none!important; z-index:2147483647!important
+}
+</style>
+<script data-fleet-cinema>
+(()=>{
+ const root=document.documentElement,trigger='#fullDemo,#demo,button[data-cmd="demo"]';
+ const hint='示範中按 Esc 或點一下畫面退出 · Esc or tap to exit';
+ let button,canvas,screen,playing=false,focusOnReturn=false;
+ function layout(){
+   window.dispatchEvent(new Event('resize'));
+ }
+ function sync(){
+   const active=button.isConnected&&(button.classList.contains('sel')||button.getAttribute('aria-pressed')==='true');
+   if(active===playing)return;
+   if(active){
+     canvas=document.querySelector('#viewport canvas,#stage canvas,#view canvas');
+     if(!canvas)return;
+     screen=canvas.closest('#viewport,#stage,#view');
+     focusOnReturn=document.activeElement===button;
+     screen.setAttribute('data-screen32','');
+     canvas.setAttribute('data-scene32','');
+   } else {
+     screen.removeAttribute('data-screen32');
+     canvas.removeAttribute('data-scene32');
+   }
+   playing=active;
+   root.classList.toggle('hk-cinema',active);
+   layout();
+   if(!playing&&focusOnReturn)button.focus({preventScroll:true});
+ }
+ function attach(){
+   const b=document.querySelector(trigger);
+   if(!b||b===button)return;
+   button=b;
+   button.title=hint;
+   button.setAttribute('aria-description',hint);
+   new MutationObserver(sync).observe(b,{attributes:true,attributeFilter:['aria-pressed','class']});
+   sync();
+ }
+ function exit(){
+   if(!playing)return;
+   const reset=document.querySelector('#reset,button[data-cmd="reset"]');
+   (reset||button).click();
+   sync();
+ }
+ // Some pages mount their complete controls only after inflating the model.
+ function ready(){
+   attach();
+   if(!button){
+     const watch=new MutationObserver(()=>{attach();if(button)watch.disconnect()});
+     watch.observe(document.body,{childList:true,subtree:true});
+   }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
+ window.addEventListener('keydown',e=>{
+   if(!playing||e.ctrlKey||e.metaKey||e.altKey)return;
+   if(e.key==='Escape'||e.key==='Enter'||e.key==='Tab'){
+     e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)exit();
+   }else if(e.code==='Space'){
+     e.preventDefault();e.stopImmediatePropagation();
+     const pause=document.querySelector('#demoPause,button[data-cmd="pause"]');
+     if(!e.repeat&&pause)pause.click();
+   }
+ },true);
+ // Block picking and the orbit control's start event on a tap used to leave the show.
+ for(const name of ['pointerdown','pointerup','mousedown','mouseup','click','wheel']){
+   window.addEventListener(name,e=>{
+     if(!playing||e.target!==canvas)return;
+     e.stopImmediatePropagation();
+     if(name==='click'){e.preventDefault();exit()}
+     if(name==='wheel')e.preventDefault();
+   },{capture:true,passive:false});
+ }
+ window.addEventListener('pageshow',()=>{if(button)sync()});
+})();
+</script>
+</head><body><header><img src="./shared/kaopu-logo.svg" alt="靠譜 / KaoPu"><b id="name"></b><select id="type"><option value="aau">單層低地台 / Low floor</option><option value="ck">高地台旅遊巴 / Coach</option><option value="wash">洗街車 / Street washer</option><option value="sweep">掃街車 / Road sweeper</option><option value="refuse">垃圾收集車 / Refuse truck</option></select><div id="state"></div><b id="fps">— FPS</b><small>入口 | Entry 12.643 KB　完整離線 | Offline 855.905 KB</small><a href="/#tools/metal/hk-buses" id="homeFleet">← 總工作台 / Hub</a></header><div id="view"><aside><span>車身研究 · 尺寸含估算 / Body study · estimated dimensions</span><span id="px"></span></aside></div><footer><section><button id="hopper">集塵箱尾門 / Hopper</button><button id="work" hidden>作業 / Work</button><button id="demo">▶ 整車示範 / Demo</button><button id="open">開門及艙蓋 / Access</button><button id="cut">移除車頂 / Cutaway</button><button id="drive">行駛 / Drive</button><button id="night">夜景 / Night</button><button>重設 / Reset</button><div role="group" aria-label="車輛聲效 / Audio" id="ka-sound" data-vehicle="enviro500" data-dark>
+        <button type="button" id="ka-toggle" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 5V5L7 10zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg><span id="ka-caption">開啟聲效 / Sound</span></button>
+        <button type="button" id="ka-horn" aria-pressed="false" aria-keyshortcuts="H" disabled>喇叭 / Horn <kbd>H</kbd></button>
+        <button type="button" id="ka-info" aria-expanded="false" aria-controls="ka-sheet" popovertarget="ka-sheet" disabled>聲學依據 / Sources</button>
+      </div></section><section><button data-cam="all">整車 / All</button><button data-cam="side">側面 / Side</button><button data-cam="rear">車尾 / Rear</button><button data-cam="entry">入口 / Entrance</button><button data-cam="nose">車頭細節 / Nose</button><button data-cam="tail">車尾細節 / Tail</button><button data-cam="wheel">後雙胎 / Twins</button><button data-cam="cab">駕駛位 / Cab</button><button data-cam="mirror">倒後鏡 / Mirror</button><button data-cam="salon">車廂 / Saloon</button><button data-cam="engine">動力總成 / Powertrain</button><button data-cam="valves">配水閥 / Valves</button><button data-cam="hvac">冷氣機組 / HVAC</button><button data-cam="roof">車頂 / Roof</button><button data-cam="below">車底 / Below</button><button data-cam="frame">車架 / Frame</button></section></footer><aside id="ka-sheet" popover="auto" aria-label="聲學依據 / Acoustic Sources">
+  <div class="ka-head">
+    <strong>柴油車聲效 / Diesel audio</strong>
+    <button type="button" popovertarget="ka-sheet" popovertargetaction="hide" aria-label="關閉 / Close">×</button>
+  </div>
+  <label class="ka-vol">聲效音量 / Volume<input type="range" min="0" max="100" value="65" id="ka-level"><span id="ka-value">65%</span></label>
+  <div class="ka-live">
+    <span id="ka-telemetry">等待車輛載入 / Waiting for vehicle…</span>
+    <span id="ka-last"></span>
+  </div>
+  <p>共用巴士合成聲效，車速與開門動作由模型驅動。引擎轉速及喇叭音調為估算。 / Shared synthesized bus sounds. Speed and door travel follow the model. RPM and horn tones are estimates.</p><span hidden id="ka-timbre"></span></aside><script defer src="./shared/fleet-sound.js"></script><script>(async()=>{await fleetLoad();})()</script></body></html>

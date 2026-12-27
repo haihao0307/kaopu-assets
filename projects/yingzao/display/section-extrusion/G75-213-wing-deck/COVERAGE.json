@@ -1,0 +1,80 @@
+{
+  "schema": "kaopu.001-cross-seat-213-wing-deck/1",
+  "sourceComplete": false,
+  "domains": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ]
+  ],
+  "maximumUnsupportedWidth": 1.5663560751419344e-05,
+  "maximumPriorOverlapWidth": 3.1191252265286817e-06,
+  "sourceGroups": [
+    1891,
+    1892,
+    1965,
+    1966,
+    8524,
+    8525,
+    8598,
+    8599
+  ],
+  "topCoverage": [
+    {
+      "sourceGroup": 1891,
+      "topRecords": 37,
+      "previouslyUncoveredTopRecords": 5,
+      "maximumTopResidualWidth": 3.9303705049520665e-05
+    },
+    {
+      "sourceGroup": 1892,
+      "topRecords": 37,
+      "previouslyUncoveredTopRecords": 5,
+      "maximumTopResidualWidth": 3.9302699303084e-05
+    },
+    {
+      "sourceGroup": 1965,
+      "topRecords": 39,
+      "previouslyUncoveredTopRecords": 5,
+      "maximumTopResidualWidth": 3.216587433220243e-05
+    },
+    {
+      "sourceGroup": 1966,
+      "topRecords": 38,
+      "previouslyUncoveredTopRecords": 5,
+      "maximumTopResidualWidth": 3.9143943154619455e-05
+    },
+    {
+      "sourceGroup": 8524,
+      "topRecords": 38,
+      "previouslyUncoveredTopRecords": 5,
+      "maximumTopResidualWidth": 2.949975018290777e-05
+    },
+    {
+      "sourceGroup": 8525,
+      "topRecords": 38,
+      "previouslyUncoveredTopRecords": 5,
+      "maximumTopResidualWidth": 3.5723492071937264e-05
+    },
+    {
+      "sourceGroup": 8598,
+      "topRecords": 38,
+      "previouslyUncoveredTopRecords": 5,
+      "maximumTopResidualWidth": 2.9499724568242e-05
+    },
+    {
+      "sourceGroup": 8599,
+      "topRecords": 38,
+      "previouslyUncoveredTopRecords": 5,
+      "maximumTopResidualWidth": 3.3934468336240744e-05
+    }
+  ]
+}

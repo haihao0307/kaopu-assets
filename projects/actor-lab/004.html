@@ -1,0 +1,1974 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><script>(()=>{
+ const net=window.fetch.bind(window)
+ const cache=Promise.resolve().then(()=>caches.open('kaopu-actor-lab-sha256-v1')).catch(()=>null)
+ const prefixes=new Map()
+ const sha=async a=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),x=>x.toString(16).padStart(2,'0')).join('')
+ window.fetch=async(input,init={})=>{
+  const url=new URL(input instanceof Request?input.url:input,location.href)
+  const key=url.pathname.match(/^\/games\/actor-lab\/kp-data\/([a-f0-9]{64})\.bin$/)?.[1]
+  if(!key||url.origin!==location.origin||init.method&&init.method!=='GET')return net(input,init)
+  const store=await cache
+  if(store&&init.cache!=='reload'){
+    try{
+     const hit=await store.match(url)
+     if(hit){
+      const b=await hit.arrayBuffer()
+      if(await sha(b)===key)return new Response(b)
+      await store.delete(url)
+     }
+    }catch{}
+  }
+  let saved=prefixes.get(key)||new Uint8Array()
+  const off=saved.length
+  const response=await net(url,off?{...init,headers:{Range:'bytes='+off+'-'}}:init)
+  if(!response.ok)return response
+  if(response.status===206){
+    const match=/^bytes (\d+)-(\d+)\/(\d+)$/.exec(response.headers.get('Content-Range')||'')
+    if(!match||+match[1]!==off||+match[2]+1!==+match[3]||+match[3]>196608){
+      prefixes.delete(key);await response.body.cancel();throw Error('Invalid range')
+    }
+  }else saved=new Uint8Array()
+  const reader=response.body.getReader()
+  return new Response(new ReadableStream({
+   async start(ctrl){
+    const bytes=new Uint8Array(196608)
+    let n=saved.length
+    if(n){bytes.set(saved);ctrl.enqueue(saved)}
+    try{
+     for(;;){
+      const {done,value}=await reader.read()
+      if(done)break
+      if(value.length+n>bytes.length){n=0;throw Error('Oversize block')}
+      bytes.set(value,n);n+=value.length;ctrl.enqueue(value)
+     }
+     prefixes.delete(key)
+     const b=bytes.slice(0,n)
+     if(await sha(b)!==key){n=0;throw Error('Corrupted block')}
+     if(store)store.put(url,new Response(b)).catch(()=>{})
+     ctrl.close()
+    }catch(e){
+      if(n&&n<bytes.length)prefixes.set(key,bytes.slice(0,n))
+      else prefixes.delete(key)
+      ctrl.error(e)
+    }
+   }
+  }))
+ }
+})()
+</script><script src="kaopu-load-1d7f9c9f11858f12.js"></script><script defer src="/project-nav.js" data-home="/#tools/people"></script><script>try{document.documentElement.lang=localStorage.getItem("kaopu.language")==="zh-Hant"?"zh-Hant":"en"}catch{document.documentElement.lang="en"}</script>
+<style>html:lang(en) #notice.starting[hidden]::before{content:"Preparing character…" !important}
+@media(pointer:coarse){html:lang(en) #notice:has(.loading-look):not(:has(#retry:not([hidden])))::after{content:"Drag to rotate · Pinch to zoom" !important}}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>004</title>
+  <link rel="icon" href="data:,">
+
+
+
+
+<style>#hair-controls.show-facial #hair-options,#hair-controls.show-facial #hair-status,#hair-controls.show-facial > :not(#groom-tabs):not(#stage-facial){display:none!important}
+#groom-tabs,.g-actions{display:flex;gap:5px}
+#groom-tabs{margin-bottom:9px}
+#groom-tabs button,#stage-facial button{flex:1;background:#ffffff0e;border:1px solid #ffffff28;color:#f3f3ec;padding:7px 1px;border-radius:6px;font:inherit;font-size:13px;cursor:pointer}
+#groom-tabs button[aria-pressed=true],#stage-facial button:hover:not(:disabled){background:#57654a;border-color:#b5cf94}
+#stage-facial button:disabled{opacity:.46;cursor:default}
+#groom-fields label{display:grid;grid-template-columns:40px 1fr 42px;gap:7px;align-items:center;min-height:37px;font-size:13px;color:#f0f1ed}
+#groom-fields input,#groom-fields select{min-width:0;width:100%;accent-color:#c5d79a}
+#groom-fields select,#groom-fields input[type=color]{grid-column:2/-1;background:#303532;color:#fff;border:1px solid #ffffff44;border-radius:5px;padding:4px}
+#groom-fields output{text-align:right;font-variant-numeric:tabular-nums}
+#groom-info,#beard-summary{font-size:12px;line-height:1.5;color:#c8cdd1;margin:7px 2px}
+#groom-info:empty,#beard-summary:empty{display:none}
+.g-actions{margin-top:9px}
+#groom-fields .g-link{display:flex;gap:7px}
+#groom-fields .g-link input{width:auto}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+:root {
+  font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  color: #edf0f0;
+  background: #111415;
+  color-scheme: dark;
+  font-synthesis: none;
+  --panel: #171b1d;
+  --line: #313739;
+  --subtle: #a1a9a9;
+  --accent: #b4bde3;
+}
+
+body { margin: 0; }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button, canvas { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, select:focus-visible, canvas:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.page {
+  width: min(1800px, calc(100% - 64px));
+  min-height: 620px;
+  height: 100dvh;
+  margin-inline: auto;
+  padding: 22px 0 28px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 19px;
+}
+
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 47px;
+}
+
+.brand, .subject { display: flex; gap: 12px; align-items: center; }
+.mark {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #6f6c63;
+  border-radius: 50%;
+}
+.mark::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+}
+.mark::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+h1 {
+  font-size: 26px;
+  font-weight: 640;
+  letter-spacing: .03em;
+  margin: 0;
+}
+.subject { gap: 10px; }
+.subject label { font-size: 13px; color: var(--subtle); }
+.subject select, #export-appearance {
+  min-height: 39px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.subject select:hover, #export-appearance:not(:disabled):hover { border-color: #656d6c; }
+#export-appearance { white-space: nowrap; }
+#export-appearance:disabled { opacity: .55; cursor: default; }
+
+.workspace { min-height: 0; }
+.viewer {
+  --picker-inset: 13px;
+  --picker-width: 70px;
+  --picker-height: 38px;
+  --picker-gap: 7px;
+  --picker-step: calc(var(--picker-height) + var(--picker-gap));
+  position: relative;
+  min-width: 0;
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--panel);
+}
+.viewport { position: relative; background: #1e2224; min-height: 0; overflow: hidden; }
+#skin-picker { --picker-top: var(--picker-inset); }
+#lighting-picker { --picker-top: calc(var(--picker-inset) + var(--picker-step)); }
+#hair-picker { --picker-top: calc(var(--picker-inset) + 2 * var(--picker-step)); }
+#outfit-picker { --picker-top: calc(var(--picker-inset) + 3 * var(--picker-step)); }
+#makeup-picker { --picker-top: calc(var(--picker-inset) + 4 * var(--picker-step)); }
+.viewer:has(#makeup-picker:not([hidden])) { --last-picker: 4; }
+.adjustment-picker {
+  position: absolute;
+  inset: var(--picker-top) var(--picker-inset) 58px var(--picker-inset);
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--picker-gap);
+  pointer-events: none;
+}
+.adjustment-toggle, .adjustment-controls {
+  border: 1px solid #f5f5f533;
+  border-radius: 8px;
+  background: #181b1ded;
+  color: #e8e9e9;
+  pointer-events: auto;
+}
+.adjustment-toggle {
+  height: var(--picker-height);
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: var(--picker-width);
+  padding: 0;
+  font-size: 13px;
+}
+.adjustment-toggle svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.adjustment-toggle:hover, .adjustment-toggle[aria-expanded="true"] { background: #35383a; }
+.adjustment-controls {
+  width: min(272px, calc(100% - var(--picker-width) - var(--picker-gap)));
+  max-height: 100%;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px;
+  font-size: 12px;
+}
+.adjustment-controls fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.adjustment-controls fieldset:disabled { opacity: .55; }
+.adjustment-presets { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 4px; }
+.face-projection-options { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.adjustment-presets button, .lighting-heading button {
+  min-height: 29px;
+  padding: 3px 4px;
+  border: 1px solid #ffffff24;
+  border-radius: 5px;
+  background: #ffffff09;
+  white-space: nowrap;
+}
+.adjustment-presets button:hover, .lighting-heading button:hover { background: #ffffff19; }
+.adjustment-presets button[aria-pressed="true"] {
+  border-color: #ffffff69;
+  background: #ffffff24;
+  color: #fff;
+}
+.adjustment-section { display: grid; gap: 4px; padding-top: 10px; }
+.adjustment-section h2, .lighting-heading h2 { margin: 0 0 1px; font-size: 12px; font-weight: 620; color: #fff; }
+.adjustment-setting { display: grid; grid-template-columns: 56px minmax(0,1fr) 30px; gap: 7px; align-items: center; min-height: 24px; }
+.adjustment-setting input {
+  grid-area: 1 / 2;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  accent-color: #dededb;
+}
+.adjustment-setting output {
+  grid-area: 1 / 3;
+  text-align: right;
+  color: #b4bbbb;
+  font-variant-numeric: tabular-nums;
+}
+.adjustment-controls input:focus-visible,
+.lighting-scatter summary:focus-visible { outline: 2px solid #f4f4f4; outline-offset: 3px; }
+.lighting-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.lighting-heading button { min-height: 24px; padding-inline: 8px; }
+.lighting-presets { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.lighting-controls .adjustment-setting { grid-template-columns: 76px minmax(0,1fr) 30px; }
+.lighting-scatter { margin-top: 9px; padding-top: 8px; border-top: 1px solid #ffffff24; }
+.lighting-scatter summary { width: fit-content; padding-block: 2px; cursor: pointer; }
+.lighting-scatter .adjustment-section { padding-top: 5px; }
+.hair-controls {
+  --hair-thumb-width: calc(var(--picker-width) + 8px);
+  width: min(288px, calc(100% - var(--picker-width) - var(--picker-gap)));
+  padding: 8px;
+}
+#hair-options {
+  display: grid;
+  gap: 8px;
+}
+.hair-style {
+  display: grid;
+  grid-template-columns: var(--hair-thumb-width) minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+}
+.hair-style + .hair-style {
+  padding-top: 8px;
+  border-top: 1px solid #ffffff24;
+}
+.hair-settings {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+.hair-setting {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+}
+.hair-setting input {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  accent-color: #dededb;
+}
+.hair-setting input[type="color"] {
+  width: 36px;
+  max-width: 100%;
+  height: 23px;
+  padding: 2px;
+  border: 1px solid #ffffff45;
+  border-radius: 5px;
+  background: #ffffff09;
+  cursor: pointer;
+}
+.hair-dye-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  min-height: 24px;
+}
+.hair-dye-toggle input {
+  margin: 0;
+  accent-color: #dededb;
+}
+.hair-dye-fields {
+  display: grid;
+  gap: 3px;
+}
+.hair-setting input[type="number"] {
+  grid-column: 2 / -1;
+  max-width: 14ch;
+  padding: 3px 4px;
+  border: 1px solid #ffffff45;
+  border-radius: 5px;
+  color: inherit;
+  background: #ffffff09;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.hair-dye-fields button {
+  justify-self: start;
+  margin-left: calc(3em + 6px);
+}
+.hair-setting output {
+  min-width: 4.5ch;
+  text-align: right;
+  color: #b4bbbb;
+  font-variant-numeric: tabular-nums;
+}
+#hair-options button[data-hair] {
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #ffffff24;
+  border-radius: 6px;
+  background: #ffffff09;
+  color: #e8e9e9;
+}
+#hair-options button:hover, #hair-options button[aria-pressed="true"] {
+  border-color: #ffffff69;
+  background: #ffffff19;
+  color: #fff;
+}
+#hair-options button:disabled { cursor: default; opacity: .65; }
+#hair-options img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #1a1c1e;
+}
+#hair-options button[data-hair] span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 3px 2px;
+  background: #181b1de8;
+  font-size: 11px;
+  line-height: 1.15;
+}
+#hair-status { margin: 6px 2px 0; color: var(--subtle); }
+.outfit-controls {
+  width: min(320px, calc(100% - var(--picker-width) - var(--picker-gap)));
+  min-height: var(--picker-height);
+  padding: 9px;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+}
+.outfit-controls section:not([hidden]) {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #ffffff24;
+}
+.outfit-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.outfit-heading h2, .outfit-heading h3 { margin: 0; font-size: 12px; color: #fff; }
+.outfit-grid { display: grid; gap: 5px; grid-template-columns: repeat(3, minmax(0,1fr)); }
+.outfit-controls button {
+  min-width: 0;
+  min-height: 30px;
+  padding: 4px;
+  border: 1px solid #ffffff24;
+  border-radius: 5px;
+  background: #ffffff09;
+  color: #e8e9e9;
+}
+.outfit-controls button:hover { background: #ffffff19; }
+.outfit-controls button[aria-pressed="true"] {
+  border-color: #bacbd0;
+  background: #98b7bf39;
+  color: #fff;
+}
+.outfit-controls .wardrobe-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  text-align: center;
+  line-height: 1.2;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.wardrobe-card span { padding: 0 2px 2px; }
+.wardrobe-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  border-radius: 3px;
+  background: #282f33;
+}
+.outfit-categories .wardrobe-card img { aspect-ratio: 2 / 1; object-fit: cover; }
+.wardrobe-details {
+  margin-top: 8px;
+  padding: 0 6px;
+  border: 1px solid #ffffff24;
+  border-radius: 5px;
+  background: #ffffff06;
+}
+.wardrobe-details summary { min-height: 30px; padding: 6px 1px; cursor: pointer; }
+.wardrobe-details summary span { margin-left: 5px; color: var(--subtle); font-size: 11px; }
+.wardrobe-details[open] { padding-bottom: 6px; }
+#top-fabric-original { margin-top: 6px; }
+#top-fabric-parameters { margin-top: 6px; }
+.outfit-note { margin: 4px 1px; color: var(--subtle); }
+.outfit-controls select,
+.outfit-controls input[type="color"] {
+  min-height: 30px;
+  max-width: 100%;
+  border: 1px solid #ffffff2a;
+  border-radius: 5px;
+  background: #232729;
+  color: inherit;
+  font: inherit;
+}
+.outfit-controls select { padding: 3px 6px; }
+.outfit-controls fieldset.cargo-settings {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+}
+.cargo-settings input[type="color"] { width: 42px; padding: 2px; cursor: pointer; }
+.cargo-wear { display: flex; align-items: center; gap: 6px; }
+.cargo-wear input { width: 100%; min-width: 0; margin: 0; accent-color: #bdc9c9; }
+.cargo-wear output { min-width: 4ch; text-align: right; }
+.cargo-settings button { grid-column: 2; justify-self: start; }
+.outfit-controls .fabric-settings { grid-template-columns: auto minmax(0,1fr); }
+.cloth-gravity-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.helmet-appearance {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 32px auto;
+  align-items: center;
+  gap: 6px;
+}
+.helmet-colors { display: grid; grid-template-columns: repeat(9,minmax(0,1fr)); gap: 4px; margin-bottom: 6px; }
+.outfit-controls .helmet-swatch { min-height: 24px; padding: 2px; }
+.helmet-swatch span { display: block; height: 16px; border-radius: 3px; background: var(--helmet-swatch); }
+.helmet-appearance input[type="color"] { width: 100%; padding: 2px; cursor: pointer; }
+.helmet-white { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.helmet-white input { width: auto; margin: 0; accent-color: #dededb; }
+.makeup-controls #makeup-levels { margin-top: 10px; }
+.makeup-presets { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.makeup-presets button { display: grid; justify-items: center; gap: 4px; padding: 6px 3px; }
+.makeup-swatch { width: 21px; height: 9px; border-radius: 6px; background: #ac5968; }
+[data-makeup-preset="carpet"] .makeup-swatch { background: linear-gradient(90deg,#62474a 48%,#9b5a5e 52%); }
+[data-makeup-preset="rose-004"] .makeup-swatch { background: linear-gradient(90deg,#73635e 48%,#a3696c 52%); }
+[data-makeup-preset="tea"] .makeup-swatch { background: #bc8268; }
+[data-makeup-preset="berry"] .makeup-swatch { background: #8b3547; }
+#makeup-before[aria-pressed="true"] { background: #ffffff24; border-color: #ffffff69; }
+#makeup-before:disabled, .makeup-presets button:disabled { opacity: .45; cursor: default; }
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+canvas:active { cursor: grabbing; }
+canvas[data-panning] { cursor: move; }
+canvas:focus-visible { outline-offset: -4px; }
+.notice {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  background: #111415ad;
+  padding: 24px;
+  text-align: center;
+}
+.notice p { margin: 0 0 12px; max-width: 480px; font-size: 14px; }
+.notice button {
+  background: var(--panel);
+  border: 1px solid #666e6e;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+.toolbar {
+  position: absolute;
+  inset: auto var(--picker-inset) var(--picker-inset);
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+.toolbar button {
+  border: 1px solid #f5f5f533;
+  border-radius: 7px;
+  padding: 7px 12px;
+  min-height: 36px;
+  background: #181b1dc9;
+  font-size: 13px;
+  color: #e8e9e9;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+.toolbar button:hover, .toolbar button[aria-pressed="true"] {
+  color: #fff;
+  background: #353c3de8;
+  border-color: #f5f5f577;
+}
+.segments, .angles, .tools { display: flex; align-items: center; gap: 4px; }
+.tools button { padding-inline: 9px; }
+#fullscreen { display: flex; align-items: center; gap: 7px; }
+.fullscreen-icon {
+  width: 13px;
+  height: 13px;
+  border: 1px solid currentColor;
+  position: relative;
+}
+.fullscreen-icon::before, .fullscreen-icon::after {
+  content: "";
+  background: var(--panel);
+  position: absolute;
+}
+.fullscreen-icon::before { left: 3px; right: 3px; top: -2px; bottom: -2px; }
+.fullscreen-icon::after { top: 3px; bottom: 3px; left: -2px; right: -2px; }
+.viewer:fullscreen { border: 0; border-radius: 0; }
+.viewer.expanded { position: fixed; inset: 0; z-index: 10; border: 0; border-radius: 0; }
+
+@media (min-width: 1101px) {
+  .angles { margin-inline-end: auto; }
+}
+
+@media (max-width: 1100px) {
+  .page { width: calc(100% - 40px); }
+  .toolbar { gap: 5px; }
+  .toolbar button { padding-inline: 8px; }
+}
+
+@media (max-width: 813px) {
+  .page { width: calc(100% - 28px); height: auto; padding: 12px 0 24px; gap: 12px; }
+  h1 { font-size: 21px; }
+  .mark { width: 28px; height: 28px; }
+  .mark::after { inset: 10px; }
+  .brand { gap: 8px; }
+  .viewer { height: auto; grid-template-rows: auto; }
+  .viewer:fullscreen, .viewer.expanded { height: 100%; grid-template-rows: minmax(0, 1fr); }
+  .viewport { height: clamp(350px, 61svh, 670px); }
+  .viewer:fullscreen .viewport, .viewer.expanded .viewport { height: auto; }
+}
+
+@media (max-width: 640px) {
+  .viewer { --toolbar-clearance: 45px; }
+  .viewer:not(:fullscreen):not(.expanded) .adjustment-picker {
+    position: static;
+    display: block;
+  }
+  .viewer:not(:fullscreen):not(.expanded) .adjustment-toggle {
+    position: absolute;
+    top: var(--picker-top);
+    left: var(--picker-inset);
+    z-index: 3;
+  }
+  .viewer:not(:fullscreen):not(.expanded) .adjustment-controls {
+    width: 100%;
+    border-width: 1px 0 0;
+    border-radius: 0;
+  }
+  .viewer:not(:fullscreen):not(.expanded) .lighting-controls {
+    max-height: min(54svh, 410px);
+  }
+  .viewer:not(:fullscreen):not(.expanded) .outfit-controls {
+    width: min(320px, 100%);
+    max-height: min(54svh, 410px);
+  }
+  .viewer:not(:fullscreen):not(.expanded):has(.adjustment-controls:not([hidden])) .viewport {
+    height: clamp(265px, 40svh, 470px);
+    min-height: calc(var(--last-picker, 3) * var(--picker-step) + var(--picker-height) + 2 * var(--picker-inset) + var(--toolbar-clearance));
+  }
+}
+
+@media (max-width: 460px) {
+  .viewer { --picker-inset: 9px; --toolbar-clearance: 90px; }
+  .adjustment-picker { bottom: 100px; }
+  .masthead { flex-wrap: wrap; gap: 8px; }
+  .subject { margin-left: auto; gap: 7px; }
+  .subject label { display: none; }
+  .subject select, #export-appearance { min-height: 34px; padding-inline: 6px; font-size: 12px; }
+  .toolbar { flex-wrap: wrap; justify-content: space-between; }
+  .toolbar button { padding-inline: 7px; min-height: 38px; font-size: 12px; }
+  .tools button { padding-inline: 5px; }
+  .fullscreen-icon { display: none; }
+}
+
+@media (max-width: 360px) {
+  .viewer:is(:fullscreen, .expanded) .hair-setting:has(input[type="range"]) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 4px;
+  }
+  .viewer:is(:fullscreen, .expanded) .hair-setting input[type="range"] {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+  .viewer:is(:fullscreen, .expanded) .hair-setting output {
+    grid-area: 1 / 2;
+  }
+}
+
+
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+[hidden] { display: none !important; }
+body.role-workbench {
+  font-family: "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  color: #eceeed;
+  background: #171a20;
+  color-scheme: dark;
+}
+.role-workbench .page {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 0;
+}
+.masthead { display: none; }
+.role-workbench .viewer {
+  --accent: #c5d79a;
+  --picker-width: 100px;
+  --picker-height: 39px;
+  --picker-inset: 18px;
+  --role-picker-top: 72px;
+  height: 100dvh;
+  position: relative;
+  border: 0;
+  border-radius: 0;
+}
+.role-workbench .workspace { height: 100%; }
+.role-workbench .viewer > .viewport {
+  position: absolute;
+  inset: 0;
+  min-height: 0 !important;
+  height: auto !important;
+}
+.role-workbench #stage { position: absolute; inset: 0; width: 100%; height: 100%; }
+#lighting-picker { display: none !important; }
+#role-face-picker { --picker-top: var(--role-picker-top); }
+#role-body-picker { --picker-top: calc(var(--role-picker-top) + var(--picker-step)); }
+#skin-picker { --picker-top: calc(var(--role-picker-top) + 2 * var(--picker-step)); }
+#hair-picker { --picker-top: calc(var(--role-picker-top) + 3 * var(--picker-step)); }
+#outfit-picker { --picker-top: calc(var(--role-picker-top) + 4 * var(--picker-step)); }
+#makeup-picker { --picker-top: calc(var(--role-picker-top) + 5 * var(--picker-step)); }
+#role-motion-picker { --picker-top: calc(var(--role-picker-top) + 6 * var(--picker-step)); }
+#role-hair-physics-picker { --picker-top: calc(var(--role-picker-top) + 7 * var(--picker-step)); }
+.role-workbench .adjustment-controls { scrollbar-width: thin; }
+
+.npc-motion-controls {
+  width: min(345px, calc(100vw - 2 * var(--picker-inset) - 110px));
+  font-size: 13px;
+}
+.npc-motion-controls h2 { margin: 0; }
+.npc-motion-controls .shape-heading { justify-content: space-between; gap: 6px; }
+.npc-motion-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 10px; }
+.npc-motion-actions [aria-pressed="true"], .npc-primary,
+#role-cloth-physics-toggle[aria-pressed="true"] {
+  background: #343d2c;
+  border-color: #c5d79a80;
+}
+.npc-motion-form { display: grid; gap: 6px; margin-block: 10px; }
+.npc-motion-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 62px;
+  padding: 8px;
+  resize: vertical;
+  border: 1px solid #f3f4ea38;
+  border-radius: 7px;
+  background: #252930;
+  color: inherit;
+  font: inherit;
+}
+.npc-motion-form textarea:focus-visible { outline: 2px solid #c5d79a; outline-offset: 1px; }
+.npc-motion-form .npc-primary { justify-self: start; }
+.npc-key-hint, .npc-motion-parameters, .npc-motion-status { margin: 5px 0; color: #c8cdd1; }
+.npc-motion-status { min-height: 20px; }
+.npc-motion-status[data-error="true"] { color: #ffb5a8; }
+.hair-physics-controls {
+  width: min(320px, calc(100vw - 2 * var(--picker-inset) - 110px));
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.hair-physics-controls .shape-sliders { gap: 7px; }
+.hair-physics-controls .shape-slider { gap: 3px 8px; }
+.hair-physics-controls .shape-section { margin: 4px 0 0; }
+.hair-physics-controls h2 { margin: 0; font-size: 14px; }
+.hair-physics-status { margin: 5px 0 8px; color: #c8cdd1; font-size: 12px; line-height: 1.4; }
+.hair-physics-toggles { display: grid; gap: 5px; margin-bottom: 8px; }
+.hair-physics-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.hair-physics-check input { accent-color: #c5d79a; margin: 0; }
+@media (max-width: 620px) {
+  .npc-motion-controls, .hair-physics-controls { width: min(345px, calc(100vw - 2 * var(--picker-inset))); }
+}
+
+.role-toolbar {
+  position: absolute;
+  z-index: 8;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px var(--picker-inset) 38px;
+  pointer-events: none;
+  background: linear-gradient(#101318b8, #10131800);
+}
+.role-title, .role-actions, .role-select, .role-preset-actions, .shape-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.role-title { min-width: 0; }
+.role-title h1 {
+  min-width: 0;
+  margin: 0 0 0 4px;
+  color: #f2f3ef;
+  font-size: clamp(15px, 1.25vw, 21px);
+  font-weight: 700;
+  text-shadow: 0 1px 8px #101318;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.role-actions { position: relative; flex: none; }
+.role-button, .role-card, .role-dialog, .role-toast {
+  box-sizing: border-box;
+  border: 1px solid #f3f4ea38;
+  background: #16191dee;
+  color: #eceeed;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+}
+.role-button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  pointer-events: auto;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.role-button:hover:not(:disabled), .role-button[aria-expanded="true"] {
+  border-color: #c5d79a80;
+  background: #343d2c;
+}
+.role-button:focus-visible { outline: 2px solid #c5d79a; outline-offset: 2px; }
+.role-button:disabled, .adjustment-toggle:disabled, .role-card :is(input, select):disabled {
+  opacity: .45;
+  cursor: default;
+}
+.role-card {
+  position: absolute;
+  z-index: 8;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(315px, calc(100vw - 2 * var(--picker-inset)));
+  max-height: calc(100dvh - 112px);
+  overflow: auto;
+  padding: 13px;
+  pointer-events: auto;
+  box-shadow: 0 12px 30px #0005;
+}
+.role-card :is(select, input:not([type="file"])) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  border: 1px solid #f3f4ea38;
+  border-radius: 7px;
+  background: #252930;
+  color: inherit;
+  padding: 5px 8px;
+  font: inherit;
+}
+.role-card input { margin-top: 6px; }
+.role-preset-save { margin-block: 12px; }
+.role-preset-save .role-select { margin-top: 6px; }
+.role-preset-save input { min-width: 0; margin: 0; }
+.role-color-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30px;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+}
+.role-color-row input[type="color"] {
+  width: 100%;
+  min-width: 0;
+  padding: 2px;
+  cursor: pointer;
+}
+.role-color-row .role-swatches {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.role-workbench .helmet-colors {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24px), 1fr));
+  column-gap: 2px;
+  min-width: 0;
+}
+.role-workbench .helmet-colors > .helmet-swatch {
+  display: grid;
+  grid-column: auto;
+  justify-self: stretch;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 26px;
+  margin: 0;
+  padding: 2px;
+  appearance: none;
+  border: 1px solid #ffffff32;
+  border-radius: 5px;
+  background: #ffffff0b;
+}
+.role-workbench .helmet-colors > .helmet-swatch > span { height: auto; min-height: 16px; }
+.role-workbench .helmet-colors > .helmet-swatch[aria-pressed="true"] {
+  outline: 1px solid #c5d79a;
+  outline-offset: -1px;
+}
+.role-workbench .helmet-colors > .helmet-swatch:focus-visible {
+  outline: 2px solid #c5d79a;
+  outline-offset: 1px;
+}
+.wardrobe-card .original-fabric-chip {
+  aspect-ratio: 3 / 2;
+  border-radius: 4px;
+  background: #55534b;
+}
+.cargo-settings .role-color-row { grid-column: 1 / -1; }
+.role-gear-color { margin-top: 8px; }
+.role-cloth-damage {
+  margin: 10px 0;
+  padding: 8px 10px 10px;
+  border: 1px solid #fbf8e334;
+  border-radius: 8px;
+  min-width: 0;
+}
+.role-damage-fields, .role-damage-seed {
+  display: grid;
+  align-items: center;
+  gap: 7px 9px;
+  margin-bottom: 8px;
+}
+.role-damage-fields { grid-template-columns: auto minmax(0, 1fr); }
+.role-damage-fields select { min-width: 0; }
+.role-damage-seed { grid-template-columns: auto minmax(0, 1fr) auto; }
+.role-damage-seed input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 30px;
+  padding: 3px 6px;
+  border: 1px solid #ffffff2a;
+  border-radius: 5px;
+  background: #232729;
+  color: inherit;
+  font: inherit;
+}
+.role-loaded, .shape-note { margin: 8px 0; color: #b9bdb7; font-size: 12px; }
+.role-loaded:empty { display: none; }
+.role-preset-actions { flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.role-preset-actions .role-button { min-height: 33px; padding-inline: 8px; }
+.role-button.role-danger { color: #ffd2c5; }
+.role-button.role-danger:hover:not(:disabled) { border-color: #e99d84a0; background: #58362e; }
+.role-dialog {
+  width: min(320px, calc(100% - 32px));
+  padding: 15px;
+  pointer-events: auto;
+  box-shadow: 0 12px 30px #0007;
+}
+.role-dialog::backdrop { background: #0e121aa0; }
+.role-dialog h2 { margin: 0; font-size: 15px; }
+.role-dialog p { margin: 10px 0 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.role-dialog .role-preset-actions { justify-content: flex-end; }
+.role-source { display: inline-block; margin-top: 10px; color: #d0dfa9; font-size: 12px; }
+.shape-controls { padding: 12px; }
+.shape-heading { justify-content: space-between; }
+.shape-heading h2 { margin: 0; font-size: 14px; }
+.shape-heading button { min-height: 28px; padding: 4px 7px; font-size: 12px; }
+.shape-sliders { display: grid; gap: 10px; padding: 0; margin: 0; min-width: 0; border: 0; }
+.shape-section { margin: 5px 0 0; color: #d0dfa9; font-size: 12px; }
+.shape-slider { display: grid; align-items: center; grid-template-columns: 1fr auto; gap: 5px 8px; font-size: 12px; }
+.shape-slider output { color: #d0dfa9; font-variant-numeric: tabular-nums; }
+.shape-slider input { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: #c5d79a; }
+.role-toast {
+  position: absolute;
+  z-index: 4;
+  inset: auto var(--picker-inset) calc(var(--picker-inset) + 50px) auto;
+  max-width: min(430px, calc(100% - 2 * var(--picker-inset)));
+  margin: 0;
+  padding: 9px 11px;
+  line-height: 1.45;
+  pointer-events: none;
+}
+.role-toast[data-error="true"] { border-color: #e99d84a0; color: #ffd3c6; }
+.role-applying .adjustment-toggle { opacity: .55; pointer-events: none; }
+.role-offline .shape-picker { display: none; }
+.role-poster { position: absolute; inset: 0; margin: auto; max-width: calc(100% - 24px); max-height: calc(100% - 100px); }
+.role-preview-mode {
+  position: absolute;
+  inset: auto 12px 18px;
+  margin: 0;
+  color: #d7d9dd;
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .role-workbench .viewer { --picker-width: 85px; --picker-height: 35px; --picker-inset: 9px; --role-picker-top: 63px; }
+  .role-toolbar { padding-top: 9px; gap: 8px; }
+  .role-title { gap: 3px; }
+  .role-back { font-size: 12px; }
+  .role-title h1 { font-size: 14px; }
+  .role-actions { gap: 5px; }
+  .role-toolbar .role-button { padding-inline: 6px; }
+}
+
+@media (max-width: 640px) {
+  .role-workbench .viewer:not(:fullscreen):not(.expanded) .adjustment-picker {
+    position: absolute;
+    inset: var(--picker-top) var(--picker-inset) 100px;
+    display: flex;
+  }
+  .role-workbench .viewer:not(:fullscreen):not(.expanded) .adjustment-toggle { position: static; }
+  .role-workbench .viewer:not(:fullscreen):not(.expanded) .adjustment-controls {
+    width: min(272px, calc(100% - var(--picker-width) - var(--picker-gap)));
+    border-width: 1px;
+    border-radius: 8px;
+  }
+  .role-toast { bottom: 104px; }
+}
+
+#role-motion-controls {width:min(345px,calc(100vw - 130px));max-height:calc(100dvh - 145px);overflow:auto;position:absolute;left:var(--picker-width,99px);margin-left:var(--picker-gap,8px);bottom:0}
+#role-motion-controls .shape-heading a{font-size:12px;color:#c5d79a;text-decoration:none;margin-left:auto;margin-right:6px}
+#npc-motion-status:empty{display:none}
+#motion-shelf {color:#e7eae6;font-size:13px;line-height:1.5}
+#motion-shelf button{font:inherit;cursor:pointer;border:1px solid #45494c;border-radius:7px;color:inherit;background:#202325;padding:6px 4px;min-width:0}
+#motion-shelf button:disabled{opacity:.48;cursor:default}
+#motion-shelf button:enabled:hover{border-color:#a7b782;background:#30362d}
+#motion-shelf button[aria-pressed=true],#motion-shelf .mp-save:enabled{background:#35402f;border-color:#97aa70;color:#edf8cd}
+.mp-groups{display:grid;gap:6px;margin:14px 0}
+.mp-groups>div,.mp-footer,.mp-actions,.mp-summary{display:flex;align-items:center;gap:6px}
+.mp-groups span,.mp-key,.mp-note,.mp-role,.mp-list small,.mp-list p{font-size:12px;color:#b8bfbf}
+.mp-groups button,.mp-actions button{flex:1;position:relative}
+.mp-groups .assigned:after{content:'';position:absolute;width:5px;height:5px;right:3px;top:3px;background:#c3df94;border-radius:50%}
+.mp-summary,.mp-footer{justify-content:space-between;padding:9px 0;border-top:1px solid #ffffff1c}
+.mp-key{color:#c5d79a}
+.mp-list{display:grid;gap:6px;max-height:min(30vh,264px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#motion-shelf .mp-list button{display:flex;text-align:left;align-items:center;gap:10px;padding:7px 10px}
+.mp-list img{width:52px;height:52px;object-fit:contain;background:#121516;border-radius:5px}
+.mp-list small{display:block;margin-top:2px}
+.mp-list em{margin-left:auto;color:#c5d79a;font:12px system-ui}
+.mp-list p{margin:6px 0 12px}
+.mp-footer{margin-top:10px}
+#motion-shelf .mp-reset{border:none;background:transparent;font-size:12px;padding:2px}
+#motion-shelf .mp-save{flex:1.6}
+.mp-note{margin-top:8px}
+@media(max-width:600px){#motion-shelf{font-size:12px}.mp-groups>div{gap:3px}.mp-groups span{display:none}}
+
+.mp-inclusion,#motion-export-count{font-size:12px;color:#c5d79a;margin:0 0 7px}
+.mp-inclusion{display:flex;justify-content:space-between}
+.mp-inclusion span+span{color:#b8bfbf}
+#motion-export-count{margin:7px 0 0;line-height:1.5}
+.mp-option{display:flex;gap:5px;align-items:stretch}
+#motion-shelf .mp-option button{flex:1;gap:7px;padding:6px}
+.mp-option label{display:grid;place-content:center;justify-items:center;gap:3px;min-width:42px;font-size:11px;color:#bbc2bc;cursor:pointer;border:1px solid #45494c;border-radius:7px}
+.mp-option label:has(:checked){background:#35402f;color:#edf8cd;border-color:#97aa70}
+.mp-option label:has(:disabled){opacity:.5;cursor:default}
+.mp-option input[type=checkbox]{margin:0;width:17px;height:17px;accent-color:#b5d480;cursor:inherit}
+.mp-option em{white-space:nowrap}
+.mp-option img{width:40px;height:46px}
+
+/* Top category pill bar + thumbnail grid layout inside the 3D Workbench outfit drawer */
+.role-workbench #outfit-categories.outfit-category-pills {
+  position: sticky;
+  top: -12px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: -12px -12px 10px;
+  padding: 10px 12px 9px;
+  background: #16191df5;
+  border-bottom: 1px solid #ffffff1c;
+}
+.role-workbench #outfit-categories.outfit-category-pills .outfit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border: 1px solid #ffffff26;
+  border-radius: 6px;
+  background: #232830;
+  color: #dce2e6;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.role-workbench #outfit-categories.outfit-category-pills .outfit-pill:hover {
+  border-color: #c5d79a99;
+  color: #ffffff;
+  background: #2c3438;
+}
+.role-workbench #outfit-categories.outfit-category-pills .outfit-pill[aria-pressed="true"] {
+  background: #354434;
+  border-color: #a6c48a;
+  color: #eef8d8;
+  font-weight: 600;
+}
+.role-workbench #outfit-categories.outfit-category-pills .outfit-pill em {
+  font-style: normal;
+  font-size: 11px;
+  opacity: .72;
+  font-variant-numeric: tabular-nums;
+}
+.role-workbench #outfit-back {
+  display: none !important;
+}
+.role-workbench #outfit-controls .wardrobe-card {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  overflow: hidden;
+}
+.role-workbench #outfit-controls .wardrobe-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+}
+.role-workbench #outfit-controls .wardrobe-card span {
+  position: static;
+  display: block;
+  padding: 5px 4px;
+  font-size: 11px;
+  line-height: 1.3;
+  text-align: center;
+  background: transparent;
+}
+
+/* Hide half-body button on normal full workbench; show it as default in Hair Warehouse embed */
+[data-shot="half"] { display: none; }
+
+/* Clean full-bleed 3D embed mode for Hair Warehouse (/ui/hair/index.html) */
+body.hair-preview-embed .role-toolbar,
+body.hair-preview-embed .adjustment-picker,
+body.hair-preview-embed .surface-tuner-picker,
+body.hair-preview-embed #surface-tuner,
+body.hair-preview-embed .role-toast,
+body.hair-preview-embed [data-shot="clothes"],
+body.hair-preview-embed [data-shot="portrait"] {
+  display: none !important;
+}
+body.hair-preview-embed [data-shot="half"] {
+  display: inline-flex !important;
+}
+
+/* Compact stage. Native buttons and menus keep their original event targets. */
+#more-tools {display:none}
+.compact-stage {
+  --edge-x:max(8px,env(safe-area-inset-left),env(safe-area-inset-right));
+  --foot:max(8px,env(safe-area-inset-bottom));
+  --head:max(8px,env(safe-area-inset-top));
+  --cell:calc((100vw - 2 * var(--edge-x) + 4px) / 4);
+  --dock:calc(var(--foot) + 96px);
+  --glass:#10191ff2;
+  -webkit-text-size-adjust:100%;
+  overscroll-behavior:none;
+}
+.compact-stage.more-tools {--dock:calc(var(--foot) + 144px)}
+.compact-stage #stage {touch-action:none;-webkit-touch-callout:none}
+.compact-stage #viewer :is(button,a,select){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.compact-stage #viewer .role-toolbar {padding:var(--head) var(--edge-x) 18px;gap:3px}
+.compact-stage #viewer :is(.role-title,.role-actions){gap:4px}
+.compact-stage #viewer #role-title {display:none}
+.compact-stage #viewer .role-toolbar :is(.role-button,#library-person){padding-inline:6px!important;min-height:40px;white-space:nowrap}
+.compact-stage #viewer .role-back {width:40px}
+.compact-stage #viewer .role-card {position:fixed!important;inset:calc(var(--head) + 46px) var(--edge-x) auto auto!important;box-sizing:border-box;max-height:calc(100dvh - var(--head) - var(--foot) - 60px);width:min(362px,calc(100vw - 2 * var(--edge-x)));overflow:auto;overscroll-behavior:contain}
+.compact-stage #viewer :is(.role-card,.role-dialog) :is(input,select){font-size:16px}
+.compact-stage #viewer .role-pager {padding:0 var(--edge-x);align-items:center;z-index:2}
+.compact-stage #viewer .role-pager button {width:42px;height:62px;gap:2px;background:#161e24a6}
+.compact-stage #viewer .role-pager svg {width:24px;height:24px}
+.compact-stage #viewer .viewport .toolbar {position:fixed!important;inset:auto var(--edge-x) calc(var(--foot) + 48px)!important;display:flex!important;align-items:center;justify-content:space-between;gap:8px;padding:0!important;background:none!important;pointer-events:none;z-index:5}
+.compact-stage #viewer .toolbar :is(.segments,.angles) {display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;flex:4;min-width:0;margin:0;padding:0;background:none}
+.compact-stage #viewer .toolbar .angles {flex:3}
+.compact-stage #viewer .toolbar button {min-width:0!important;margin:0;box-sizing:border-box;height:42px;padding:0!important;white-space:nowrap;pointer-events:auto;background:var(--glass);font-size:13px!important}
+.compact-stage #viewer .toolbar .tools{display:contents!important}
+.compact-stage #viewer #fullscreen-icon,.compact-stage #viewer .fullscreen-icon{display:none}
+.compact-stage #viewer .adjustment-picker:not([hidden]) {position:static!important;display:contents!important}
+.compact-stage #viewer #lighting-picker {display:none!important}
+.compact-stage #outfit-picker {--col:0}
+.compact-stage #hair-picker {--col:1}
+.compact-stage #role-motion-picker {--col:2}
+.compact-stage #more-tools {--col:3;display:block}
+.compact-stage #role-face-picker {--col:0;--row:2}
+.compact-stage #role-body-picker {--col:1;--row:2}
+.compact-stage #skin-picker {--col:2;--row:2}
+.compact-stage #makeup-picker {--col:3;--row:2}
+.compact-stage #role-hair-physics-picker {--col:0;--row:1}
+.compact-stage #reset {--col:1;--row:1}
+.compact-stage #fullscreen {--col:2;--row:1}
+.compact-stage #surface-tuner {--col:3;--row:1}
+.compact-stage #viewer :is(.adjustment-toggle,#more-tools,#fullscreen,#reset),
+.compact-stage #surface-tuner:not([editing]) {
+  position:fixed!important;inset:auto auto calc(var(--foot) + var(--row,0) * 48px) calc(var(--edge-x) + var(--col) * var(--cell))!important;
+  box-sizing:border-box;pointer-events:auto;width:calc(var(--cell) - 4px)!important;height:42px!important;
+  min-width:0;padding:0!important;gap:4px;white-space:nowrap;z-index:6;justify-content:center;align-items:center;
+}
+.compact-stage #viewer :is(.adjustment-toggle,#more-tools,#fullscreen,#reset){background:var(--glass)!important;border-radius:9px;color:#e5eded;border:1px solid #ffffff32}
+.compact-stage #viewer :is(.adjustment-toggle,#more-tools)[aria-expanded=true]{background:#365b48!important;border-color:#8dc5a0!important}
+.compact-stage #viewer :is(#role-face-toggle,#role-body-toggle,#role-hair-physics-toggle) svg{display:none}
+.compact-stage:not(.more-tools) #viewer :is(#skin-toggle,#role-face-toggle,#role-body-toggle,#role-hair-physics-toggle,#makeup-toggle,#reset,#fullscreen),
+.compact-stage:not(.more-tools) #surface-tuner:not([editing]),
+.compact-stage.more-tools #viewer .toolbar :is(.angles,.segments){display:none!important}
+.compact-stage #surface-tuner[editing] {right:var(--edge-x)!important;bottom:var(--dock)!important}
+.compact-stage #viewer .adjustment-picker .adjustment-controls:not([hidden]) {
+ position:fixed!important;inset:auto var(--edge-x) var(--dock) var(--edge-x)!important;
+ width:auto!important;box-sizing:border-box;max-width:520px;max-height:min(42dvh,calc(100dvh - var(--dock) - 64px - var(--head)))!important;
+ overflow:auto!important;overscroll-behavior:contain;pointer-events:auto;margin:0 auto!important;
+ background:var(--glass);border-radius:14px!important;z-index:7;box-shadow:0 8px 24px #0004;
+}
+.compact-stage #viewer .adjustment-controls :is(button,select){min-height:35px}
+.compact-stage #viewer .adjustment-controls input[type=range]{min-height:28px}
+.compact-stage #viewer .role-toast {bottom:var(--dock);max-width:88vw;pointer-events:none}
+.compact-stage #viewer #role-motion-controls .mp-list {max-height:none}
+@media(max-width:370px) {
+ .compact-stage #viewer .role-toolbar :is(.role-button,#library-person){font-size:12px!important;padding-inline:4px!important}
+ .compact-stage #viewer .role-back {width:34px}
+ .compact-stage #viewer #library-person {max-width:78px!important}
+ .compact-stage #viewer :is(.adjustment-toggle,#more-tools){font-size:12px!important;gap:2px}
+}
+@media(orientation:landscape) {
+ .compact-stage,.compact-stage.more-tools{--cell:76px;--dock:8px}
+ .compact-stage #viewer .role-pager{padding-left:calc(var(--edge-x) + 88px);padding-right:calc(var(--edge-x) + 110px)}
+ .compact-stage #viewer .viewport .toolbar{inset:calc(50dvh - 93px) var(--edge-x) auto auto!important;align-items:start;gap:4px;width:94px!important}
+ .compact-stage #viewer .toolbar :is(.segments,.angles){grid-auto-flow:row;gap:6px;flex:1}
+ .compact-stage #viewer .toolbar button{width:45px}
+ .compact-stage #viewer :is(.adjustment-toggle,#more-tools,#fullscreen,#reset),.compact-stage #surface-tuner:not([editing]){
+  inset:calc(50dvh - 93px + 48px * var(--col)) auto auto var(--edge-x)!important;
+ }
+ .compact-stage #viewer :is(#role-face-toggle,#role-body-toggle,#skin-toggle,#makeup-toggle,#role-hair-physics-toggle,#reset,#fullscreen),.compact-stage #surface-tuner:not([editing]){
+  left:auto!important;right:calc(var(--edge-x) + (var(--row) - 1) * var(--cell))!important;
+ }
+ .compact-stage.more-tools #viewer .role-pager {padding-right:calc(var(--edge-x) + 156px)}
+ .compact-stage #viewer .adjustment-picker .adjustment-controls:not([hidden]){
+  inset:calc(var(--head) + 46px) auto auto calc(var(--edge-x) + 79px)!important;
+  width:clamp(270px,calc(49vw - 100px),320px)!important;
+  max-height:calc(100dvh - var(--head) - var(--foot) - 46px)!important;
+ }
+ .compact-stage #surface-tuner[editing] {right:calc(var(--edge-x) + 155px)!important}
+}
+
+.role-workbench #viewer #library-person {pointer-events:auto}
+.role-workbench.compact-stage #viewer .role-toolbar .role-title:has(#library-person) a.role-back.role-button {font-size:0!important;line-height:0!important;height:40px;display:flex;align-items:center;justify-content:center;padding:0!important}
+.compact-stage #viewer .role-back span {display:flex}
+.compact-stage #viewer .role-back svg {width:22px;height:22px}
+.compact-stage #viewer .toolbar .segments,.compact-stage #viewer .toolbar .angles{box-sizing:border-box}
+.compact-stage #viewer .toolbar button[aria-pressed=true]{background:#355740!important}
+.compact-stage #viewer .toolbar .angles {margin-right:0!important}
+.compact-stage #viewer .role-toolbar #library-person {margin:0;min-height:40px}
+.compact-stage #viewer .role-toolbar .role-title {align-items:center}
+#notice.starting[hidden],#notice.starting:not([hidden]),#notice:not([hidden]):has(.loading-look){display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px}
+.loading-look{width:min(46vw,25vh,218px);height:auto;aspect-ratio:440/525;border-radius:14px;object-fit:cover;border:1px solid #ffffff20}
+#notice.starting progress{width:min(46vw,200px);height:6px;accent-color:#abd790}
+#notice.starting[hidden] #status{display:none}
+#notice.starting[hidden]::before{content:"正在套用造型與待機動作…";order:1;color:#dce8e4;font-size:14px}
+#notice.starting[hidden] progress{order:2}
+#notice:has(#retry:not([hidden])) :is(.loading-look,progress){display:none}
+@media(orientation:portrait) and (max-height:700px) {
+ .compact-stage #viewer>.viewport {bottom:55px}
+}
+@media(pointer:coarse){
+ #notice:has(.loading-look):not(:has(#retry:not([hidden])))::after{content:'單指旋轉 · 雙指平移或縮放';color:#adbeb9;font-size:13px}
+ .role-workbench #stage:focus{outline:none}
+}
+@media(orientation:landscape) and (max-width:620px){
+ .compact-stage #viewer .role-pager{align-items:flex-end;padding-bottom:6px}
+ .compact-stage #viewer .role-pager button{height:48px}
+}
+@media(max-height:335px) and (orientation:landscape){
+ .compact-stage #viewer .role-pager{align-items:center}
+}
+
+.role-workbench #hair-controls, .role-workbench #outfit-controls {
+  margin-top: calc(var(--role-picker-top) - var(--picker-top));
+  max-height: calc(100% + var(--picker-top) - var(--role-picker-top));
+}
+/* Keep the whole silhouette visible, including wispy ends below the nape. */
+.role-workbench #hair-options button[data-hair] span {
+  position: static;
+  display: block;
+  padding: 3px 0;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .06em;
+  font-size: 12px;
+}
+.role-workbench #hair-options button[data-hair][aria-pressed="true"] {
+  border-color: #c5d79a;
+}
+.role-workbench #hair-options button[data-hair][aria-pressed="true"] span {
+  background: #c5d79a;
+  color: #202821;
+}
+.style-groups {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.role-workbench .style-groups button {
+  flex: 1;
+  font: inherit;
+  border-radius: 5px;
+  background: #292f32;
+  color: #e8e9e9;
+  border: 1px solid #ffffff26;
+  padding: 6px 2px;
+  cursor: pointer;
+}
+.role-workbench .style-groups button[aria-pressed="true"] {
+  color: #e6f4d0;
+  border-color: #a6bd86;
+  background: #404f39;
+}
+.role-workbench .style-groups button:hover { border-color: #d3e6b8; }
+</style><style>#viewer .role-toolbar,#viewer .adjustment-picker,#viewer #more-tools,#viewer .tools,body #surface-tuner,html body.compact-stage #viewer .viewport .toolbar,html body #viewer .viewport .toolbar,body #viewer .angles,body #viewer .segments,#viewer #status,#viewer .adjustment-toggle{display:none!important}#viewer #lab-view{position:absolute;bottom:calc(17px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border-radius:24px;background:#0f141bcb;display:flex;padding:4px;gap:2px;z-index:500}#viewer #lab-view button{color:white;background:none;min-height:44px;min-width:76px;border:0;font:500 14px system-ui;border-radius:22px}#viewer #lab-view button[aria-pressed=true]{background:#fafafa;color:#101722}#viewer:not([data-workbench-ready=true]) #lab-view{visibility:hidden}</style></head>
+<body class="role-workbench" data-scene="theater">
+  <div class="page">
+    <header class="masthead">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <h1>人物展厅</h1>
+      </div>
+      <div class="subject">
+        <label for="person">人物</label>
+        <select id="person" aria-label="选择人物" disabled></select>
+        <button id="export-appearance" type="button" title="将当前装扮导出为 .mjs 文件" disabled>导出装扮</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section id="viewer" class="viewer" aria-label="人物三维预览" aria-busy="true">
+        <div class="viewport">
+          <canvas id="stage" tabindex="0" aria-label="人物三維觀察。拖曳旋轉，滾輪縮放，右鍵拖曳平移。"></canvas>
+          <div id="notice" class="notice">
+            <img class="loading-look" alt="" fetchpriority="high" src="./004.webp"><p id="status" role="status" aria-live="polite"></p>
+            <button type="button" id="retry" hidden>重新载入</button>
+          </div>
+          <div class="toolbar" style="display:none!important">
+            <div class="segments" role="group" aria-label="镜头取景">
+              <button type="button" data-shot="half" aria-pressed="false">半身</button>
+              <button type="button" data-shot="body" aria-pressed="true">全身</button>
+              <button type="button" data-shot="clothes" aria-pressed="false">服装</button>
+              <button type="button" data-shot="portrait" aria-pressed="false">肖像</button>
+              <button type="button" data-shot="face" aria-pressed="false">面部</button>
+            </div>
+            <div class="angles" role="group" aria-label="观察方向">
+              <button type="button" data-angle="front" aria-pressed="true">正面</button>
+              <button type="button" data-angle="side" aria-pressed="false">斜侧</button>
+              <button type="button" data-angle="back" aria-pressed="false">背面</button>
+            </div>
+            <div class="tools">
+              <button type="button" id="reset" title="恢复当前镜头的默认取景">重置</button>
+              <button type="button" id="fullscreen"><span class="fullscreen-icon" aria-hidden="true"></span><span id="fullscreen-label">全屏</span></button>
+            </div>
+          </div>
+        </div>
+        <header class="role-toolbar">
+  <div class="role-title">
+    <a class="role-button role-back" href="/#tools/people"><span aria-hidden="true">←</span> 返回</a>
+    <h1 id="role-title">角色工作台</h1>
+  </div>
+  <div class="role-actions">
+    <button type="button" id="role-cloth-physics-toggle" class="role-button" aria-pressed="true"
+      title="在原始服裝與動作褶皺之間切換">動作褶皺 · 載入中</button>
+    <div id="role-preset-picker" class="role-menu">
+      <button type="button" id="role-preset-toggle" class="role-button"
+        aria-expanded="false" aria-controls="role-preset-controls">角色預設</button>
+      <section id="role-preset-controls" class="role-card" aria-label="角色預設" hidden>
+        <div class="role-select">
+          <select id="presets" aria-label="選擇角色預設" disabled></select>
+          <button type="button" id="apply-preset" class="role-button" disabled>載入</button>
+          <button type="button" id="delete-preset" class="role-button role-danger" aria-label="刪除選取的預設" aria-haspopup="dialog" disabled>刪除</button>
+        </div>
+        <p id="loaded-preset" class="role-loaded"></p>
+        <form id="save-preset-form" class="role-preset-save">
+          <label for="new-preset-name">新預設名稱</label>
+          <div class="role-select">
+            <input id="new-preset-name" maxlength="80" autocomplete="off" required disabled>
+            <button type="submit" id="save-preset" class="role-button" disabled>另存為新預設</button>
+          </div>
+        </form>
+        <div class="role-preset-actions">
+          <button type="button" id="update-preset" class="role-button" disabled>更新目前預設</button>
+          <button type="button" id="rename-preset" class="role-button" aria-haspopup="dialog" disabled>重新命名</button>
+          <button type="button" id="import-preset" class="role-button" disabled>匯入檔案</button>
+          <input type="file" id="preset-file" accept=".json,.mjs,application/json,text/javascript" hidden>
+        </div>
+        <a id="review-original" class="role-source" target="_blank" rel="noopener" hidden>原版細節複查 ↗</a>
+        <dialog id="rename-preset-dialog" class="role-dialog" aria-labelledby="rename-preset-title">
+          <form id="rename-preset-form">
+            <h2 id="rename-preset-title">重新命名預設</h2>
+            <input id="rename-preset-name" aria-label="預設名稱" maxlength="80" autocomplete="off" required autofocus>
+            <div class="role-preset-actions">
+              <button type="button" id="cancel-preset-rename" class="role-button">取消</button>
+              <button type="submit" class="role-button">儲存名稱</button>
+            </div>
+          </form>
+        </dialog>
+        <dialog id="delete-preset-dialog" class="role-dialog" aria-labelledby="delete-preset-title" aria-describedby="delete-preset-message">
+          <form method="dialog">
+            <h2 id="delete-preset-title">刪除預設</h2>
+            <p id="delete-preset-message"></p>
+            <div class="role-preset-actions">
+              <button type="submit" class="role-button" value="cancel" autofocus>取消</button>
+              <button type="submit" class="role-button role-danger" value="delete">確認刪除</button>
+            </div>
+          </form>
+        </dialog>
+      </section>
+    </div>
+    <div id="role-export-picker" class="role-menu">
+      <button type="button" id="role-export-toggle" class="role-button"
+        aria-expanded="false" aria-controls="role-export-controls">匯出</button>
+      <section id="role-export-controls" class="role-card" aria-label="匯出" hidden>
+        <label for="preset-name">匯出名稱</label>
+        <input id="preset-name" maxlength="80" autocomplete="off" disabled>
+        <div class="role-preset-actions">
+          <button type="button" id="export-image" class="role-button" disabled>預覽圖</button>
+          <button type="button" id="export-json" class="role-button" disabled>預設 JSON</button>
+          <button type="button" id="export-module" class="role-button" disabled>呼叫程式碼</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</header>
+
+<div id="role-face-picker" class="adjustment-picker shape-picker">
+  <button type="button" id="role-face-toggle" class="adjustment-toggle"
+    aria-expanded="false" aria-controls="role-face-controls" disabled>面部參數</button>
+  <section id="role-face-controls" class="adjustment-controls shape-controls" aria-label="面部參數" hidden>
+    <div class="shape-heading">
+      <h2>面部參數</h2>
+      <button type="button" class="role-button" data-reset-shape="face">恢復</button>
+    </div>
+    <p class="shape-note">相對基礎模型</p>
+    <fieldset id="face-sliders" class="shape-sliders" disabled></fieldset>
+  </section>
+</div>
+<div id="role-body-picker" class="adjustment-picker shape-picker">
+  <button type="button" id="role-body-toggle" class="adjustment-toggle"
+    aria-expanded="false" aria-controls="role-body-controls" disabled>身體參數</button>
+  <section id="role-body-controls" class="adjustment-controls shape-controls" aria-label="身體參數" hidden>
+    <div class="shape-heading">
+      <h2>身體參數</h2>
+      <button type="button" class="role-button" data-reset-shape="body">恢復</button>
+    </div>
+    <p class="shape-note">相對基礎模型</p>
+    <fieldset id="body-sliders" class="shape-sliders" disabled></fieldset>
+  </section>
+</div>
+<div id="role-motion-picker" class="adjustment-picker">
+  <button type="button" id="role-motion-toggle" class="adjustment-toggle"
+    aria-expanded="false" aria-controls="role-motion-controls" disabled>動作</button>
+  <section id="role-motion-controls" class="adjustment-controls npc-motion-controls" aria-label="動作" hidden>
+    <p id="npc-motion-status" class="npc-motion-status" role="status" aria-live="polite"></p>
+  </section>
+</div>
+<div id="role-hair-physics-picker" class="adjustment-picker">
+  <button type="button" id="role-hair-physics-toggle" class="adjustment-toggle"
+    aria-expanded="false" aria-controls="role-hair-physics-controls" disabled>毛髮物理</button>
+  <section id="role-hair-physics-controls" class="adjustment-controls hair-physics-controls" aria-label="毛髮物理" hidden>
+    <div class="shape-heading">
+      <h2>毛髮物理</h2>
+      <button type="button" id="hair-physics-reset-defaults" class="role-button">恢復預設</button>
+    </div>
+    <p id="hair-physics-status" class="hair-physics-status" role="status" aria-live="polite">等待載入髮型…</p>
+    <div class="hair-physics-toggles">
+      <label class="hair-physics-check">
+        <input type="checkbox" id="hair-physics-enabled" checked>
+        <span>啟用即時物理</span>
+      </label>
+      <label class="hair-physics-check">
+        <input type="checkbox" id="hair-physics-auto-radius" checked>
+        <span>依髮型自動半徑</span>
+      </label>
+      <label class="hair-physics-check">
+        <input type="checkbox" id="hair-physics-raw-normal">
+        <span>純頭皮法線對照（關＝自有髮流）</span>
+      </label>
+    </div>
+    <div id="hair-physics-sliders" class="shape-sliders"></div>
+    <div class="npc-motion-actions" role="group" aria-label="物理互動">
+      <button type="button" id="hair-physics-gust" class="role-button npc-primary">陣風衝擊</button>
+      <button type="button" id="hair-physics-reset-sim" class="role-button">重設物理</button>
+    </div>
+  </section>
+</div>
+<p id="role-status" class="role-toast" role="status" aria-live="polite" hidden></p>
+
+        <div id="skin-picker" class="adjustment-picker">
+          <button type="button" id="skin-toggle" class="adjustment-toggle"
+              aria-expanded="false" aria-controls="skin-controls">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C9 7.6 5.7 11 5.7 14.8a6.3 6.3 0 0 0 12.6 0c0-3.8-3.3-7.2-6.3-11.3Z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg>
+            皮肤
+          </button>
+          <div id="skin-controls" class="adjustment-controls" role="region" aria-label="皮肤调参" hidden>
+            <fieldset id="skin-fields" disabled>
+              <div class="adjustment-presets" role="group" aria-label="肤色预设">
+                <button type="button" data-skin-preset="original" aria-pressed="true">原肤</button>
+                <button type="button" data-skin-preset="cool" aria-pressed="false">冷浅</button>
+                <button type="button" data-skin-preset="tan" aria-pressed="false">暖晒</button>
+                <button type="button" data-skin-preset="deep" aria-pressed="false">深棕</button>
+              </div>
+              <div class="adjustment-section" role="group" aria-labelledby="skin-tone-heading">
+                <h2 id="skin-tone-heading">肤色</h2>
+                <div class="adjustment-setting">
+                  <label for="skin-lightness">明度</label>
+                  <input type="range" id="skin-lightness" data-skin="lightness" min="-100" max="100" value="0">
+                  <output for="skin-lightness" aria-hidden="true">0</output>
+                </div>
+                <div class="adjustment-setting">
+                  <label for="skin-warmth">冷暖</label>
+                  <input type="range" id="skin-warmth" data-skin="warmth" min="-100" max="100" value="0">
+                  <output for="skin-warmth" aria-hidden="true">0</output>
+                </div>
+                <div class="adjustment-setting">
+                  <label for="skin-redness">红润度</label>
+                  <input type="range" id="skin-redness" data-skin="redness" min="-100" max="100" value="0">
+                  <output for="skin-redness" aria-hidden="true">0</output>
+                </div>
+                <div class="adjustment-setting">
+                  <label for="skin-tan">身体晒色</label>
+                  <input type="range" id="skin-tan" data-skin="tan" min="0" max="100" value="0">
+                  <output for="skin-tan" aria-hidden="true">0</output>
+                </div>
+              </div>
+              <div id="face-projection-controls" class="adjustment-section" role="group" aria-labelledby="face-projection-heading" hidden>
+                <h2 id="face-projection-heading">面部细节</h2>
+                <div class="adjustment-presets face-projection-options">
+                  <button type="button" data-face-projection="original" aria-pressed="true">原面部</button>
+                  <button type="button" data-face-projection="projected" aria-pressed="false">实拍投影</button>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+        <div id="lighting-picker" class="adjustment-picker">
+          <button type="button" id="lighting-toggle" class="adjustment-toggle"
+              aria-expanded="false" aria-controls="lighting-controls">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>
+            灯光
+          </button>
+          <div id="lighting-controls" class="adjustment-controls lighting-controls" role="region" aria-label="灯光调节" hidden>
+            <div class="lighting-heading">
+              <h2 id="lighting-environment-heading">环境</h2>
+              <button type="button" id="lighting-reset" aria-label="重置灯光" title="恢复默认灯光与散射设置">重置</button>
+            </div>
+            <div class="adjustment-presets lighting-presets" role="group" aria-labelledby="lighting-environment-heading">
+              <button type="button" data-light-preset="theater" aria-pressed="true">冷暖双色</button>
+              <button type="button" data-light-preset="photo" aria-pressed="false">实拍暖光</button>
+              <button type="button" data-light-preset="studio" aria-pressed="false">棚光</button>
+              <button type="button" data-light-preset="warm" aria-pressed="false">暖光</button>
+              <button type="button" data-light-preset="daylight" aria-pressed="false">日光</button>
+              <button type="button" data-light-preset="cool" aria-pressed="false">冷光</button>
+              <button type="button" data-light-preset="spot" aria-pressed="false">聚光</button>
+            </div>
+            <div class="adjustment-section" role="group" aria-label="灯光与镜头">
+              <div class="adjustment-setting">
+                <label for="light-exposure">曝光</label>
+                <input type="range" id="light-exposure" data-light="exposure" min="0.4" max="2" step="0.05" value="1">
+                <output for="light-exposure" aria-hidden="true">1</output>
+              </div>
+              <div class="adjustment-setting">
+                <label for="light-fill">环境强度</label>
+                <input type="range" id="light-fill" data-light="fill" min="0" max="2" step="0.05" value="1">
+                <output for="light-fill" aria-hidden="true">1</output>
+              </div>
+              <div class="adjustment-setting">
+                <label for="light-key">主光</label>
+                <input type="range" id="light-key" data-light="key" min="0" max="2" step="0.05" value="1">
+                <output for="light-key" aria-hidden="true">1</output>
+              </div>
+              <div class="adjustment-setting">
+                <label for="light-rim">轮廓光</label>
+                <input type="range" id="light-rim" data-light="rim" min="0" max="2" step="0.05" value="1">
+                <output for="light-rim" aria-hidden="true">1</output>
+              </div>
+              <div class="adjustment-setting">
+                <label for="light-specular">皮肤高光</label>
+                <input type="range" id="light-specular" data-light="specular" min="0" max="3" step="0.05" value="1.5">
+                <output for="light-specular" aria-hidden="true">1.5</output>
+              </div>
+              <div class="adjustment-setting">
+                <label for="light-focus">景深强度</label>
+                <input type="range" id="light-focus" data-light="focus" min="0" max="2.5" step="0.05" value="1">
+                <output for="light-focus" aria-hidden="true">1</output>
+              </div>
+            </div>
+            <details class="lighting-scatter">
+              <summary>皮下散射</summary>
+              <div class="adjustment-section">
+                <div class="adjustment-setting">
+                  <label for="light-distortion">散射方向偏移</label>
+                  <input type="range" id="light-distortion" data-light="distortion" min="0" max="1" step="0.01" value="0.23">
+                  <output for="light-distortion" aria-hidden="true">0.23</output>
+                </div>
+                <div class="adjustment-setting">
+                  <label for="light-scatter-ambient">基础散射</label>
+                  <input type="range" id="light-scatter-ambient" data-light="scatterAmbient" min="0" max="1" step="0.01" value="0.2">
+                  <output for="light-scatter-ambient" aria-hidden="true">0.2</output>
+                </div>
+                <div class="adjustment-setting">
+                  <label for="light-attenuation">衰减</label>
+                  <input type="range" id="light-attenuation" data-light="attenuation" min="0" max="1" step="0.01" value="0.4">
+                  <output for="light-attenuation" aria-hidden="true">0.4</output>
+                </div>
+                <div class="adjustment-setting">
+                  <label for="light-power">散射集中度</label>
+                  <input type="range" id="light-power" data-light="power" min="0.5" max="8" step="0.1" value="2">
+                  <output for="light-power" aria-hidden="true">2</output>
+                </div>
+                <div class="adjustment-setting">
+                  <label for="light-scatter-scale">透光强度</label>
+                  <input type="range" id="light-scatter-scale" data-light="scatterScale" min="0" max="2" step="0.01" value="0.6">
+                  <output for="light-scatter-scale" aria-hidden="true">0.6</output>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div id="hair-picker" class="adjustment-picker">
+          <button type="button" id="hair-toggle" class="adjustment-toggle"
+              aria-expanded="false" aria-controls="hair-controls">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.8 17.5a10.8 10.8 0 0 1-.9-4.7c0-4.8 2.9-8.4 7.1-8.4 4.4 0 7.1 3.4 7.1 8 0 2-.4 3.6-1.1 5.1M5 13.8c3-.5 5.5-2.6 6.8-5.4 1.7 2.4 4.1 3.8 7.3 4.4M8.5 17c.8 1.6 2 2.6 3.5 2.6 1.5 0 2.8-1 3.6-2.6"/></svg>
+            毛髮
+          </button>
+          <div id="hair-controls" class="adjustment-controls hair-controls" role="region" aria-label="毛髮" hidden>
+            <div id="hair-options" role="group" aria-label="发型选项"></div>
+            <p id="hair-status" role="status" hidden></p>
+          </div>
+        </div>
+        <div id="outfit-picker" class="adjustment-picker">
+          <button type="button" id="outfit-toggle" class="adjustment-toggle"
+              aria-expanded="false" aria-controls="outfit-controls">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.1 5-4.8 2.6 1.7 4.2 3.1-.9V20h7.8v-9.1l3.1.9 1.7-4.2L15.9 5a4.3 4.3 0 0 1-7.8 0Z"/></svg>
+            服装
+          </button>
+          <div id="outfit-controls" class="adjustment-controls outfit-controls" role="region" aria-label="服装" hidden>
+            <p id="outfit-support" class="outfit-note" hidden></p>
+            <nav id="outfit-categories" class="outfit-grid outfit-categories" aria-label="服装品类"></nav>
+            <button type="button" id="outfit-back" hidden><span aria-hidden="true">←</span> 返回分类</button>
+            <section id="outfit-top" aria-labelledby="outfit-top-label" hidden>
+              <div class="outfit-heading">
+                <h2 id="outfit-top-label">上衣内搭</h2>
+                <button type="button" data-outfit-part="top" data-outfit-style="">无内搭</button>
+              </div>
+              <div id="outfit-tops" class="outfit-grid" data-outfit-options="top"></div>
+              <details id="top-fabric-picker" class="wardrobe-details" hidden>
+                <summary>面料 <span id="top-fabric-current">款式原布</span></summary>
+                <div id="top-fabric-families">
+                  <div id="top-fabric-categories" class="outfit-grid" aria-label="面料品类">
+                    <button id="top-fabric-original" type="button" class="wardrobe-card" data-fabric-id="">
+                      <span class="original-fabric-chip"></span><span>款式原布</span>
+                    </button>
+                  </div>
+                </div>
+                <div id="top-fabric-series" hidden>
+                  <div class="outfit-heading">
+                    <h3 id="top-fabric-series-label"></h3>
+                    <button id="top-fabric-back" type="button">返回品类</button>
+                  </div>
+                  <div id="top-fabric-swatches" class="outfit-grid" aria-labelledby="top-fabric-series-label"></div>
+                </div>
+                <details id="top-fabric-parameters" class="wardrobe-details" hidden>
+                  <summary>配色</summary>
+                  <fieldset id="top-fabric-settings" class="cargo-settings fabric-settings" aria-label="面料参数">
+                    <label id="top-fabric-base-label" for="top-fabric-base" hidden>底色</label>
+                    <input type="color" id="top-fabric-base" hidden>
+                    <label id="top-fabric-pattern-label" for="top-fabric-pattern" hidden>花色</label>
+                    <input type="color" id="top-fabric-pattern" hidden>
+                    <button type="button" id="top-fabric-reset" hidden>恢复原色</button>
+                  </fieldset>
+                </details>
+              </details>
+            </section>
+            <section id="outfit-outer" aria-labelledby="outfit-outer-label" hidden>
+              <div class="outfit-heading">
+                <h2 id="outfit-outer-label">外搭</h2>
+                <button type="button" data-outfit-part="outer" data-outfit-style="">无外搭</button>
+              </div>
+              <div class="outfit-grid" data-outfit-options="outer"></div>
+            </section>
+            <section id="outfit-bottom" aria-labelledby="outfit-bottom-label" hidden>
+              <div class="outfit-heading">
+                <h2 id="outfit-bottom-label">裤装</h2>
+                <div>
+                  <button type="button" data-shot="pants" aria-pressed="false">裤装近景</button>
+                  <button type="button" data-outfit-part="bottom" data-outfit-style="" data-remove-lower="pants">原下装</button>
+                </div>
+              </div>
+              <div class="outfit-grid" data-outfit-options="bottom"></div>
+              <div id="outfit-lower-settings">
+              <details id="bottom-fabric-picker" class="wardrobe-details" hidden>
+                <summary>面料 <span id="bottom-fabric-current">款式原布</span></summary>
+                <div id="bottom-fabric-families">
+                  <div id="bottom-fabric-categories" class="outfit-grid" aria-label="面料品类">
+                    <button id="bottom-fabric-original" type="button" class="wardrobe-card" data-fabric-id="">
+                      <span class="original-fabric-chip"></span><span>款式原布</span>
+                    </button>
+                  </div>
+                </div>
+                <div id="bottom-fabric-series" hidden>
+                  <div class="outfit-heading">
+                    <h3 id="bottom-fabric-series-label"></h3>
+                    <button id="bottom-fabric-back" type="button">返回品类</button>
+                  </div>
+                  <div id="bottom-fabric-swatches" class="outfit-grid" aria-labelledby="bottom-fabric-series-label"></div>
+                </div>
+                <details id="bottom-fabric-parameters" class="wardrobe-details" hidden>
+                  <summary>配色</summary>
+                  <fieldset id="bottom-fabric-settings" class="cargo-settings fabric-settings" aria-label="面料参数">
+                    <label id="bottom-fabric-base-label" for="bottom-fabric-base" hidden>底色</label>
+                    <input type="color" id="bottom-fabric-base" hidden>
+                    <label id="bottom-fabric-pattern-label" for="bottom-fabric-pattern" hidden>花色</label>
+                    <input type="color" id="bottom-fabric-pattern" hidden>
+                    <button type="button" id="bottom-fabric-reset" hidden>恢复原色</button>
+                  </fieldset>
+                </details>
+              </details>
+              <fieldset id="cargo-settings" class="cargo-settings" aria-label="工装裤外观" hidden>
+                <label for="cargo-color">布料颜色</label>
+                <input type="color" id="cargo-color" value="#596047">
+                <button type="button" id="cargo-reset">恢复原版</button>
+              </fieldset>
+              </div>
+            </section>
+            <section id="outfit-helmets" aria-labelledby="outfit-helmets-label" hidden>
+              <div class="outfit-heading">
+                <h2 id="outfit-helmets-label">帽子</h2>
+                <button type="button" data-helmet-style="">不戴帽子</button>
+              </div>
+              <div id="helmet-styles" class="outfit-grid" aria-label="帽子款式"></div>
+              <div id="hat-design" style="background:#f7f7f3;padding:10px;border-radius:9px;margin-top:10px;color-scheme:light" hidden></div><details id="helmet-appearance" class="wardrobe-details" hidden>
+                <summary>安全帽外观</summary>
+                <div id="helmet-colors" class="helmet-colors" role="group" aria-label="安全帽预设颜色"></div>
+                <fieldset class="helmet-appearance" aria-label="安全帽外观">
+                  <button type="button" data-helmet-color="">款式默认色</button>
+                  <input type="color" id="helmet-color" aria-label="自定义帽色" title="自定义帽色">
+                  <label class="helmet-white"><input type="checkbox" id="helmet-white"> 白模</label>
+                </fieldset>
+              </details>
+            </section>
+            <section id="outfit-footwear" aria-labelledby="outfit-shoes-label" hidden>
+              <div class="outfit-heading">
+                <h2 id="outfit-shoes-label">鞋子</h2>
+                <div>
+                  <button type="button" data-shot="shoes" aria-pressed="false">鞋子近景</button>
+                  <button type="button" data-outfit-part="shoes" data-outfit-style="">不穿鞋</button>
+                </div>
+              </div>
+              <div id="outfit-shoes" class="outfit-grid" data-outfit-options="shoes"></div>
+            </section>
+            <section id="outfit-skirt" aria-labelledby="outfit-skirt-label" hidden>
+              <div class="outfit-heading">
+                <h2 id="outfit-skirt-label">裙装</h2>
+                <button type="button" data-outfit-part="bottom" data-outfit-style=""
+                        data-remove-lower="skirt">脱下裙装</button>
+              </div>
+              <div class="outfit-grid" data-outfit-options="skirt"></div>
+            </section>
+            <section id="outfit-socks" aria-labelledby="outfit-socks-label" hidden>
+              <div class="outfit-heading">
+                <h2 id="outfit-socks-label">中筒袜</h2>
+                <button type="button" data-outfit-part="socks" data-outfit-style="">不穿袜</button>
+              </div>
+              <div class="outfit-grid" data-outfit-options="socks"></div>
+            </section>
+            <p id="outfit-status" class="outfit-note" role="status" aria-live="polite" hidden></p>
+          </div>
+        </div>
+        <div id="makeup-picker" class="adjustment-picker" hidden>
+          <button type="button" id="makeup-toggle" class="adjustment-toggle"
+              aria-expanded="false" aria-controls="makeup-controls">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5.5 20.5 3l-2.4 6.6-6.5 6.5-4.2-4.2L14 5.5ZM7.4 12C3.8 12.7 5 16.3 3 18.2c3.6.7 7 .1 8.6-2.1M15 9.3l2.7 2.7"/></svg>
+            妆造
+          </button>
+          <div id="makeup-controls" class="adjustment-controls makeup-controls" role="region" aria-label="妆造" hidden>
+            <div class="lighting-heading">
+              <h2>妆容</h2>
+              <button type="button" id="makeup-before" aria-pressed="false" disabled>妆前</button>
+            </div>
+            <div class="adjustment-presets makeup-presets" role="group" aria-label="妆容预设">
+              <button type="button" data-makeup-preset="rose-004" aria-pressed="false" hidden><span class="makeup-swatch"></span>灰棕玫瑰</button>
+              <button type="button" data-makeup-preset="tiffany-010" aria-pressed="false" hidden><span class="makeup-swatch"></span>010 R7</button>
+              <button type="button" data-makeup-preset="carpet" aria-pressed="false"><span class="makeup-swatch"></span>冷棕哑光</button>
+              <button type="button" data-makeup-preset="rose" aria-pressed="false"><span class="makeup-swatch"></span>柔雾玫瑰</button>
+              <button type="button" data-makeup-preset="tea" aria-pressed="false"><span class="makeup-swatch"></span>奶茶杏</button>
+              <button type="button" data-makeup-preset="berry" aria-pressed="false"><span class="makeup-swatch"></span>复古绛红</button>
+            </div>
+            <fieldset id="makeup-levels" class="adjustment-section" aria-label="妆容浓度" disabled>
+              <div class="adjustment-setting">
+                <label for="makeup-base">底妆</label>
+                <input type="range" id="makeup-base" data-makeup="base" min="0" max="100" value="100">
+                <output for="makeup-base" aria-hidden="true">100</output>
+              </div>
+              <div class="adjustment-setting" data-red-carpet-setting hidden>
+                <label for="makeup-conceal">遮瑕</label>
+                <input type="range" id="makeup-conceal" data-makeup="conceal" min="0" max="100" value="100">
+                <output for="makeup-conceal" aria-hidden="true">100</output>
+              </div>
+              <div class="adjustment-setting" data-red-carpet-setting hidden>
+                <label for="makeup-highlight">提亮</label>
+                <input type="range" id="makeup-highlight" data-makeup="highlight" min="0" max="100" value="100">
+                <output for="makeup-highlight" aria-hidden="true">100</output>
+              </div>
+              <div class="adjustment-setting" data-red-carpet-setting hidden>
+                <label for="makeup-contour">修容</label>
+                <input type="range" id="makeup-contour" data-makeup="contour" min="0" max="100" value="100">
+                <output for="makeup-contour" aria-hidden="true">100</output>
+              </div>
+              <div class="adjustment-setting">
+                <label for="makeup-eyes">眼妆</label>
+                <input type="range" id="makeup-eyes" data-makeup="eyes" min="0" max="100" value="100">
+                <output for="makeup-eyes" aria-hidden="true">100</output>
+              </div>
+              <div class="adjustment-setting">
+                <label for="makeup-cheeks">腮红</label>
+                <input type="range" id="makeup-cheeks" data-makeup="cheeks" min="0" max="100" value="100">
+                <output for="makeup-cheeks" aria-hidden="true">100</output>
+              </div>
+              <div class="adjustment-setting">
+                <label for="makeup-lips">唇妆</label>
+                <input type="range" id="makeup-lips" data-makeup="lips" min="0" max="100" value="100">
+                <output for="makeup-lips" aria-hidden="true">100</output>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+
+
+<script type="module">
+const assets={"/motions/idle.json":{"name":"89a5a288de9ed3a4f54e45b5663497c82c0670a44384b24b569c191ec60fe88e.data","hash":"68a9cd1899a15231295d3e6a347960ae1da2894eb6d3975bc988b3b15e60a834","idle":[27481,[[11890,3328,2496,1,0],[15239,6656,4992,1,0],[21969,24676,18506,1,0],[46666,148048,111036,12,12],[194749,111036,83277,1,0],[305804,222072,166554,6,0],[527893,147328,110496,2,4],[676404,616688,462516,4,4],[1293111,925032,693774,1,0],[2218162,925032,693774,6,2],[3143251,743544,557658,1,0],[3886815,2980600,2235448,2,6],[6868467,91436,68576,4,4],[6959928,137152,102864,1,0],[7097105,137152,102864,6,2],[7234300,74976,56232,4,4],[7309301,112464,84348,1,0],[7421790,112464,84348,6,2],[7536221,126464,94848,1,0]]]},"/cache/env-eb1-forward-780233130323ee92.bin":{"name":"780233130323ee925b65ddb0f9d1583f99c4bacab2bc1e0e32cf8acba0263696.data","hash":"780233130323ee925b65ddb0f9d1583f99c4bacab2bc1e0e32cf8acba0263696"},"/characters/002/ears/albedo.png":{"name":"44f1d67706106d0879fcce0ae0a8ec64815c90fa346c65cc85d7f3245a9b2a10.data","hash":"44f1d67706106d0879fcce0ae0a8ec64815c90fa346c65cc85d7f3245a9b2a10"},"/characters/002/ears/fit-report.json":{"name":"e5eaa0a099a2c8dd8095d323f7bb31a629f276d5acbb830b9687e21c0d87b27d.data","hash":"e5eaa0a099a2c8dd8095d323f7bb31a629f276d5acbb830b9687e21c0d87b27d"},"/characters/002/atlas-uv.f32":{"name":"f6082d8bbf6b297f0238207b8de7e3f540c1bed064dc7531dd56d57fe09570fd.data","hash":"3a41f331131fadd2a21eb71d7fa708a04758dd1ed4c19e73dc20ab2b64b20ec6","mesh":[8,49920]},"/characters/002/pair-NI.f32":{"name":"38251ae6975c95e17af873b0826010c4c34c5a7dfd98a33c927c16b464e51875.data","hash":"20de8d2e9641ae5878fd4ab6e8fbf43ba0d4c7c8ba92c63b18c526f227e763bb","mesh":[28,51729]},"/hair/mobile-ear-c17c7c08c93083dd.bin":{"name":"56f48954d10b4925551a4fc4a5590a695326617c5b08a3e6982c070cc0382a26.data","hash":"56f48954d10b4925551a4fc4a5590a695326617c5b08a3e6982c070cc0382a26"},"/hair/mobile-c17c7c08c93083dd.bin":{"name":"e53a40fb0a341c9d9acd9576bd1e478252b4f094c8cc9e5405250b5fd851cc85.data","hash":"f86fe096488c7f55ab7c8cd3cd9b10904b8e3271f01e690f9f724c5027afd29e","planes":true},"/characters/002/ears/vertex-color.u8":{"name":"5959700688c399386c54b5bf12fc409d4d4a7b8ec29d23b7e07cd4b7e30e648b.data","hash":"5959700688c399386c54b5bf12fc409d4d4a7b8ec29d23b7e07cd4b7e30e648b"},"/characters/002/ears/nose-visibility.u8":{"name":"499679510cbca6152d0ea697c217823944bbe8f424b1791fcea838c6d29e69be.data","hash":"499679510cbca6152d0ea697c217823944bbe8f424b1791fcea838c6d29e69be"},"/characters/002/ears/ear-skin.u8":{"name":"486ad56ccc53ded6023af79655eb4dfb83091bcef4b61d91433ab176d607cdec.data","hash":"486ad56ccc53ded6023af79655eb4dfb83091bcef4b61d91433ab176d607cdec"},"/characters/002/ears/ear-light.u8":{"name":"c2b05e615be319fd6c20e39ad4b5ddb131c26243e6fe24be458906b3f70b7132.data","hash":"c2b05e615be319fd6c20e39ad4b5ddb131c26243e6fe24be458906b3f70b7132"},"/characters/face-details/002.bin.gz":{"name":"f898343f1cddc0157ede542c16dc198ff365c166e4609bd8d9088de352cdf9bd.data","hash":"f898343f1cddc0157ede542c16dc198ff365c166e4609bd8d9088de352cdf9bd"},"/characters/face-details/ocular-r18.gz":{"name":"43ad6ae3c975cbad9945cffbb6d2b1f974fda73c6e423d945b2bd1ce9ffb2343.data","hash":"43ad6ae3c975cbad9945cffbb6d2b1f974fda73c6e423d945b2bd1ce9ffb2343"},"/characters/002/precision/eye-coordinates.f32":{"name":"fbedc31636775d2e1b967c10c7b226b3cbf3077959c523c97ce91a528999caaf.data","hash":"fbedc31636775d2e1b967c10c7b226b3cbf3077959c523c97ce91a528999caaf"},"/character-00/generated-surface-r06.f32":{"name":"41f1bff888f90f471edc2dff38acc2a239b6bc5ff10ca3526c4eb91d56ed1fa3.data","hash":"1a8df968299bdcc834b6a7fd72a7a7f3613ca856b8998728efe4990fb5df8725","mesh":[28,51684]},"/clothing/garment-releases/19057-neutral.bin":{"name":"1722f7cbf1ce7f137ae9c0f3dfc1f8c8a64b0f0ca2923d03110dcddd3ce4e235.data","hash":"1722f7cbf1ce7f137ae9c0f3dfc1f8c8a64b0f0ca2923d03110dcddd3ce4e235"},"/clothing/fabrics/3.bin":{"name":"c254f2dc62db5090133509d9a67ebd3e077df1ca6d3462c5e1882ec663932031.data","hash":"c254f2dc62db5090133509d9a67ebd3e077df1ca6d3462c5e1882ec663932031"}};
+const root=new URL('.',location.href)
+const q=new URL(location.href)
+q.searchParams.set('person','004');q.searchParams.set('quality','mobile')
+history.replaceState(null,'',q)
+const zh=(()=>{try{return localStorage.getItem('kaopu.language')==='zh-Hant'}catch{return false}})()
+document.documentElement.lang=zh?'zh-Hant':'en'
+const viewer=document.getElementById('viewer')
+viewer.setAttribute('aria-label',zh?'人物 004':'Character 004')
+document.title=zh?'人物 004':'Character 004'
+const canvas=document.getElementById('stage')
+const instructions=zh?'拖曳旋轉，雙指平移或縮放':'Drag to rotate. Pinch to zoom.'
+const labelCanvas=()=>{if(canvas.getAttribute('aria-label')!==instructions)canvas.setAttribute('aria-label',instructions)}
+labelCanvas()
+new MutationObserver(labelCanvas).observe(canvas,{attributes:true,attributeFilter:['aria-label']})
+document.getElementById('retry').textContent=zh?'重新載入':'Retry'
+const bar=document.createElement('div')
+bar.id='lab-view'
+const views=['body','portrait','face']
+for(const [index,label] of (zh?['全身','肖像','面部']:['Full body','Portrait','Face']).entries()){
+ const button=document.createElement('button')
+ button.textContent=label
+ button.onclick=()=>document.querySelector('[data-shot="'+views[index]+'"]').click()
+ bar.append(button)
+}
+viewer.append(bar)
+function sync(){
+ const shot=document.querySelector('[data-shot][aria-pressed=true]')?.dataset.shot
+ ;[...bar.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(shot===views[i])))
+}
+new MutationObserver(sync).observe(viewer.querySelector('.segments'),{subtree:true,attributes:true,attributeFilter:['aria-pressed']})
+sync()
+let busy=0
+globalThis.labWatch=(expire,ms)=>{
+ let last=performance.now()
+ const timer=setInterval(()=>{
+  if(busy)last=performance.now()
+  if(performance.now()-last>ms){clearInterval(timer);expire()}
+ },1000)
+ return ()=>clearInterval(timer)
+}
+const packed=fetch.bind(window)
+const request=async name=>{
+ busy++
+ let r
+ try{r=await packed(new URL(name,root))}finally{busy--}
+ if(!r.ok)throw Error(name)
+ return r
+}
+const settings=Promise.all(["23ea4c0700fa6b18a26f3192f888bc224ad21002c5fe22921be3491c3be1ee77.data","fc38a428fa9ea34ff1cf9965b41edbb1288d342f59fffcae4060ee77a94a2a5c.data","897f45a17ed31d0840c99fac326cf0613c7711970988303eef3703194f565bd8.data"].map(name=>request(name).then(r=>r.json()))).then(groups=>Object.fromEntries(groups.flat()))
+const modules=Promise.all(["27f6f2db0f74e446681ca800ff55e0934ed70afe7c206dfdfd4fbf840823462b.data","9f4445fc33418aa35234828fd629826edb053d20ad82175e115f8ffab88ca222.data","e4e1743dfca92337c2e195be81339aa37e23601cbaf7a8c737d8b33cc675c868.data","f108539f71a5df981c6536b8309a11174365a4ea5f8b1ebc0e63f53832e3489a.data","865fbddfeb9057cd64f3fe3b6693f48a91267ffcff24d527406426b0373ce06f.data"].map(name=>request(name).then(r=>r.json()))).then(groups=>{const map=new Map(groups.flat());return ["/ui/hair-codec.mjs","/ui/role-numbers.mjs","/ui/motion-set.mjs","/ui/preset.mjs","/ui/skirt-styles.mjs","/ui/initial-look.mjs","/ui/workbench.mjs","/ui/zh-hant.mjs","/ui/mobile.mjs","/wardrobe/wardrobe/clothing/eyewear.mjs","/ui/accessories.mjs","/wardrobe/wardrobe/clothing/jobs-soft.mjs","/wardrobe/wardrobe/clothing/jobs-uniform.mjs","/wardrobe/wardrobe/clothing/jobs-brims.mjs","/wardrobe/wardrobe/clothing/jobs-rescue.mjs","/wardrobe/wardrobe/clothing/jobs-fibres.mjs","/wardrobe/wardrobe/clothing/jobs-atelier.mjs","/wardrobe/wardrobe/clothing/job-hats.mjs","/ui/fabric-library.mjs","/ui/clothing/everyday-hats.mjs","/ui/hat-editor.mjs","/clothing/construction-helmets.mjs","/helmet.mjs","/ui/skirt-assets/thumbnails.mjs","/ui/style-groups.mjs","/ui/color-palette.mjs","/ui/garment-use.mjs","/ui/garment-finish.mjs","/ui/wardrobe-controls.mjs","/wardrobe/wardrobe/hk-trousers.mjs","/wardrobe/wardrobe/hk-uniforms.mjs","/ui/outerwear.mjs","/ui/asset-recovery.mjs","/ui/reference-shape.mjs","/ui/stage.mjs","/ui/female-body.mjs","/ui/motion-engine/motion-math.mjs","/ui/motion-engine/foot-grounding.mjs","/ui/motion-mix.mjs","/ui/motion-clearances.mjs","/ui/role-track-fit.mjs","/ui/motions/clip.mjs","/ui/motion-reaction.mjs","/ui/npc-retarget.mjs","/ui/npc-path.mjs","/ui/npc-gait-anatomy.mjs","/ui/motion-engine/upper-body.mjs","/ui/motion-engine/stairs-geometry.mjs","/ui/motion-engine/stairs-motion.mjs","/ui/npc-motion.mjs","/ui/motions/production.mjs","/ui/motions/idle/catalog.mjs","/ui/motions/idle/adapter.mjs","/ui/npc-foot-contact.mjs","/ui/npc-locomotion.mjs","/ui/eyelid-profile-010.mjs","/ui/eyelid-motion.mjs","/motions/eye-idle-timeline.mjs","/motions/npc-idle.mjs","/motions/face-clips.mjs","/motion-runtime.js","/motions/motion-sequence.mjs","/motion-clearance.mjs","/motion.mjs","/ui/role-motion-picker.mjs","/src/ShowcaseReviewCamera.mjs","/ui/npc-terrain.mjs","/ui/npc-motion-panel.mjs","/ui/native-groom.mjs","/ui/npc/skins/hair-profiles.mjs","/ui/npc/skins/fitted-wardrobe.mjs","/ui/npc/skins/fitted.mjs","/ui/npc/skins/facial-hair.mjs","/ui/groom-worker.mjs","/ui/stage-groom.mjs","/ui/ties.mjs","/ui/pose-folds/skin.mjs","/ui/mary-fit.mjs","/ui/boot-fit.mjs","/motion-face.mjs","/motion-render.mjs","/clothing-fit.mjs","/clothing-bind.mjs","/ui/hair-cloth-contact.mjs","/ui/hair-collider-builder.mjs","/ui/hair-curl.mjs","/ui/hair-physics.mjs","/ui/hair-physics-panel.mjs","/ui/role-outfits.mjs","/ui/hair-retarget.mjs","/characters/010/appearance/tiffany-soft-matte-010-20261205-r7/appearance.mjs","/method/sss.mjs","/method/shadow-smoothing.mjs","/method/index.mjs","/characters/005/appearance/matte-20261202/skin-surface.mjs","/src/material/LightingKernels.mjs","/src/material/SourceSceneGLSL.mjs","/showcase-lights.mjs","/src/material/ShowcaseFaceDetails.mjs","/studio/oral-material-r07.mjs","/studio/oral.mjs","/ui/edge-coverage.mjs","/clothing/workbench-r26.mjs","/wardrobe/wardrobe/clothing/bags.mjs","/ui/accessory-render.mjs","/ui/surface-tuner.mjs","/ui/shape.mjs","/ui/render-resolution.mjs","/src/material/SourceSceneProfile.mjs","/scenes.mjs","/hair-render.mjs","/characters/005/appearance/matte-20261202/red-carpet.mjs","/characters/005/appearance/matte-20261202/makeup.mjs","/characters/004/appearance/rose-taupe-20261203-r2/appearance.mjs","/makeup.mjs","/characters/005/appearance/matte-20261202/face-projection.mjs","/characters/005/appearance/matte-20261202/appearance.mjs","/ui/pose-folds/response.mjs","/ui/upper-fit.mjs","/ui/pose-folds/cut.mjs","/ui/pose-folds/field.mjs","/ui/pose-folds/runtime.mjs","/ui/pose-folds/garment-contact.mjs","/ui/skirt-assets/reference.mjs","/ui/skirt-fitting.mjs","/ui/skirt-sections.mjs","/ui/skirt-contact.mjs","/ui/trouser-fabric.mjs","/ui/upper-transfer.mjs","/ui/released-fitting.mjs","/clothing/wardrobe-releases.mjs","/ui/fitting-cache.mjs","/ui/fitting-worker.mjs","/ui/boot-drape.mjs","/clothing-drape.mjs","/clothing.mjs","/render.mjs","/motion-persona.mjs","/wardrobe-gallery.mjs","/presets/appearance-001.mjs","/showcase.mjs","/ui/clothing-program.mjs","/clothing/workbench-20261130.mjs","/clothing-layer.mjs","/characters/002/showcase-character.mjs","/studio/showcase-eye-material.mjs","/src/material/SourceEyeFieldsGLSL.mjs","/src/BoundaryArithmetic.mjs","/src/material/EyeCoordinateProfile.mjs","/src/material/EyeCoordinateFunctions.mjs","/src/material/SourceEyeFields.mjs","/src/material/EyeVesselFunctions.mjs","/src/material/EyeOptics.mjs","/src/SourceMotherState.mjs","/src/material/EyeVariables.mjs","/src/material/SceneVariables.mjs","/src/material/SourceScene.mjs","/default-head/skin-bake/showcase-eyes.mjs","/characters/002/eye-contact-depth.mjs","/wardrobe/wardrobe/clothing/everyday-hats.mjs","/wardrobe/wardrobe/clothing/wardrobe-hats.mjs","/ui/job-hat-fit.mjs","/helmet-render.mjs","/ui/fitted-presets.mjs","/clothing/cloth-physics.mjs","/clothing/settle-worker.mjs","/clothing/shoes/martin-boots.mjs","/clothing/garment-releases/carpenter.mjs","/wardrobe/wardrobe/clothing/workbench-20261130.mjs"].map(k=>[k,map.get(k)])})
+function decode64(s){return Uint8Array.from(atob(s),v=>v.charCodeAt(0))}
+function encode64(a){
+ let value=''
+ for(let i=0;i<a.length;i+=24576)value+=btoa(String.fromCharCode(...a.subarray(i,i+24576)))
+ return value
+}
+function joinBytes(a,stride,delta){
+ if(stride===1&&!delta)return a
+ let b=new Uint8Array(a.length),j=0
+ for(let k=0;k<stride;k++)for(let i=k;i<a.length;i+=stride)b[i]=a[j++]
+ if(delta)for(let i=delta;i<b.length;i++)b[i]+=b[i-delta]
+ return b
+}
+async function restore({name,hash,mesh,idle,delta,hair,planes}){
+ let b=new Uint8Array(await (await request(name)).arrayBuffer())
+ if(planes)b=joinBytes(b,4,0);if(delta){
+  const decoded=new Response(b).body.pipeThrough(new DecompressionStream('gzip'))
+  b=joinBytes(new Uint8Array(await new Response(decoded).arrayBuffer()),...delta)
+ }
+ if(hair)for(let i of [45,45+hair,46+2*hair,46+3*hair])b.set(joinBytes(b.subarray(i,i+hair),4,0),i)
+ if(mesh){
+   const [stride,count]=mesh,start=stride*count,n=(b.length-start)/2
+   const out=new Uint8Array(n*stride)
+   let id=0
+   for(let i=0;i<n;i++){
+     id=(id+b[start+i]+(b[start+n+i]<<8))&65535
+     for(let j=0;j<stride;j++)out[i*stride+j]=b[j*count+id]
+   }
+   b=out
+ }
+ if(idle){
+   const [len,rows]=idle
+   let offset=len,pos=0,cursor=0
+   const pieces=[]
+   for(let [dest,size,raw,stride,diff] of rows){
+     pieces.push(b.subarray(cursor,cursor+dest-pos),encode64(joinBytes(b.subarray(offset,offset+raw),stride,diff)))
+     cursor+=dest-pos;pos=dest+size;offset+=raw
+   }
+   pieces.push(b.subarray(cursor,len))
+   b=new Uint8Array(await new Blob(pieces).arrayBuffer())
+ }
+ const check=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('')
+ if(check!==hash)throw Error('Restore failed '+name)
+ return b
+}
+const pending=new Map()
+function get(p){
+ if(!pending.has(p))pending.set(p,restore(assets[p]).catch(e=>{pending.delete(p);throw e}))
+ return pending.get(p)
+}
+// Only the cold-start dependencies of look 004. Pack queues all blocks in one progress group.
+for(const p of Object.keys(assets))get(p).catch(()=>{})
+window.fetch=async (input,options)=>{
+ const url=new URL(input instanceof Request?input.url:input,document.baseURI),p=url.pathname
+ if(url.origin!==location.origin||p.startsWith(root.pathname)||options?.method&&options.method!=='GET')return packed(input,options)
+ let data
+ if(assets[p]){
+  data=await get(p)
+  pending.delete(p)
+ }else{
+  const entry=(await settings)[p]
+  if(entry===undefined){console.warn('Outside startup test',p);return new Response(null,{status:404})}
+  data=decode64(entry)
+ }
+ return new Response(data,{headers:{'Content-Type':p.endsWith('.json')||p.startsWith('/api/')?'application/json':p.endsWith('.png')?'image/png':p.endsWith('.webp')?'image/webp':'application/octet-stream','Content-Length':data.length}})
+}
+function labImport(path,base='/'){
+ const key=new URL(path,globalThis.location.origin+base).pathname
+ if(!globalThis.labURLs[key])return Promise.reject(Error('Module outside startup test '+key))
+ return import(globalThis.labURLs[key])
+}
+const js=src=>URL.createObjectURL(new Blob([src],{type:'text/javascript'}))
+const urls=globalThis.labURLs={}
+globalThis.labImport=labImport
+for(let [key,source] of await modules){
+ urls[key]=js(source.replace(/__KP__(.*?)__END__/g,(_,k)=>{if(!urls[k])throw Error(k);return urls[k]}))
+}
+globalThis.fitterURL=js('globalThis.labURLs='+JSON.stringify(urls)+';globalThis.labImport='+labImport.toString()+';import "'+urls['/clothing/settle-worker.mjs']+'";')
+if(zh)await labImport('/ui/zh-hant.mjs')
+const ready=labImport('/ui/workbench.mjs')
+await labImport('/ui/mobile.mjs')
+await labImport('/showcase.mjs');await ready
+document.title=zh?'人物 004':'Character 004'
+document.getElementById('stage').setAttribute('aria-label',zh?'拖曳旋轉，雙指平移或縮放':'Drag to rotate. Pinch to zoom.')
+sync()
+
+
+
+
+</script></body>
+</html>
